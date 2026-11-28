@@ -1,0 +1,502 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "naming_series",
+  "hu_type",
+  "package_uom",
+  "column_break_1",
+  "sscc",
+  "external_label",
+  "column_break_2",
+  "parent_handling_unit",
+  "facility",
+  "column_break_3",
+  "inventory_owner",
+  "current_bin",
+  "section_break_2",
+  "gross_weight",
+  "net_weight",
+  "tare_weight",
+  "volume",
+  "column_break_4",
+  "length",
+  "width",
+  "height",
+  "seal_number",
+  "column_break_5",
+  "status",
+  "closed_by",
+  "closed_at",
+  "created_from_doctype",
+  "column_break_6",
+  "created_from",
+  "outbound_shipment",
+  "label_printed"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Handling Unit Identification"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "WMS-HU-.YYYY.-",
+   "reqd": 1,
+   "description": "Naming series"
+  },
+  {
+   "fieldname": "hu_type",
+   "fieldtype": "Select",
+   "label": "Hu Type",
+   "options": "Pallet\nCarton\nCase\nTote\nContainer\nOther",
+   "reqd": 1,
+   "description": "Type",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "package_uom",
+   "fieldtype": "Link",
+   "label": "Package UOM",
+   "options": "UOM",
+   "description": "Package UOM (custom_ils_is_package)"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sscc",
+   "fieldtype": "Data",
+   "label": "Sscc",
+   "description": "GS1 SSCC-18, check digit validated",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "external_label",
+   "fieldtype": "Data",
+   "label": "External Label",
+   "description": "Supplier/customer LPN"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "parent_handling_unit",
+   "fieldtype": "Link",
+   "label": "Parent Handling Unit",
+   "options": "WMS Handling Unit",
+   "description": "Nesting (cartons on a pallet)"
+  },
+  {
+   "fieldname": "facility",
+   "fieldtype": "Link",
+   "label": "Facility",
+   "options": "Logistics Facility",
+   "reqd": 1,
+   "description": "Facility",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "inventory_owner",
+   "fieldtype": "Link",
+   "label": "Inventory Owner",
+   "options": "WMS Inventory Owner Profile",
+   "description": "Inventory Owner"
+  },
+  {
+   "fieldname": "current_bin",
+   "fieldtype": "Link",
+   "label": "Current Bin",
+   "options": "Warehouse",
+   "description": "Current bin",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Physicals, Seal & Status"
+  },
+  {
+   "fieldname": "gross_weight",
+   "fieldtype": "Float",
+   "label": "Gross Weight",
+   "description": "Gross weight"
+  },
+  {
+   "fieldname": "net_weight",
+   "fieldtype": "Float",
+   "label": "Net Weight",
+   "description": "Net weight"
+  },
+  {
+   "fieldname": "tare_weight",
+   "fieldtype": "Float",
+   "label": "Tare Weight",
+   "description": "Tare weight"
+  },
+  {
+   "fieldname": "volume",
+   "fieldtype": "Float",
+   "label": "Volume",
+   "description": "Volume"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "length",
+   "fieldtype": "Float",
+   "label": "Length",
+   "description": "Length"
+  },
+  {
+   "fieldname": "width",
+   "fieldtype": "Float",
+   "label": "Width",
+   "description": "Width"
+  },
+  {
+   "fieldname": "height",
+   "fieldtype": "Float",
+   "label": "Height",
+   "description": "Height"
+  },
+  {
+   "fieldname": "seal_number",
+   "fieldtype": "Data",
+   "label": "Seal Number",
+   "description": "Seal number"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nClosed\nStored\nPicked\nPacked\nLoaded\nDispatched\nDamaged\nLost\nDissolved",
+   "description": "Status",
+   "read_only": 1,
+   "default": "Open",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "closed_by",
+   "fieldtype": "Link",
+   "label": "Closed By",
+   "options": "User",
+   "description": "Closed by",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closed_at",
+   "fieldtype": "Datetime",
+   "label": "Closed At",
+   "description": "Closed at",
+   "read_only": 1
+  },
+  {
+   "fieldname": "created_from_doctype",
+   "fieldtype": "Link",
+   "label": "Created From Doctype",
+   "options": "DocType",
+   "description": "Created from DocType"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "created_from",
+   "fieldtype": "Dynamic Link",
+   "label": "Created From",
+   "options": "created_from_doctype",
+   "description": "Created from"
+  },
+  {
+   "fieldname": "outbound_shipment",
+   "fieldtype": "Link",
+   "label": "Outbound Shipment",
+   "options": "WMS Outbound Shipment",
+   "description": "Outbound shipment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "label_printed",
+   "fieldtype": "Check",
+   "label": "Label Printed",
+   "description": "Label printed",
+   "default": "0"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Handling Unit",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Inbound Operator (RF)",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QC Inspector",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Picker / Packer (RF)",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Dispatch Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Inventory Controller",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Customer Portal User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "naming_series:",
+ "naming_rule": "Expression"
+}

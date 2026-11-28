@@ -1,0 +1,616 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "default_facility",
+  "default_weight_uom",
+  "default_volume_uom",
+  "column_break_1",
+  "default_dimension_uom",
+  "customer_receipt_entry_type",
+  "customer_dispatch_entry_type",
+  "column_break_2",
+  "internal_move_entry_type",
+  "adjustment_in_entry_type",
+  "adjustment_out_entry_type",
+  "column_break_3",
+  "company_owned_posting",
+  "putaway_mode",
+  "section_break_2",
+  "asn_required",
+  "allow_receipt_without_asn",
+  "allow_blind_receipt",
+  "over_receipt_tolerance_percent",
+  "column_break_4",
+  "allow_short_receipt",
+  "allow_damaged_receipt",
+  "require_receipt_sign_off",
+  "qc_required_by_default",
+  "column_break_5",
+  "enable_handling_units",
+  "handling_unit_as_dimension",
+  "allow_mixed_sku_bin",
+  "column_break_6",
+  "allow_mixed_lot_bin",
+  "reservation_required_before_pick",
+  "replenishment_enabled",
+  "section_break_3",
+  "wave_required",
+  "packing_required",
+  "allow_partial_pick",
+  "allow_partial_dispatch",
+  "column_break_7",
+  "require_outbound_sign_off",
+  "require_hu_scan_at_loading",
+  "default_inventory_status",
+  "column_break_8",
+  "default_qc_status",
+  "default_quarantine_status",
+  "default_damaged_status",
+  "column_break_9",
+  "default_expired_status",
+  "default_blocked_status",
+  "default_customs_hold_status",
+  "section_break_4",
+  "check_weight_tolerance_percent",
+  "cycle_count_variance_tolerance_percent",
+  "cycle_count_variance_tolerance_value",
+  "column_break_10",
+  "staging_alert_hours",
+  "qc_alert_hours",
+  "column_break_11",
+  "auto_create_charge_lines",
+  "default_storage_accrual_frequency",
+  "column_break_12",
+  "allow_recalculation_of_unbilled_accrual",
+  "release_policy"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Defaults & Stock Entry Types"
+  },
+  {
+   "fieldname": "default_facility",
+   "fieldtype": "Link",
+   "label": "Default Facility",
+   "options": "Logistics Facility",
+   "description": "Default facility"
+  },
+  {
+   "fieldname": "default_weight_uom",
+   "fieldtype": "Link",
+   "label": "Default Weight UOM",
+   "options": "UOM",
+   "reqd": 1,
+   "description": "Weight unit; totals normalised to it"
+  },
+  {
+   "fieldname": "default_volume_uom",
+   "fieldtype": "Link",
+   "label": "Default Volume UOM",
+   "options": "UOM",
+   "reqd": 1,
+   "description": "Volume unit"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_dimension_uom",
+   "fieldtype": "Link",
+   "label": "Default Dimension UOM",
+   "options": "UOM",
+   "reqd": 1,
+   "description": "Dimension unit"
+  },
+  {
+   "fieldname": "customer_receipt_entry_type",
+   "fieldtype": "Link",
+   "label": "Customer Receipt Entry Type",
+   "options": "Stock Entry Type",
+   "reqd": 1,
+   "description": "WMS Customer Receipt (Material Receipt, zero valuation)"
+  },
+  {
+   "fieldname": "customer_dispatch_entry_type",
+   "fieldtype": "Link",
+   "label": "Customer Dispatch Entry Type",
+   "options": "Stock Entry Type",
+   "reqd": 1,
+   "description": "WMS Customer Dispatch (Material Issue)"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "internal_move_entry_type",
+   "fieldtype": "Link",
+   "label": "Internal Move Entry Type",
+   "options": "Stock Entry Type",
+   "reqd": 1,
+   "description": "WMS Move (Material Transfer): putaway, pick, replenishment, status change"
+  },
+  {
+   "fieldname": "adjustment_in_entry_type",
+   "fieldtype": "Link",
+   "label": "Adjustment In Entry Type",
+   "options": "Stock Entry Type",
+   "reqd": 1,
+   "description": "WMS Adjustment In"
+  },
+  {
+   "fieldname": "adjustment_out_entry_type",
+   "fieldtype": "Link",
+   "label": "Adjustment Out Entry Type",
+   "options": "Stock Entry Type",
+   "reqd": 1,
+   "description": "WMS Adjustment Out"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company_owned_posting",
+   "fieldtype": "Select",
+   "label": "Company Owned Posting",
+   "options": "Purchase Receipt and Delivery Note\nStock Entry",
+   "reqd": 1,
+   "description": "Documents for company-owned stock",
+   "default": "Purchase Receipt and Delivery Note"
+  },
+  {
+   "fieldname": "putaway_mode",
+   "fieldtype": "Select",
+   "label": "Putaway Mode",
+   "options": "Two-Step via Staging\nDirect to Bin",
+   "reqd": 1,
+   "description": "Receive to staging then move, or post straight to putaway bin",
+   "default": "Two-Step via Staging"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Inbound & Inventory Controls"
+  },
+  {
+   "fieldname": "asn_required",
+   "fieldtype": "Check",
+   "label": "ASN Required",
+   "description": "ASN mandatory before a receipt",
+   "default": "0"
+  },
+  {
+   "fieldname": "allow_receipt_without_asn",
+   "fieldtype": "Check",
+   "label": "Allow Receipt Without ASN",
+   "description": "Receipt may start without ASN (goes to supervisor approval)",
+   "default": "0"
+  },
+  {
+   "fieldname": "allow_blind_receipt",
+   "fieldtype": "Check",
+   "label": "Allow Blind Receipt",
+   "description": "Receive without order lines",
+   "default": "0"
+  },
+  {
+   "fieldname": "over_receipt_tolerance_percent",
+   "fieldtype": "Percent",
+   "label": "Over Receipt Tolerance Percent",
+   "description": "Excess allowed without approval"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allow_short_receipt",
+   "fieldtype": "Check",
+   "label": "Allow Short Receipt",
+   "description": "Finalise receipt with short lines",
+   "default": "0"
+  },
+  {
+   "fieldname": "allow_damaged_receipt",
+   "fieldtype": "Check",
+   "label": "Allow Damaged Receipt",
+   "description": "Record damaged quantities at receipt",
+   "default": "0"
+  },
+  {
+   "fieldname": "require_receipt_sign_off",
+   "fieldtype": "Check",
+   "label": "Require Receipt Sign Off",
+   "description": "Turns on the Inbound Receipt approval Workflow",
+   "default": "0"
+  },
+  {
+   "fieldname": "qc_required_by_default",
+   "fieldtype": "Check",
+   "label": "QC Required By Default",
+   "description": "QC unless Item says otherwise",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enable_handling_units",
+   "fieldtype": "Check",
+   "label": "Enable Handling Units",
+   "description": "Pallet/LPN/carton tracking (WMS Handling Unit)",
+   "default": "0"
+  },
+  {
+   "fieldname": "handling_unit_as_dimension",
+   "fieldtype": "Check",
+   "label": "Handling Unit As Dimension",
+   "description": "Register Handling Unit as an Inventory Dimension",
+   "default": "0"
+  },
+  {
+   "fieldname": "allow_mixed_sku_bin",
+   "fieldtype": "Check",
+   "label": "Allow Mixed SKU Bin",
+   "description": "Default when bin/zone is silent",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allow_mixed_lot_bin",
+   "fieldtype": "Check",
+   "label": "Allow Mixed Lot Bin",
+   "description": "Default when bin/zone is silent",
+   "default": "0"
+  },
+  {
+   "fieldname": "reservation_required_before_pick",
+   "fieldtype": "Check",
+   "label": "Reservation Required Before Pick",
+   "description": "Hard reservation before wave",
+   "default": "0"
+  },
+  {
+   "fieldname": "replenishment_enabled",
+   "fieldtype": "Check",
+   "label": "Replenishment Enabled",
+   "description": "Forward-pick replenishment",
+   "default": "0"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Outbound & Default Inventory Statuses"
+  },
+  {
+   "fieldname": "wave_required",
+   "fieldtype": "Check",
+   "label": "Wave Required",
+   "description": "Pick Lists only from waves",
+   "default": "0"
+  },
+  {
+   "fieldname": "packing_required",
+   "fieldtype": "Check",
+   "label": "Packing Required",
+   "description": "Packing before dispatch",
+   "default": "0"
+  },
+  {
+   "fieldname": "allow_partial_pick",
+   "fieldtype": "Check",
+   "label": "Allow Partial Pick",
+   "description": "Complete pick with short lines",
+   "default": "0"
+  },
+  {
+   "fieldname": "allow_partial_dispatch",
+   "fieldtype": "Check",
+   "label": "Allow Partial Dispatch",
+   "description": "Dispatch part of an order",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "require_outbound_sign_off",
+   "fieldtype": "Check",
+   "label": "Require Outbound Sign Off",
+   "description": "Turns on the Outbound Shipment release Workflow",
+   "default": "0"
+  },
+  {
+   "fieldname": "require_hu_scan_at_loading",
+   "fieldtype": "Check",
+   "label": "Require Hu Scan At Loading",
+   "description": "Every HU scanned onto the vehicle before gate-out",
+   "default": "0"
+  },
+  {
+   "fieldname": "default_inventory_status",
+   "fieldtype": "Link",
+   "label": "Default Inventory Status",
+   "options": "WMS Inventory Status",
+   "reqd": 1,
+   "description": "Received goods"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_qc_status",
+   "fieldtype": "Link",
+   "label": "Default QC Status",
+   "options": "WMS Inventory Status",
+   "reqd": 1,
+   "description": "Awaiting QC"
+  },
+  {
+   "fieldname": "default_quarantine_status",
+   "fieldtype": "Link",
+   "label": "Default Quarantine Status",
+   "options": "WMS Inventory Status",
+   "reqd": 1,
+   "description": "Quarantine"
+  },
+  {
+   "fieldname": "default_damaged_status",
+   "fieldtype": "Link",
+   "label": "Default Damaged Status",
+   "options": "WMS Inventory Status",
+   "reqd": 1,
+   "description": "Damaged"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_expired_status",
+   "fieldtype": "Link",
+   "label": "Default Expired Status",
+   "options": "WMS Inventory Status",
+   "reqd": 1,
+   "description": "Set by the daily expiry job"
+  },
+  {
+   "fieldname": "default_blocked_status",
+   "fieldtype": "Link",
+   "label": "Default Blocked Status",
+   "options": "WMS Inventory Status",
+   "reqd": 1,
+   "description": "Recall / customer block"
+  },
+  {
+   "fieldname": "default_customs_hold_status",
+   "fieldtype": "Link",
+   "label": "Default Customs Hold Status",
+   "options": "WMS Inventory Status",
+   "description": "Bonded goods without clearance"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Tolerances, Alerts & Billing"
+  },
+  {
+   "fieldname": "check_weight_tolerance_percent",
+   "fieldtype": "Percent",
+   "label": "Check Weight Tolerance Percent",
+   "description": "Package weight vs computed weight"
+  },
+  {
+   "fieldname": "cycle_count_variance_tolerance_percent",
+   "fieldtype": "Percent",
+   "label": "Cycle Count Variance Tolerance Percent",
+   "description": "Above this a recount is required"
+  },
+  {
+   "fieldname": "cycle_count_variance_tolerance_value",
+   "fieldtype": "Currency",
+   "label": "Cycle Count Variance Tolerance Value",
+   "description": "Or above this declared value"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "staging_alert_hours",
+   "fieldtype": "Int",
+   "label": "Staging Alert Hours",
+   "description": "Stock left in staging longer than this raises an alert"
+  },
+  {
+   "fieldname": "qc_alert_hours",
+   "fieldtype": "Int",
+   "label": "QC Alert Hours",
+   "description": "QC pending longer than this raises an alert"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auto_create_charge_lines",
+   "fieldtype": "Check",
+   "label": "Auto Create Charge Lines",
+   "description": "Write core Charge Entry lines from operations",
+   "default": "0"
+  },
+  {
+   "fieldname": "default_storage_accrual_frequency",
+   "fieldtype": "Select",
+   "label": "Default Storage Accrual Frequency",
+   "options": "Monthly\nWeekly\nDaily\nOn Demand",
+   "description": "Accrual frequency",
+   "default": "Monthly"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allow_recalculation_of_unbilled_accrual",
+   "fieldtype": "Check",
+   "label": "Allow Recalculation Of Unbilled Accrual",
+   "description": "Recalculate an accrual that is not billed",
+   "default": "0"
+  },
+  {
+   "fieldname": "release_policy",
+   "fieldtype": "Link",
+   "label": "Release Policy",
+   "options": "Logistics Document Issue Policy",
+   "description": "Credit/outstanding (lien) check before gate-out"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Warehouse Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1
+}

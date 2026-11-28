@@ -1,0 +1,453 @@
+{
+ "doctype": "DocType",
+ "name": "Fuel Surcharge Rule",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_tab_1",
+  "layout_section_1",
+  "rule_code",
+  "rule_name",
+  "layout_column_1_2",
+  "active",
+  "layout_section_2",
+  "fuel_type",
+  "fuel_index_item",
+  "fuel_index_price_list",
+  "layout_column_2_2",
+  "base_fuel_price",
+  "currency",
+  "index_source",
+  "layout_section_3",
+  "calculation_method",
+  "price_step",
+  "fixed_percentage",
+  "layout_column_3_2",
+  "percentage_per_price_change",
+  "minimum_percentage",
+  "maximum_percentage",
+  "layout_section_4",
+  "charge_item",
+  "layout_column_4_2",
+  "rate_basis",
+  "layout_section_5",
+  "effective_from",
+  "layout_column_5_2",
+  "effective_to",
+  "layout_tab_2",
+  "layout_section_6",
+  "customer",
+  "segment",
+  "layout_column_6_2",
+  "transporter",
+  "route",
+  "service_profile",
+  "layout_section_7",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_1",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "rule_code",
+   "label": "Rule Code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "bold": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rule_name",
+   "label": "Rule Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Fuel Index"
+  },
+  {
+   "fieldname": "fuel_type",
+   "label": "Fuel Type",
+   "fieldtype": "Select",
+   "options": "Diesel\nPetrol\nCNG\nLNG\nElectric",
+   "default": "Diesel",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "fuel_index_item",
+   "label": "Fuel Index Item",
+   "fieldtype": "Link",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fuel_index_price_list",
+   "label": "Fuel Index Price List",
+   "fieldtype": "Link",
+   "options": "Price List",
+   "reqd": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "base_fuel_price",
+   "label": "Base Fuel Price",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "index_source",
+   "label": "Index Source",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Method"
+  },
+  {
+   "fieldname": "calculation_method",
+   "label": "Calculation Method",
+   "fieldtype": "Select",
+   "options": "Percentage per Price Step\nFixed Percentage\nAmount per Km",
+   "reqd": 1,
+   "default": "Percentage per Price Step",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "price_step",
+   "label": "Price Step",
+   "fieldtype": "Currency",
+   "depends_on": "eval:doc.calculation_method=='Percentage per Price Step'"
+  },
+  {
+   "fieldname": "fixed_percentage",
+   "label": "Fixed Percentage",
+   "fieldtype": "Percent",
+   "depends_on": "eval:doc.calculation_method=='Fixed Percentage'"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "percentage_per_price_change",
+   "label": "Percentage Per Price Change",
+   "fieldtype": "Percent",
+   "depends_on": "eval:doc.calculation_method=='Percentage per Price Step'"
+  },
+  {
+   "fieldname": "minimum_percentage",
+   "label": "Minimum Percentage",
+   "fieldtype": "Percent"
+  },
+  {
+   "fieldname": "maximum_percentage",
+   "label": "Maximum Percentage",
+   "fieldtype": "Percent"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Charge"
+  },
+  {
+   "fieldname": "charge_item",
+   "label": "Charge Item",
+   "fieldtype": "Link",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rate_basis",
+   "label": "Rate Basis",
+   "fieldtype": "Link",
+   "options": "Logistics Rate Basis"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Validity"
+  },
+  {
+   "fieldname": "effective_from",
+   "label": "Effective From",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "layout_column_5_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "effective_to",
+   "label": "Effective To",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "layout_tab_2",
+   "label": "Scope",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Party"
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "segment",
+   "label": "Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment"
+  },
+  {
+   "fieldname": "layout_column_6_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transporter",
+   "label": "Transporter",
+   "fieldtype": "Link",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "route",
+   "label": "Route",
+   "fieldtype": "Link",
+   "options": "Transport Route"
+  },
+  {
+   "fieldname": "service_profile",
+   "label": "Service Profile",
+   "fieldtype": "Link",
+   "options": "Transport Service Profile"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "field:rule_code",
+ "naming_rule": "By fieldname",
+ "title_field": "rule_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "rule_name,customer,transporter",
+ "sort_field": "name",
+ "sort_order": "ASC",
+ "permissions": [
+  {
+   "role": "Transport Pricing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "TMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Request User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Planner",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Dispatcher",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Finance Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

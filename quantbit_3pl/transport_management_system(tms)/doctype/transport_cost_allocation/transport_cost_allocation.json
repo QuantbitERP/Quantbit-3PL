@@ -1,0 +1,378 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Cost Allocation",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_tab_1",
+  "layout_section_1",
+  "naming_series",
+  "trip",
+  "allocation_date",
+  "layout_column_1_2",
+  "allocation_basis",
+  "currency",
+  "source_cost_center",
+  "layout_section_2",
+  "details",
+  "layout_section_3",
+  "notes",
+  "layout_tab_2",
+  "layout_section_4",
+  "total_trip_cost",
+  "total_allocated_cost",
+  "unallocated_cost",
+  "amended_from",
+  "layout_column_4_2",
+  "status",
+  "company",
+  "journal_entry"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_1",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "naming_series",
+   "label": "Naming Series",
+   "fieldtype": "Select",
+   "options": "TCA-.YYYY.-.#####",
+   "reqd": 1,
+   "default": "TCA-.YYYY.-.#####",
+   "no_copy": 1,
+   "print_hide": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "trip",
+   "label": "Trip",
+   "fieldtype": "Link",
+   "options": "Transport Trip",
+   "reqd": 1,
+   "bold": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "allocation_date",
+   "label": "Allocation Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allocation_basis",
+   "label": "Allocation Basis",
+   "fieldtype": "Select",
+   "options": "Chargeable Weight\nWeight\nVolume\nDistance\nPallets\nPackages\nRevenue\nEqual\nManual",
+   "reqd": 1,
+   "default": "Chargeable Weight",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "reqd": 1,
+   "fetch_from": "company.default_currency",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "source_cost_center",
+   "label": "Source Cost Center",
+   "fieldtype": "Link",
+   "options": "Cost Center",
+   "depends_on": "eval:doc.__own_fleet || doc.source_cost_center"
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Allocation"
+  },
+  {
+   "fieldname": "details",
+   "label": "Details",
+   "fieldtype": "Table",
+   "options": "Transport Cost Allocation Detail",
+   "reqd": 1
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "layout_tab_2",
+   "label": "Status",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "total_trip_cost",
+   "label": "Total Trip Cost",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_allocated_cost",
+   "label": "Total Allocated Cost",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "unallocated_cost",
+   "label": "Unallocated Cost",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "Amended From",
+   "fieldtype": "Link",
+   "options": "Transport Cost Allocation",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Draft\nAllocated\nPosted\nReversed\nCancelled",
+   "read_only": 1,
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "fetch_from": "trip.company",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "journal_entry",
+   "label": "Journal Entry",
+   "fieldtype": "Link",
+   "options": "Journal Entry",
+   "read_only": 1
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "title_field": "trip",
+ "show_title_field_in_link": 0,
+ "search_fields": "trip,journal_entry",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "is_submittable": 1,
+ "permissions": [
+  {
+   "role": "Transport Finance Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "TMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Transport Request User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Planner",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Dispatcher",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

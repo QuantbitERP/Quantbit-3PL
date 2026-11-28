@@ -1,0 +1,82 @@
+{
+ "doctype": "DocType",
+ "name": "Logistics Job Party",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_section_1",
+  "party_role",
+  "party_type",
+  "layout_column_1_2",
+  "party",
+  "layout_section_2",
+  "notes",
+  "line_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "party_role",
+   "label": "Party Role",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Logistics Party Role",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "party_type",
+   "label": "Party Type",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "DocType",
+   "in_list_view": 1,
+   "columns": 2,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "party",
+   "label": "Party",
+   "fieldtype": "Dynamic Link",
+   "reqd": 1,
+   "options": "party_type",
+   "mandatory_depends_on": "party_type",
+   "depends_on": "party_type",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "line_id",
+   "label": "Line ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "default": "__auto__"
+  }
+ ],
+ "permissions": [],
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

@@ -1,0 +1,371 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "rule_code",
+  "rule_name",
+  "facility",
+  "column_break_1",
+  "inventory_owner",
+  "item",
+  "column_break_2",
+  "item_group",
+  "source_zone",
+  "column_break_3",
+  "destination_zone",
+  "destination_bin",
+  "section_break_2",
+  "minimum_quantity",
+  "maximum_quantity",
+  "replenishment_quantity",
+  "column_break_4",
+  "uom",
+  "trigger_method",
+  "priority",
+  "column_break_5",
+  "allow_partial_replenishment",
+  "effective_from",
+  "effective_to",
+  "column_break_6",
+  "active",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Rule Scope & Locations"
+  },
+  {
+   "fieldname": "rule_code",
+   "fieldtype": "Data",
+   "label": "Rule Code",
+   "reqd": 1,
+   "description": "Unique rule code",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rule_name",
+   "fieldtype": "Data",
+   "label": "Rule Name",
+   "reqd": 1,
+   "description": "Rule name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "facility",
+   "fieldtype": "Link",
+   "label": "Facility",
+   "options": "Logistics Facility",
+   "reqd": 1,
+   "description": "Facility"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "inventory_owner",
+   "fieldtype": "Link",
+   "label": "Inventory Owner",
+   "options": "WMS Inventory Owner Profile",
+   "description": "Inventory Owner"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "description": "Item"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item_group",
+   "fieldtype": "Link",
+   "label": "Item Group",
+   "options": "Item Group",
+   "description": "Item Group"
+  },
+  {
+   "fieldname": "source_zone",
+   "fieldtype": "Link",
+   "label": "Source Zone",
+   "options": "Warehouse",
+   "reqd": 1,
+   "description": "Reserve zone",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "destination_zone",
+   "fieldtype": "Link",
+   "label": "Destination Zone",
+   "options": "Warehouse",
+   "description": "Destination zone",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "destination_bin",
+   "fieldtype": "Link",
+   "label": "Destination Bin",
+   "options": "Warehouse",
+   "description": "Forward pick bin"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Thresholds, Trigger & Validity"
+  },
+  {
+   "fieldname": "minimum_quantity",
+   "fieldtype": "Float",
+   "label": "Minimum Quantity",
+   "reqd": 1,
+   "description": "Minimum quantity"
+  },
+  {
+   "fieldname": "maximum_quantity",
+   "fieldtype": "Float",
+   "label": "Maximum Quantity",
+   "reqd": 1,
+   "description": "Maximum quantity"
+  },
+  {
+   "fieldname": "replenishment_quantity",
+   "fieldtype": "Float",
+   "label": "Replenishment Quantity",
+   "description": "Fixed replenishment quantity"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1,
+   "description": "UOM"
+  },
+  {
+   "fieldname": "trigger_method",
+   "fieldtype": "Select",
+   "label": "Trigger Method",
+   "options": "Minimum Quantity\nWave Demand\nOrder Demand\nScheduled\nManual",
+   "reqd": 1,
+   "description": "Trigger"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "label": "Priority",
+   "description": "Priority"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allow_partial_replenishment",
+   "fieldtype": "Check",
+   "label": "Allow Partial Replenishment",
+   "description": "Allow partial replenishment",
+   "default": "0"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From",
+   "description": "Effective from"
+  },
+  {
+   "fieldname": "effective_to",
+   "fieldtype": "Date",
+   "label": "Effective To",
+   "description": "Effective to"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "reqd": 1,
+   "description": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "description": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Replenishment Rule",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Inbound Operator (RF)",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Picker / Packer (RF)",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Inventory Controller",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "field:rule_code",
+ "naming_rule": "By fieldname",
+ "title_field": "rule_name",
+ "show_title_field_in_link": 1
+}

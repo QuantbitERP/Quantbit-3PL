@@ -1,0 +1,247 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "asn_item_id",
+  "warehouse_order_line_id",
+  "column_break_1",
+  "item",
+  "supplier_item_code",
+  "column_break_2",
+  "uom",
+  "expected_qty",
+  "column_break_3",
+  "stock_qty",
+  "received_qty",
+  "section_break_2",
+  "purchase_order_number",
+  "purchase_order_line_number",
+  "expected_batch",
+  "external_hu_label",
+  "column_break_4",
+  "manufacturing_date",
+  "expiry_date",
+  "gross_weight",
+  "net_weight",
+  "column_break_5",
+  "volume",
+  "unit_value",
+  "currency",
+  "column_break_6",
+  "country_of_origin",
+  "qc_required",
+  "line_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Item & Quantities"
+  },
+  {
+   "fieldname": "asn_item_id",
+   "fieldtype": "Data",
+   "label": "ASN Item ID",
+   "reqd": 1,
+   "description": "Immutable ASN item ID"
+  },
+  {
+   "fieldname": "warehouse_order_line_id",
+   "fieldtype": "Data",
+   "label": "Warehouse Order Line ID",
+   "description": "Warehouse order line ID"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "description": "Item",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "supplier_item_code",
+   "fieldtype": "Data",
+   "label": "Supplier Item Code",
+   "description": "Supplier item code"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1,
+   "description": "UOM",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "expected_qty",
+   "fieldtype": "Float",
+   "label": "Expected Qty",
+   "reqd": 1,
+   "description": "Expected qty",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stock_qty",
+   "fieldtype": "Float",
+   "label": "Stock Qty",
+   "description": "Stock qty",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "received_qty",
+   "fieldtype": "Float",
+   "label": "Received Qty",
+   "description": "Received qty",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "References, Tracking & Physicals"
+  },
+  {
+   "fieldname": "purchase_order_number",
+   "fieldtype": "Data",
+   "label": "Purchase Order Number",
+   "description": "Customer's PO"
+  },
+  {
+   "fieldname": "purchase_order_line_number",
+   "fieldtype": "Data",
+   "label": "Purchase Order Line Number",
+   "description": "PO line number"
+  },
+  {
+   "fieldname": "expected_batch",
+   "fieldtype": "Data",
+   "label": "Expected Batch",
+   "description": "Lot as declared"
+  },
+  {
+   "fieldname": "external_hu_label",
+   "fieldtype": "Data",
+   "label": "External Hu Label",
+   "description": "Supplier SSCC/LPN"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "manufacturing_date",
+   "fieldtype": "Date",
+   "label": "Manufacturing Date",
+   "description": "Manufacturing date"
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date",
+   "description": "Expiry date"
+  },
+  {
+   "fieldname": "gross_weight",
+   "fieldtype": "Float",
+   "label": "Gross Weight",
+   "description": "Gross weight"
+  },
+  {
+   "fieldname": "net_weight",
+   "fieldtype": "Float",
+   "label": "Net Weight",
+   "description": "Net weight"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "volume",
+   "fieldtype": "Float",
+   "label": "Volume",
+   "description": "Volume"
+  },
+  {
+   "fieldname": "unit_value",
+   "fieldtype": "Currency",
+   "label": "Unit Value",
+   "description": "Unit value"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "description": "Currency"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "country_of_origin",
+   "fieldtype": "Link",
+   "label": "Country Of Origin",
+   "options": "Country",
+   "description": "Country of origin"
+  },
+  {
+   "fieldname": "qc_required",
+   "fieldtype": "Check",
+   "label": "QC Required",
+   "description": "QC required",
+   "fetch_from": "item.inspection_required_before_delivery",
+   "default": "0"
+  },
+  {
+   "fieldname": "line_status",
+   "fieldtype": "Select",
+   "label": "Line Status",
+   "options": "Open\nPartially Received\nReceived\nExcess\nShort\nCancelled",
+   "description": "Line status",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "ASN Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "allow_bulk_edit": 1,
+ "autoname": "hash"
+}

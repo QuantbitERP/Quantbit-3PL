@@ -1,0 +1,95 @@
+[
+ {
+  "active": 1,
+  "applicable_doctype": "Transport Trip",
+  "docstatus": 0,
+  "doctype": "Document Gate",
+  "gate_code": "TMS-TRIP-DISPATCH",
+  "gate_name": "Transport Trip Dispatch",
+  "gate_stage": "Dispatch",
+  "modified": "2026-11-27 16:10:43.762103",
+  "name": "TMS-TRIP-DISPATCH",
+  "required_documents": [
+   {
+    "document_type": "VEH-REG",
+    "line_id": "TMS-TRIP-DISPATCH-VEH-REG",
+    "mandatory": 1,
+    "notes": null
+   },
+   {
+    "document_type": "INSURANCE",
+    "line_id": "TMS-TRIP-DISPATCH-INSURANCE",
+    "mandatory": 1,
+    "notes": null
+   },
+   {
+    "document_type": "VEH-FITNESS",
+    "line_id": "TMS-TRIP-DISPATCH-VEH-FITNESS",
+    "mandatory": 0,
+    "notes": null
+   },
+   {
+    "document_type": "VEH-PERMIT",
+    "line_id": "TMS-TRIP-DISPATCH-VEH-PERMIT",
+    "mandatory": 0,
+    "notes": null
+   },
+   {
+    "document_type": "DRV-LICENCE",
+    "line_id": "TMS-TRIP-DISPATCH-DRV-LICENCE",
+    "mandatory": 1,
+    "notes": null
+   }
+  ]
+ },
+ {
+  "active": 1,
+  "applicable_doctype": "Transport Trip",
+  "docstatus": 0,
+  "doctype": "Document Gate",
+  "gate_code": "TMS-TRIP-CLOSE",
+  "gate_name": "Transport Trip Close",
+  "gate_stage": "Close",
+  "modified": "2026-11-27 16:10:43.774520",
+  "name": "TMS-TRIP-CLOSE",
+  "required_documents": [
+   {
+    "document_type": "POD",
+    "line_id": "TMS-TRIP-CLOSE-POD",
+    "mandatory": 1,
+    "notes": null
+   }
+  ]
+ },
+ {
+  "active": 1,
+  "applicable_doctype": "Transport Job",
+  "docstatus": 0,
+  "doctype": "Document Gate",
+  "gate_code": "TMS-JOB-COMPLETE",
+  "gate_name": "Transport Job Complete",
+  "gate_stage": "Complete",
+  "modified": "2026-11-27 16:10:43.782410",
+  "name": "TMS-JOB-COMPLETE",
+  "required_documents": [
+   {
+    "document_type": "POD",
+    "line_id": "TMS-JOB-COMPLETE-POD",
+    "mandatory": 1,
+    "notes": null
+   }
+  ]
+ },
+ {
+  "active": 1,
+  "applicable_doctype": "Proof of Delivery",
+  "docstatus": 0,
+  "doctype": "Document Gate",
+  "gate_code": "TMS-POD-GEOFENCE",
+  "gate_name": "POD Geofence Override",
+  "gate_stage": "Verify",
+  "modified": "2026-11-27 16:40:51.896642",
+  "name": "TMS-POD-GEOFENCE",
+  "required_documents": []
+ }
+]

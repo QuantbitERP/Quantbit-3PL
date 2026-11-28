@@ -1,0 +1,186 @@
+{
+ "doctype": "DocType",
+ "name": "Rate Resolution Log",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_section_1",
+  "log_number",
+  "charge_code",
+  "layout_column_1_2",
+  "logistics_job",
+  "resolved_at",
+  "layout_section_2",
+  "customer",
+  "rate_basis",
+  "layout_column_2_2",
+  "segment",
+  "resolved_by",
+  "layout_section_3",
+  "resolved_rate",
+  "resolution_source",
+  "layout_column_3_2",
+  "resolved_currency",
+  "resolution_detail"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "log_number",
+   "label": "Log Number",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "mandatory_depends_on": "eval:!!doc.log_number",
+   "bold": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "charge_code",
+   "label": "Charge Code",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Item",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "logistics_job",
+   "label": "Logistics Job",
+   "fieldtype": "Link",
+   "options": "Logistics Job",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "resolved_at",
+   "label": "Resolved At",
+   "fieldtype": "Datetime",
+   "default": "Now",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Context"
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "rate_basis",
+   "label": "Rate Basis",
+   "fieldtype": "Link",
+   "options": "Logistics Rate Basis"
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "segment",
+   "label": "Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment",
+   "fetch_from": "logistics_job.segment",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "resolved_by",
+   "label": "Resolved By",
+   "fieldtype": "Link",
+   "options": "User",
+   "default": "__user"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Resolution"
+  },
+  {
+   "fieldname": "resolved_rate",
+   "label": "Resolved Rate",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "resolution_source",
+   "label": "Resolution Source",
+   "fieldtype": "Select",
+   "options": "\nRate Exception\nContract Line\nModule Tariff\nSegment Rule\nManual"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "resolved_currency",
+   "label": "Resolved Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "resolution_detail",
+   "label": "Resolution Detail",
+   "fieldtype": "Data"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Logistics Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  },
+  {
+   "role": "Logistics User",
+   "read": 1,
+   "create": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  }
+ ],
+ "custom": 0,
+ "allow_import": 1,
+ "title_field": "log_number",
+ "show_title_field_in_link": 1,
+ "show_preview_popup": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "autoname": "RRL-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "search_fields": "log_number"
+}

@@ -1,0 +1,11 @@
+[
+ "Transport Compliance Document.expiry_date",
+ "Transport Compliance Document.attachment",
+ "Transport Request.customer_reference",
+ "Transport Request.customer_purchase_order",
+ "Transport Request.transit_permit_number",
+ "Transport Trip Expense.receipt",
+ "Proof of Delivery.signature",
+ "Proof of Delivery.temperature_at_delivery",
+ "Transport Cost Allocation.source_cost_center"
+]

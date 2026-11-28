@@ -1,0 +1,437 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Service Profile",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_tab_1",
+  "layout_section_1",
+  "service_profile_code",
+  "service_profile_name",
+  "layout_column_1_2",
+  "active",
+  "layout_section_2",
+  "logistics_service_type",
+  "service_mode",
+  "layout_column_2_2",
+  "transport_mode",
+  "movement_type",
+  "layout_section_3",
+  "default_route",
+  "default_vehicle_type",
+  "default_segment",
+  "layout_column_3_2",
+  "default_rate_basis",
+  "dimension_calculation_profile",
+  "temperature_class",
+  "layout_section_4",
+  "dedicated_vehicle",
+  "consolidated_transport",
+  "container_transport",
+  "round_trip",
+  "layout_column_4_2",
+  "hazardous_allowed",
+  "pod_required",
+  "dock_appointment_required",
+  "trip_settlement_required",
+  "layout_tab_2",
+  "layout_section_5",
+  "default_document_gate",
+  "default_milestone_template",
+  "layout_column_5_2",
+  "pre_trip_checklist_template",
+  "layout_section_6",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_1",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "service_profile_code",
+   "label": "Service Profile Code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "bold": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "service_profile_name",
+   "label": "Service Profile Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Service"
+  },
+  {
+   "fieldname": "logistics_service_type",
+   "label": "Logistics Service Type",
+   "fieldtype": "Link",
+   "options": "Logistics Service Type",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "service_mode",
+   "label": "Service Mode",
+   "fieldtype": "Select",
+   "options": "FTL\nLTL\nContainer Haulage\nDedicated\nExpress\nMilk Run",
+   "reqd": 1,
+   "default": "FTL",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transport_mode",
+   "label": "Transport Mode",
+   "fieldtype": "Link",
+   "options": "Logistics Transport Mode",
+   "fetch_from": "logistics_service_type.transport_mode",
+   "read_only": 1
+  },
+  {
+   "fieldname": "movement_type",
+   "label": "Movement Type",
+   "fieldtype": "Select",
+   "options": "Door to Door\nPickup\nDelivery\nPort to Door\nDoor to Port\nShunting\nEmpty Repositioning",
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Defaults"
+  },
+  {
+   "fieldname": "default_route",
+   "label": "Default Route",
+   "fieldtype": "Link",
+   "options": "Transport Route",
+   "in_preview": 1
+  },
+  {
+   "fieldname": "default_vehicle_type",
+   "label": "Default Vehicle Type",
+   "fieldtype": "Link",
+   "options": "Transport Vehicle Type"
+  },
+  {
+   "fieldname": "default_segment",
+   "label": "Default Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_rate_basis",
+   "label": "Default Rate Basis",
+   "fieldtype": "Link",
+   "options": "Logistics Rate Basis"
+  },
+  {
+   "fieldname": "dimension_calculation_profile",
+   "label": "Dimension Calculation Profile",
+   "fieldtype": "Link",
+   "options": "Dimension Calculation Profile"
+  },
+  {
+   "fieldname": "temperature_class",
+   "label": "Temperature Class",
+   "fieldtype": "Link",
+   "options": "Temperature Class"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Options"
+  },
+  {
+   "fieldname": "dedicated_vehicle",
+   "label": "Dedicated Vehicle",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "consolidated_transport",
+   "label": "Consolidated Transport",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "container_transport",
+   "label": "Container Transport",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "round_trip",
+   "label": "Round Trip",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hazardous_allowed",
+   "label": "Hazardous Allowed",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "pod_required",
+   "label": "POD Required",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "dock_appointment_required",
+   "label": "Dock Appointment Required",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "trip_settlement_required",
+   "label": "Trip Settlement Required",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "layout_tab_2",
+   "label": "Controls",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Gates and Templates"
+  },
+  {
+   "fieldname": "default_document_gate",
+   "label": "Default Document Gate",
+   "fieldtype": "Link",
+   "options": "Document Gate"
+  },
+  {
+   "fieldname": "default_milestone_template",
+   "label": "Default Milestone Template",
+   "fieldtype": "Link",
+   "options": "Milestone Template"
+  },
+  {
+   "fieldname": "layout_column_5_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pre_trip_checklist_template",
+   "label": "Pre Trip Checklist Template",
+   "fieldtype": "Link",
+   "options": "Logistics Checklist Template"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "field:service_profile_code",
+ "naming_rule": "By fieldname",
+ "title_field": "service_profile_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "service_profile_name,service_mode",
+ "sort_field": "name",
+ "sort_order": "ASC",
+ "quick_entry": 1,
+ "permissions": [
+  {
+   "role": "Transport Planner",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "TMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Request User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Dispatcher",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Finance Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

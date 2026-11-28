@@ -2,5 +2,21 @@
 # Patches added in this section will be executed before doctypes are migrated
 # Read docs to understand patches: https://frappeframework.com/docs/v14/user/en/database-migrations
 
+quantbit_3pl.patches.logistics_core_custom_prefix
+quantbit_3pl.ils_tms.patches.create_roles
+
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
+quantbit_3pl.patches.logistics_core_custom_fields
+quantbit_3pl.patches.logistics_core_dimensions
+quantbit_3pl.patches.logistics_core_item_layout
+quantbit_3pl.ils_tms.patches.seed_masters
+quantbit_3pl.ils_tms.patches.create_custom_fields
+quantbit_3pl.ils_tms.patches.create_gates
+quantbit_3pl.ils_tms.patches.create_workflows
+quantbit_3pl.ils_tms.patches.verify_dimensions
+quantbit_3pl.ils_tms.patches.ensure_gates
+quantbit_3pl.ils_ffms.patches.create_workflows
+quantbit_3pl.ils_cfs.patches.create_workflows
+quantbit_3pl.ils_ffms.patches.create_workspace
+quantbit_3pl.ils_cfs.patches.create_workspace

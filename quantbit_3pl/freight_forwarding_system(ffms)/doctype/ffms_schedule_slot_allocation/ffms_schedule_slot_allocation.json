@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "freight_booking",
+  "column_break_1",
+  "freight_shipment",
+  "column_break_2",
+  "slots_allocated"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Slot Allocation"
+  },
+  {
+   "fieldname": "freight_booking",
+   "fieldtype": "Link",
+   "label": "Freight Booking",
+   "options": "Freight Booking",
+   "reqd": 1,
+   "description": "Freight Booking",
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "freight_shipment",
+   "fieldtype": "Link",
+   "label": "Freight Shipment",
+   "options": "Freight Shipment",
+   "description": "Freight Shipment",
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "slots_allocated",
+   "fieldtype": "Int",
+   "label": "Slots Allocated",
+   "reqd": 1,
+   "description": "Slots allocated",
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Freight Forwarding System(FFMS)",
+ "name": "FFMS Schedule Slot Allocation",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "allow_bulk_edit": 1,
+ "autoname": "hash"
+}

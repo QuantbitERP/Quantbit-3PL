@@ -1,0 +1,179 @@
+{
+ "doctype": "DocType",
+ "name": "Integration Endpoint Configuration",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_section_1",
+  "endpoint_code",
+  "endpoint_name",
+  "layout_column_1_2",
+  "active",
+  "layout_section_2",
+  "endpoint_type",
+  "base_url",
+  "layout_column_2_2",
+  "authentication_type",
+  "api_key",
+  "layout_section_3",
+  "timeout_seconds",
+  "layout_column_3_2",
+  "retry_attempts",
+  "layout_section_4",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "endpoint_code",
+   "label": "Endpoint Code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1,
+   "bold": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "endpoint_name",
+   "label": "Endpoint Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Connection"
+  },
+  {
+   "fieldname": "endpoint_type",
+   "label": "Endpoint Type",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "REST API\nSOAP\nEDI\nSFTP\nEmail\nDatabase\nMessage Queue\nOther",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "base_url",
+   "label": "Base URL",
+   "fieldtype": "Data",
+   "depends_on": "eval:![\"EDI\", \"Email\", \"Database\"].includes(doc.endpoint_type)"
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "authentication_type",
+   "label": "Authentication Type",
+   "fieldtype": "Select",
+   "options": "None\nAPI Key\nBearer Token\nBasic Auth\nOAuth2\nCertificate",
+   "default": "None",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "api_key",
+   "label": "API Key",
+   "fieldtype": "Password",
+   "depends_on": "eval:[\"API Key\", \"Bearer Token\"].includes(doc.authentication_type)"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Retries",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:(doc.timeout_seconds != null && doc.timeout_seconds !== \"\" && doc.timeout_seconds !== 0) || (doc.retry_attempts != null && doc.retry_attempts !== \"\" && doc.retry_attempts !== 0)"
+  },
+  {
+   "fieldname": "timeout_seconds",
+   "label": "Timeout Seconds",
+   "fieldtype": "Int"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "retry_attempts",
+   "label": "Retry Attempts",
+   "fieldtype": "Int"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Logistics Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  },
+  {
+   "role": "Logistics User",
+   "read": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  }
+ ],
+ "custom": 0,
+ "allow_import": 1,
+ "title_field": "endpoint_name",
+ "show_title_field_in_link": 1,
+ "show_preview_popup": 1,
+ "sort_field": "endpoint_code",
+ "sort_order": "ASC",
+ "track_changes": 1,
+ "autoname": "field:endpoint_code",
+ "naming_rule": "By fieldname",
+ "quick_entry": 1,
+ "search_fields": "endpoint_code, endpoint_name"
+}

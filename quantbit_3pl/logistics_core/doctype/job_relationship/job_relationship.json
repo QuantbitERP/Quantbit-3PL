@@ -1,0 +1,109 @@
+{
+ "doctype": "DocType",
+ "name": "Job Relationship",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_section_1",
+  "parent_job",
+  "relationship_type",
+  "layout_column_1_2",
+  "child_job",
+  "layout_section_2",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "parent_job",
+   "label": "Parent Job",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Logistics Job",
+   "bold": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "relationship_type",
+   "label": "Relationship Type",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Master-Sub\nLinked\nTransferred\nSplit\nMerged",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "child_job",
+   "label": "Child Job",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Logistics Job",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Logistics Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  },
+  {
+   "role": "Logistics User",
+   "read": 1,
+   "create": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  }
+ ],
+ "custom": 0,
+ "allow_import": 1,
+ "title_field": "parent_job",
+ "show_title_field_in_link": 1,
+ "show_preview_popup": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "autoname": "JR-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "search_fields": "parent_job"
+}

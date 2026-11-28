@@ -1,0 +1,175 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "damage_report_number",
+  "gate_in_ref",
+  "container_number",
+  "column_break_1",
+  "damage_category",
+  "damage_photos",
+  "column_break_2",
+  "surveyor",
+  "shipping_line",
+  "column_break_3",
+  "notified_on",
+  "status",
+  "section_break_2",
+  "damage_description"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Damage Report Header"
+  },
+  {
+   "fieldname": "damage_report_number",
+   "fieldtype": "Data",
+   "label": "Damage Report Number",
+   "reqd": 1,
+   "description": "Auto-generated",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gate_in_ref",
+   "fieldtype": "Link",
+   "label": "Gate In Ref",
+   "options": "CFS Gate In",
+   "reqd": 1,
+   "description": "Linked gate-in",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "container_number",
+   "fieldtype": "Data",
+   "label": "Container Number",
+   "reqd": 1,
+   "description": "Container inspected",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "damage_category",
+   "fieldtype": "Select",
+   "label": "Damage Category",
+   "options": "Structural\nDoor/Seal\nRoof\nFloor\nWalls\nCorner Casting\nOther",
+   "reqd": 1,
+   "description": "Damage category",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "damage_photos",
+   "fieldtype": "Attach Image",
+   "label": "Damage Photos",
+   "description": "Photo evidence"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "surveyor",
+   "fieldtype": "Link",
+   "label": "Surveyor",
+   "options": "User",
+   "description": "Surveying officer"
+  },
+  {
+   "fieldname": "shipping_line",
+   "fieldtype": "Link",
+   "label": "Shipping Line",
+   "options": "Supplier",
+   "reqd": 1,
+   "description": "Responsible shipping line"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notified_on",
+   "fieldtype": "Datetime",
+   "label": "Notified On",
+   "description": "Date/time shipping line notified"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nReported\nAcknowledged\nDisputed\nResolved",
+   "description": "Status",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Damage Description"
+  },
+  {
+   "fieldname": "damage_description",
+   "fieldtype": "Text Editor",
+   "label": "Damage Description",
+   "reqd": 1,
+   "description": "Damage description"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Container Freight Station(CFS)",
+ "name": "CFS Container Damage Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "field:damage_report_number",
+ "naming_rule": "By fieldname"
+}

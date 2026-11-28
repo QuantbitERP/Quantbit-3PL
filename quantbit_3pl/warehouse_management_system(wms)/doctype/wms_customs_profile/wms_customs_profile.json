@@ -1,0 +1,435 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "profile_code",
+  "profile_name",
+  "company",
+  "column_break_1",
+  "facility",
+  "country",
+  "customs_authority",
+  "column_break_2",
+  "bonded_warehouse",
+  "bond_number",
+  "bond_guarantee_amount",
+  "column_break_3",
+  "free_zone_license_number",
+  "importer_code",
+  "default_customs_regime",
+  "section_break_2",
+  "bill_of_entry_required",
+  "declaration_number_required",
+  "country_of_origin_required",
+  "column_break_4",
+  "customs_value_required",
+  "document_gate",
+  "exit_document_gate",
+  "column_break_5",
+  "customs_hold_bin",
+  "default_customs_hold_status",
+  "column_break_6",
+  "active",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Profile & Bond Details"
+  },
+  {
+   "fieldname": "profile_code",
+   "fieldtype": "Data",
+   "label": "Profile Code",
+   "reqd": 1,
+   "description": "Unique profile code",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "profile_name",
+   "fieldtype": "Data",
+   "label": "Profile Name",
+   "reqd": 1,
+   "description": "Profile name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "description": "Company"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "facility",
+   "fieldtype": "Link",
+   "label": "Facility",
+   "options": "Logistics Facility",
+   "reqd": 1,
+   "description": "Facility",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country",
+   "reqd": 1,
+   "description": "Country",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customs_authority",
+   "fieldtype": "Data",
+   "label": "Customs Authority",
+   "description": "Customs authority"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bonded_warehouse",
+   "fieldtype": "Check",
+   "label": "Bonded Warehouse",
+   "description": "Bonded warehouse",
+   "default": "0"
+  },
+  {
+   "fieldname": "bond_number",
+   "fieldtype": "Data",
+   "label": "Bond Number",
+   "description": "When bonded"
+  },
+  {
+   "fieldname": "bond_guarantee_amount",
+   "fieldtype": "Currency",
+   "label": "Bond Guarantee Amount",
+   "description": "Alert when duty exposure approaches it"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "free_zone_license_number",
+   "fieldtype": "Data",
+   "label": "Free Zone License Number",
+   "description": "Free zone license number"
+  },
+  {
+   "fieldname": "importer_code",
+   "fieldtype": "Data",
+   "label": "Importer Code",
+   "description": "Importer code"
+  },
+  {
+   "fieldname": "default_customs_regime",
+   "fieldtype": "Data",
+   "label": "Default Customs Regime",
+   "description": "Default customs regime"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Gates, Requirements & Hold Bin"
+  },
+  {
+   "fieldname": "bill_of_entry_required",
+   "fieldtype": "Check",
+   "label": "Bill Of Entry Required",
+   "description": "Bill of Entry required",
+   "default": "0"
+  },
+  {
+   "fieldname": "declaration_number_required",
+   "fieldtype": "Check",
+   "label": "Declaration Number Required",
+   "description": "Declaration number required",
+   "default": "0"
+  },
+  {
+   "fieldname": "country_of_origin_required",
+   "fieldtype": "Check",
+   "label": "Country Of Origin Required",
+   "description": "Country of origin required",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customs_value_required",
+   "fieldtype": "Check",
+   "label": "Customs Value Required",
+   "description": "Customs value required",
+   "default": "0"
+  },
+  {
+   "fieldname": "document_gate",
+   "fieldtype": "Link",
+   "label": "Document Gate",
+   "options": "Document Gate",
+   "description": "Inbound clearance gate"
+  },
+  {
+   "fieldname": "exit_document_gate",
+   "fieldtype": "Link",
+   "label": "Exit Document Gate",
+   "options": "Document Gate",
+   "description": "Gate-out clearance gate"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customs_hold_bin",
+   "fieldtype": "Link",
+   "label": "Customs Hold Bin",
+   "options": "Warehouse",
+   "description": "Customs hold bin"
+  },
+  {
+   "fieldname": "default_customs_hold_status",
+   "fieldtype": "Link",
+   "label": "Default Customs Hold Status",
+   "options": "WMS Inventory Status",
+   "description": "Default customs hold status"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "reqd": 1,
+   "description": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "description": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Customs Profile",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "WMS Order User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Inbound Operator (RF)",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QC Inspector",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Dispatch Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Inventory Controller",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "field:profile_code",
+ "naming_rule": "By fieldname",
+ "title_field": "profile_name",
+ "show_title_field_in_link": 1
+}

@@ -1,0 +1,419 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "rack_code",
+  "rack_name",
+  "facility",
+  "column_break_1",
+  "warehouse",
+  "zone",
+  "column_break_2",
+  "aisle",
+  "bay",
+  "column_break_3",
+  "blocked",
+  "active",
+  "section_break_2",
+  "number_of_sides",
+  "side_1_identification",
+  "column_break_4",
+  "side_2_identification",
+  "number_of_columns",
+  "column_break_5",
+  "column_identification_method",
+  "number_of_levels",
+  "column_break_6",
+  "number_of_depth_positions",
+  "depth_identification_method",
+  "section_break_3",
+  "notes",
+  "column_break_7",
+  "legacy_rack_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Rack Identification"
+  },
+  {
+   "fieldname": "rack_code",
+   "fieldtype": "Data",
+   "label": "Rack Code",
+   "reqd": 1,
+   "description": "Unique rack code within this bay",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rack_name",
+   "fieldtype": "Data",
+   "label": "Rack Name",
+   "reqd": 1,
+   "description": "Descriptive name of this rack",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "facility",
+   "fieldtype": "Link",
+   "label": "Facility",
+   "options": "Logistics Facility",
+   "reqd": 1,
+   "description": "Facility this rack is part of"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1,
+   "description": "ERPNext warehouse for this rack"
+  },
+  {
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "label": "Zone",
+   "options": "WMS Zone",
+   "description": "Zone this rack is in"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "aisle",
+   "fieldtype": "Link",
+   "label": "Aisle",
+   "options": "WMS Aisle",
+   "description": "Aisle this rack is in"
+  },
+  {
+   "fieldname": "bay",
+   "fieldtype": "Link",
+   "label": "Bay",
+   "options": "WMS Bay",
+   "description": "Bay this rack is in",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "blocked",
+   "fieldtype": "Check",
+   "label": "Blocked",
+   "description": "Whether this rack is blocked from putaway or picking",
+   "default": "0"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "reqd": 1,
+   "description": "Whether this rack is active",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Rack Structure"
+  },
+  {
+   "fieldname": "number_of_sides",
+   "fieldtype": "Int",
+   "label": "Number Of Sides",
+   "description": "Number of sides on this rack"
+  },
+  {
+   "fieldname": "side_1_identification",
+   "fieldtype": "Data",
+   "label": "Side 1 Identification",
+   "description": "Label for side 1 of this rack"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "side_2_identification",
+   "fieldtype": "Data",
+   "label": "Side 2 Identification",
+   "description": "Label for side 2 of this rack"
+  },
+  {
+   "fieldname": "number_of_columns",
+   "fieldtype": "Int",
+   "label": "Number Of Columns",
+   "description": "Number of columns across this rack"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_identification_method",
+   "fieldtype": "Data",
+   "label": "Column Identification Method",
+   "description": "Method used to identify columns"
+  },
+  {
+   "fieldname": "number_of_levels",
+   "fieldtype": "Int",
+   "label": "Number Of Levels",
+   "description": "Number of levels/tiers on this rack"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "number_of_depth_positions",
+   "fieldtype": "Int",
+   "label": "Number Of Depth Positions",
+   "description": "Number of depth positions"
+  },
+  {
+   "fieldname": "depth_identification_method",
+   "fieldtype": "Data",
+   "label": "Depth Identification Method",
+   "description": "Method used to identify depth positions"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Notes & Legacy Reference",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "description": "Rack notes"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "legacy_rack_id",
+   "fieldtype": "Data",
+   "label": "Legacy Rack ID",
+   "description": "Oracle rack ID for migration reference"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Rack",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Inbound Operator (RF)",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QC Inspector",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Picker / Packer (RF)",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Dispatch Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Inventory Controller",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "field:rack_code",
+ "naming_rule": "By fieldname",
+ "title_field": "rack_name",
+ "show_title_field_in_link": 1
+}

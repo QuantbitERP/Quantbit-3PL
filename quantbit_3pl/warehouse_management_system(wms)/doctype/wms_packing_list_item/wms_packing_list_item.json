@@ -1,0 +1,147 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "packing_line_id",
+  "pick_list_item",
+  "warehouse_order_line_id",
+  "column_break_1",
+  "item",
+  "uom",
+  "packed_qty",
+  "column_break_2",
+  "batch_no",
+  "serial_and_batch_bundle",
+  "source_handling_unit",
+  "column_break_3",
+  "target_handling_unit",
+  "line_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Packing Item"
+  },
+  {
+   "fieldname": "packing_line_id",
+   "fieldtype": "Data",
+   "label": "Packing Line ID",
+   "reqd": 1,
+   "description": "Immutable packing line ID"
+  },
+  {
+   "fieldname": "pick_list_item",
+   "fieldtype": "Data",
+   "label": "Pick List Item",
+   "reqd": 1,
+   "description": "Pick List Item name"
+  },
+  {
+   "fieldname": "warehouse_order_line_id",
+   "fieldtype": "Data",
+   "label": "Warehouse Order Line ID",
+   "description": "Warehouse order line ID"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "description": "Item",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1,
+   "description": "UOM",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "packed_qty",
+   "fieldtype": "Float",
+   "label": "Packed Qty",
+   "reqd": 1,
+   "description": "Packed qty",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch No",
+   "options": "Batch",
+   "description": "Batch"
+  },
+  {
+   "fieldname": "serial_and_batch_bundle",
+   "fieldtype": "Link",
+   "label": "Serial And Batch Bundle",
+   "options": "Serial and Batch Bundle",
+   "description": "Serial and Batch Bundle"
+  },
+  {
+   "fieldname": "source_handling_unit",
+   "fieldtype": "Link",
+   "label": "Source Handling Unit",
+   "options": "WMS Handling Unit",
+   "description": "Source HU"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "target_handling_unit",
+   "fieldtype": "Link",
+   "label": "Target Handling Unit",
+   "options": "WMS Handling Unit",
+   "reqd": 1,
+   "description": "Target HU",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "line_status",
+   "fieldtype": "Select",
+   "label": "Line Status",
+   "options": "Pending\nPacked\nClosed",
+   "description": "Line status",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Packing List Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "allow_bulk_edit": 1,
+ "autoname": "hash"
+}

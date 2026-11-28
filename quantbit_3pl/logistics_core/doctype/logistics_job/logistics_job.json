@@ -1,0 +1,363 @@
+{
+ "doctype": "DocType",
+ "name": "Logistics Job",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_tab_details",
+  "layout_section_1",
+  "job_number",
+  "job_type",
+  "layout_column_1_2",
+  "status",
+  "layout_section_2",
+  "company",
+  "service_type",
+  "customer",
+  "layout_column_2_2",
+  "branch",
+  "segment",
+  "billing_profile",
+  "layout_section_3",
+  "origin",
+  "location",
+  "transport_mode",
+  "layout_column_3_2",
+  "destination",
+  "trade_lane",
+  "layout_section_4",
+  "expected_start_date",
+  "layout_column_4_2",
+  "expected_completion_date",
+  "actual_completion_date",
+  "layout_tab_services",
+  "layout_section_5",
+  "services",
+  "layout_section_6",
+  "cargo_class",
+  "layout_column_6_2",
+  "commodity_group",
+  "layout_section_7",
+  "milestone_template",
+  "layout_tab_parties",
+  "layout_section_8",
+  "parties",
+  "layout_tab_documents",
+  "layout_section_9",
+  "references",
+  "layout_section_10",
+  "documents",
+  "layout_section_11",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_details",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "job_number",
+   "label": "Job Number",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "mandatory_depends_on": "eval:!!doc.job_number",
+   "bold": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "job_type",
+   "label": "Job Type",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Import\nExport\nCross Trade\nDomestic\nWarehousing\nDistribution\nOther",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Draft\nOpen\nIn Progress\nOn Hold\nCompleted\nCancelled",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Parties and Company"
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Company",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "service_type",
+   "label": "Service Type",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Logistics Service Type",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Customer"
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "branch",
+   "label": "Branch",
+   "fieldtype": "Link",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "segment",
+   "label": "Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment"
+  },
+  {
+   "fieldname": "billing_profile",
+   "label": "Billing Profile",
+   "fieldtype": "Link",
+   "options": "Logistics Billing Profile"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Route"
+  },
+  {
+   "fieldname": "origin",
+   "label": "Origin",
+   "fieldtype": "Link",
+   "options": "Logistics Location"
+  },
+  {
+   "fieldname": "location",
+   "label": "Location",
+   "fieldtype": "Link",
+   "options": "Logistics Location"
+  },
+  {
+   "fieldname": "transport_mode",
+   "label": "Transport Mode",
+   "fieldtype": "Link",
+   "options": "Logistics Transport Mode"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "destination",
+   "label": "Destination",
+   "fieldtype": "Link",
+   "options": "Logistics Location"
+  },
+  {
+   "fieldname": "trade_lane",
+   "label": "Trade Lane",
+   "fieldtype": "Link",
+   "options": "Logistics Trade Lane"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Dates"
+  },
+  {
+   "fieldname": "expected_start_date",
+   "label": "Expected Start Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expected_completion_date",
+   "label": "Expected Completion Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "actual_completion_date",
+   "label": "Actual Completion Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "layout_tab_services",
+   "label": "Services",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Service Lines"
+  },
+  {
+   "fieldname": "services",
+   "label": "Services",
+   "fieldtype": "Table",
+   "options": "Logistics Job Service Link"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Cargo"
+  },
+  {
+   "fieldname": "cargo_class",
+   "label": "Cargo Class",
+   "fieldtype": "Link",
+   "options": "Logistics Cargo Class"
+  },
+  {
+   "fieldname": "layout_column_6_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "commodity_group",
+   "label": "Commodity Group",
+   "fieldtype": "Link",
+   "options": "Logistics Commodity Group"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "fieldtype": "Section Break",
+   "label": "Milestones"
+  },
+  {
+   "fieldname": "milestone_template",
+   "label": "Milestone Template",
+   "fieldtype": "Link",
+   "options": "Milestone Template"
+  },
+  {
+   "fieldname": "layout_tab_parties",
+   "label": "Parties",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_8",
+   "fieldtype": "Section Break",
+   "label": "Party Lines"
+  },
+  {
+   "fieldname": "parties",
+   "label": "Parties",
+   "fieldtype": "Table",
+   "options": "Logistics Job Party"
+  },
+  {
+   "fieldname": "layout_tab_documents",
+   "label": "Documents",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_9",
+   "fieldtype": "Section Break",
+   "label": "References"
+  },
+  {
+   "fieldname": "references",
+   "label": "References",
+   "fieldtype": "Table",
+   "options": "Logistics Job Reference"
+  },
+  {
+   "fieldname": "layout_section_10",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "documents",
+   "label": "Documents",
+   "fieldtype": "Table",
+   "options": "Logistics Job Document"
+  },
+  {
+   "fieldname": "layout_section_11",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Logistics Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  },
+  {
+   "role": "Logistics User",
+   "read": 1,
+   "create": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  }
+ ],
+ "custom": 0,
+ "allow_import": 1,
+ "title_field": "job_number",
+ "show_title_field_in_link": 1,
+ "show_preview_popup": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "autoname": "LJ-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "search_fields": "job_number"
+}

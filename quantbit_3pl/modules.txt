@@ -1,1 +1,6 @@
 Quantbit-3PL
+Freight Forwarding System(FFMS)
+Container Freight Station(CFS)
+Transport Management System(TMS)
+Warehouse Management System(WMS)
+Logistics Core

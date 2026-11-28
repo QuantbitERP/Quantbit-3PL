@@ -1,0 +1,429 @@
+{
+ "doctype": "DocType",
+ "name": "Vehicle Insurance Claim",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_tab_1",
+  "layout_section_1",
+  "claim_number",
+  "insurance_policy",
+  "vehicle",
+  "layout_column_1_2",
+  "status",
+  "incident_datetime",
+  "incident_location",
+  "layout_section_2",
+  "trip",
+  "transport_job",
+  "layout_column_2_2",
+  "issue",
+  "police_report_number",
+  "layout_section_3",
+  "incident_description",
+  "layout_tab_2",
+  "layout_section_4",
+  "estimated_claim_amount",
+  "approved_claim_amount",
+  "settled_amount",
+  "layout_column_4_2",
+  "currency",
+  "deductible_amount",
+  "layout_section_5",
+  "reported_to_insurer_at",
+  "settlement_date",
+  "layout_column_5_2",
+  "asset_repair",
+  "payment_entry",
+  "layout_section_6",
+  "claim_document",
+  "layout_column_6_2",
+  "evidence",
+  "layout_section_7",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_1",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "claim_number",
+   "label": "Claim Number",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "bold": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "insurance_policy",
+   "label": "Insurance Policy",
+   "fieldtype": "Link",
+   "options": "Vehicle Insurance Policy",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vehicle",
+   "label": "Vehicle",
+   "fieldtype": "Link",
+   "options": "Vehicle",
+   "reqd": 1,
+   "fetch_from": "insurance_policy.vehicle",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Draft\nReported\nUnder Survey\nApproved\nRejected\nSettled\nClosed",
+   "reqd": 1,
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "incident_datetime",
+   "label": "Incident Datetime",
+   "fieldtype": "Datetime",
+   "reqd": 1,
+   "default": "Now",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "incident_location",
+   "label": "Incident Location",
+   "fieldtype": "Link",
+   "options": "Logistics Location"
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Incident"
+  },
+  {
+   "fieldname": "trip",
+   "label": "Trip",
+   "fieldtype": "Link",
+   "options": "Transport Trip"
+  },
+  {
+   "fieldname": "transport_job",
+   "label": "Transport Job",
+   "fieldtype": "Link",
+   "options": "Transport Job"
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "issue",
+   "label": "Issue",
+   "fieldtype": "Link",
+   "options": "Issue"
+  },
+  {
+   "fieldname": "police_report_number",
+   "label": "Police Report Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "incident_description",
+   "label": "Incident Description",
+   "fieldtype": "Text Editor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "layout_tab_2",
+   "label": "Claim",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Amounts"
+  },
+  {
+   "fieldname": "estimated_claim_amount",
+   "label": "Estimated Claim Amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "approved_claim_amount",
+   "label": "Approved Claim Amount",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "settled_amount",
+   "label": "Settled Amount",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "deductible_amount",
+   "label": "Deductible Amount",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Settlement"
+  },
+  {
+   "fieldname": "reported_to_insurer_at",
+   "label": "Reported To Insurer At",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "settlement_date",
+   "label": "Settlement Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "layout_column_5_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "asset_repair",
+   "label": "Asset Repair",
+   "fieldtype": "Link",
+   "options": "Asset Repair"
+  },
+  {
+   "fieldname": "payment_entry",
+   "label": "Payment Entry",
+   "fieldtype": "Link",
+   "options": "Payment Entry"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "claim_document",
+   "label": "Claim Document",
+   "fieldtype": "Attach"
+  },
+  {
+   "fieldname": "layout_column_6_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "evidence",
+   "label": "Evidence",
+   "fieldtype": "Attach"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "field:claim_number",
+ "naming_rule": "By fieldname",
+ "title_field": "claim_number",
+ "show_title_field_in_link": 1,
+ "search_fields": "vehicle,insurance_policy",
+ "sort_field": "name",
+ "sort_order": "ASC",
+ "quick_entry": 1,
+ "permissions": [
+  {
+   "role": "Fleet Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "TMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Request User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Planner",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Dispatcher",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Finance Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

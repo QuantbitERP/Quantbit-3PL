@@ -1,0 +1,191 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "inquiry_date",
+  "customer",
+  "transport_mode",
+  "origin_port",
+  "column_break_1",
+  "destination_port",
+  "commodity_group",
+  "packages",
+  "column_break_2",
+  "gross_weight_kg",
+  "volume_cbm",
+  "matched_tariff",
+  "column_break_3",
+  "sell_rate",
+  "quotation",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Rate Inquiry Details"
+  },
+  {
+   "fieldname": "inquiry_date",
+   "fieldtype": "Date",
+   "label": "Inquiry Date",
+   "reqd": 1,
+   "description": "Date of inquiry",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1,
+   "description": "Inquiring customer",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "transport_mode",
+   "fieldtype": "Link",
+   "label": "Transport Mode",
+   "options": "Logistics Transport Mode",
+   "reqd": 1,
+   "description": "Mode",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "origin_port",
+   "fieldtype": "Link",
+   "label": "Origin Port",
+   "options": "Logistics Location",
+   "reqd": 1,
+   "description": "Origin"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "destination_port",
+   "fieldtype": "Link",
+   "label": "Destination Port",
+   "options": "Logistics Location",
+   "reqd": 1,
+   "description": "Destination"
+  },
+  {
+   "fieldname": "commodity_group",
+   "fieldtype": "Link",
+   "label": "Commodity Group",
+   "options": "Commodity Group",
+   "description": "Commodity"
+  },
+  {
+   "fieldname": "packages",
+   "fieldtype": "Int",
+   "label": "Packages",
+   "description": "Packages"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gross_weight_kg",
+   "fieldtype": "Float",
+   "label": "Gross Weight Kg",
+   "description": "Weight"
+  },
+  {
+   "fieldname": "volume_cbm",
+   "fieldtype": "Float",
+   "label": "Volume CBM",
+   "description": "Volume"
+  },
+  {
+   "fieldname": "matched_tariff",
+   "fieldtype": "Link",
+   "label": "Matched Tariff",
+   "options": "Freight Tariff",
+   "description": "System-matched tariff"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sell_rate",
+   "fieldtype": "Currency",
+   "label": "Sell Rate",
+   "description": "Quoted sell rate"
+  },
+  {
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "Quotation",
+   "options": "Freight Quotation",
+   "description": "Resulting quotation"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nQuoted\nConverted\nLapsed",
+   "description": "Status",
+   "default": "Open",
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Freight Forwarding System(FFMS)",
+ "name": "Freight Rate Inquiry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "hash",
+ "naming_rule": "Expression"
+}

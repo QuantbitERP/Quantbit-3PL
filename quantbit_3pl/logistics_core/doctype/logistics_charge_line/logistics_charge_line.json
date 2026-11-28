@@ -1,0 +1,283 @@
+{
+ "doctype": "DocType",
+ "name": "Logistics Charge Line",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_tab_details",
+  "layout_section_1",
+  "charge_code",
+  "charge_type",
+  "quantity",
+  "layout_column_1_2",
+  "unit_rate",
+  "currency",
+  "total_amount",
+  "layout_section_2",
+  "charge_description",
+  "rate_basis",
+  "uom",
+  "layout_column_2_2",
+  "exchange_rate",
+  "segment",
+  "layout_section_3",
+  "tax_template",
+  "layout_column_3_2",
+  "tax_amount",
+  "layout_tab_billing",
+  "layout_section_4",
+  "invoice_doctype",
+  "invoice_reference",
+  "layout_column_4_2",
+  "billing_status",
+  "immutable",
+  "layout_tab_source",
+  "layout_section_5",
+  "source_doctype",
+  "source_document",
+  "layout_column_5_2",
+  "source_module",
+  "source_line_key",
+  "layout_section_6",
+  "notes",
+  "charge_line_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_details",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "charge_code",
+   "label": "Charge Code",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Item",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "charge_type",
+   "label": "Charge Type",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Revenue\nCost",
+   "in_list_view": 1,
+   "columns": 2,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "quantity",
+   "label": "Quantity",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "unit_rate",
+   "label": "Unit Rate",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Currency",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "total_amount",
+   "label": "Total Amount",
+   "fieldtype": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Pricing"
+  },
+  {
+   "fieldname": "charge_description",
+   "label": "Charge Description",
+   "fieldtype": "Data",
+   "fetch_from": "charge_code.item_name",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "rate_basis",
+   "label": "Rate Basis",
+   "fieldtype": "Link",
+   "options": "Logistics Rate Basis",
+   "fetch_from": "charge_code.custom_ils_rate_basis",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "uom",
+   "label": "UOM",
+   "fieldtype": "Link",
+   "options": "UOM",
+   "fetch_from": "charge_code.stock_uom",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exchange_rate",
+   "label": "Exchange Rate",
+   "fieldtype": "Float",
+   "default": "1"
+  },
+  {
+   "fieldname": "segment",
+   "label": "Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Tax"
+  },
+  {
+   "fieldname": "tax_template",
+   "label": "Tax Template",
+   "fieldtype": "Link",
+   "options": "Item Tax Template"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_amount",
+   "label": "Tax Amount",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "layout_tab_billing",
+   "label": "Billing",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Invoice"
+  },
+  {
+   "fieldname": "invoice_doctype",
+   "label": "Invoice Doctype",
+   "fieldtype": "Select",
+   "options": "\nSales Invoice\nPurchase Invoice",
+   "depends_on": "eval:doc.billing_status === \"Invoiced\" || !!doc.invoice_reference",
+   "mandatory_depends_on": "eval:doc.billing_status === \"Invoiced\""
+  },
+  {
+   "fieldname": "invoice_reference",
+   "label": "Invoice Reference",
+   "fieldtype": "Dynamic Link",
+   "options": "invoice_doctype",
+   "depends_on": "invoice_doctype",
+   "mandatory_depends_on": "eval:doc.billing_status === \"Invoiced\" && !!doc.invoice_doctype"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billing_status",
+   "label": "Billing Status",
+   "fieldtype": "Select",
+   "options": "Unbilled\nIn Billing Batch\nInvoiced\nCancelled",
+   "default": "Unbilled"
+  },
+  {
+   "fieldname": "immutable",
+   "label": "Immutable",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "layout_tab_source",
+   "label": "Source",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Reference"
+  },
+  {
+   "fieldname": "source_doctype",
+   "label": "Source Doctype",
+   "fieldtype": "Link",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "source_document",
+   "label": "Source Document",
+   "fieldtype": "Dynamic Link",
+   "options": "source_doctype",
+   "depends_on": "source_doctype"
+  },
+  {
+   "fieldname": "layout_column_5_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source_module",
+   "label": "Source Module",
+   "fieldtype": "Select",
+   "options": "\nFFMS\nCFS\nTMS\nWMS\nShared\nManual"
+  },
+  {
+   "fieldname": "source_line_key",
+   "label": "Source Line Key",
+   "fieldtype": "Data",
+   "description": "UUID of the source line within the source document"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "charge_line_id",
+   "label": "Charge Line ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "description": "Immutable unique line identifier (UUID)",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "default": "__auto__"
+  }
+ ],
+ "permissions": [],
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

@@ -1,0 +1,119 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "handling_unit",
+  "hu_type",
+  "column_break_1",
+  "gross_weight",
+  "expected_weight",
+  "column_break_2",
+  "weight_variance_percent",
+  "closed",
+  "column_break_3",
+  "label_printed"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Handling Unit Summary"
+  },
+  {
+   "fieldname": "handling_unit",
+   "fieldtype": "Link",
+   "label": "Handling Unit",
+   "options": "WMS Handling Unit",
+   "reqd": 1,
+   "description": "Handling Unit",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "hu_type",
+   "fieldtype": "Select",
+   "label": "Hu Type",
+   "options": "Pallet\nCarton\nCase\nTote\nContainer\nOther",
+   "description": "HU Type",
+   "in_list_view": 1,
+   "columns": 2,
+   "fetch_from": "handling_unit.hu_type"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gross_weight",
+   "fieldtype": "Float",
+   "label": "Gross Weight",
+   "description": "Weighed",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "expected_weight",
+   "fieldtype": "Float",
+   "label": "Expected Weight",
+   "description": "Computed",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "weight_variance_percent",
+   "fieldtype": "Percent",
+   "label": "Weight Variance Percent",
+   "description": "Variance %",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "closed",
+   "fieldtype": "Check",
+   "label": "Closed",
+   "description": "Closed",
+   "in_list_view": 1,
+   "columns": 1,
+   "fetch_from": "handling_unit.status",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "label_printed",
+   "fieldtype": "Check",
+   "label": "Label Printed",
+   "description": "Label printed",
+   "in_list_view": 1,
+   "columns": 1,
+   "fetch_from": "handling_unit.label_printed",
+   "default": "0"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Packing List HU",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "allow_bulk_edit": 1,
+ "autoname": "hash"
+}

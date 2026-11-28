@@ -1,0 +1,352 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Rate Line",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_section_1",
+  "charge_item",
+  "rate_basis",
+  "rate",
+  "uom",
+  "layout_column_1_2",
+  "vehicle_type",
+  "container_type",
+  "temperature_class",
+  "active",
+  "layout_section_2",
+  "origin",
+  "destination",
+  "layout_column_2_2",
+  "origin_zone",
+  "destination_zone",
+  "layout_section_3",
+  "rate_type",
+  "charge_period",
+  "minimum_amount",
+  "maximum_amount",
+  "layout_column_3_2",
+  "lump_sum",
+  "round_trip_rate",
+  "empty_return_rate",
+  "layout_section_4",
+  "weight_from",
+  "weight_to",
+  "volume_from",
+  "volume_to",
+  "layout_column_4_2",
+  "distance_from",
+  "distance_to",
+  "quantity_from",
+  "quantity_to",
+  "layout_section_5",
+  "detention_rule",
+  "layout_column_5_2",
+  "fuel_surcharge_rule",
+  "layout_section_6",
+  "carrier_free_minutes",
+  "loading_free_minutes",
+  "unloading_free_minutes",
+  "rate_line_id",
+  "layout_column_6_2",
+  "driver_allowance_included",
+  "tolls_included",
+  "fuel_included",
+  "tax_included"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "charge_item",
+   "label": "Charge Item",
+   "fieldtype": "Link",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "rate_basis",
+   "label": "Rate Basis",
+   "fieldtype": "Link",
+   "options": "Logistics Rate Basis",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rate",
+   "label": "Rate",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "uom",
+   "label": "UOM",
+   "fieldtype": "Link",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vehicle_type",
+   "label": "Vehicle Type",
+   "fieldtype": "Link",
+   "options": "Transport Vehicle Type",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "container_type",
+   "label": "Container Type",
+   "fieldtype": "Link",
+   "options": "Logistics Container Type"
+  },
+  {
+   "fieldname": "temperature_class",
+   "label": "Temperature Class",
+   "fieldtype": "Link",
+   "options": "Temperature Class"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Lane"
+  },
+  {
+   "fieldname": "origin",
+   "label": "Origin",
+   "fieldtype": "Link",
+   "options": "Logistics Location",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "destination",
+   "label": "Destination",
+   "fieldtype": "Link",
+   "options": "Logistics Location"
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "origin_zone",
+   "label": "Origin Zone",
+   "fieldtype": "Link",
+   "options": "Logistics Location Group",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "destination_zone",
+   "label": "Destination Zone",
+   "fieldtype": "Link",
+   "options": "Logistics Location Group"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Pricing"
+  },
+  {
+   "fieldname": "rate_type",
+   "label": "Rate Type",
+   "fieldtype": "Link",
+   "options": "Logistics Rate Type"
+  },
+  {
+   "fieldname": "charge_period",
+   "label": "Charge Period",
+   "fieldtype": "Link",
+   "options": "Logistics Charge Period"
+  },
+  {
+   "fieldname": "minimum_amount",
+   "label": "Minimum Amount",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "maximum_amount",
+   "label": "Maximum Amount",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lump_sum",
+   "label": "Lump Sum",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "round_trip_rate",
+   "label": "Round Trip Rate",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "empty_return_rate",
+   "label": "Empty Return Rate",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Slabs",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.weight_from || doc.weight_to || doc.volume_from || doc.volume_to || doc.distance_from || doc.distance_to || doc.quantity_from || doc.quantity_to"
+  },
+  {
+   "fieldname": "weight_from",
+   "label": "Weight From",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "weight_to",
+   "label": "Weight To",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "volume_from",
+   "label": "Volume From",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "volume_to",
+   "label": "Volume To",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "distance_from",
+   "label": "Distance From",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "distance_to",
+   "label": "Distance To",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "quantity_from",
+   "label": "Quantity From",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "quantity_to",
+   "label": "Quantity To",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Surcharges",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.detention_rule || doc.fuel_surcharge_rule"
+  },
+  {
+   "fieldname": "detention_rule",
+   "label": "Detention Rule",
+   "fieldtype": "Link",
+   "options": "Detention Rule"
+  },
+  {
+   "fieldname": "layout_column_5_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fuel_surcharge_rule",
+   "label": "Fuel Surcharge Rule",
+   "fieldtype": "Link",
+   "options": "Fuel Surcharge Rule"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Buy Terms",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.carrier_free_minutes || doc.loading_free_minutes || doc.unloading_free_minutes || doc.driver_allowance_included || doc.tolls_included || doc.fuel_included || doc.tax_included",
+   "depends_on": "eval:parent.rate_direction=='Buy'"
+  },
+  {
+   "fieldname": "carrier_free_minutes",
+   "label": "Carrier Free Minutes",
+   "fieldtype": "Int",
+   "depends_on": "eval:parent.rate_direction=='Buy'"
+  },
+  {
+   "fieldname": "loading_free_minutes",
+   "label": "Loading Free Minutes",
+   "fieldtype": "Int",
+   "depends_on": "eval:parent.rate_direction=='Buy'"
+  },
+  {
+   "fieldname": "unloading_free_minutes",
+   "label": "Unloading Free Minutes",
+   "fieldtype": "Int",
+   "depends_on": "eval:parent.rate_direction=='Buy'"
+  },
+  {
+   "fieldname": "rate_line_id",
+   "label": "Rate Line ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "layout_column_6_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "driver_allowance_included",
+   "label": "Driver Allowance Included",
+   "fieldtype": "Check",
+   "depends_on": "eval:parent.rate_direction=='Buy'"
+  },
+  {
+   "fieldname": "tolls_included",
+   "label": "Tolls Included",
+   "fieldtype": "Check",
+   "depends_on": "eval:parent.rate_direction=='Buy'"
+  },
+  {
+   "fieldname": "fuel_included",
+   "label": "Fuel Included",
+   "fieldtype": "Check",
+   "depends_on": "eval:parent.rate_direction=='Buy'"
+  },
+  {
+   "fieldname": "tax_included",
+   "label": "Tax Included",
+   "fieldtype": "Check",
+   "depends_on": "eval:parent.rate_direction=='Buy'"
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1
+}

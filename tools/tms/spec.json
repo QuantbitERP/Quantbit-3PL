@@ -1,0 +1,7549 @@
+{
+ "doctypes": {
+  "Transport Settings": {
+   "kind": "master",
+   "id": "TMS-M-001",
+   "name": "Transport Settings",
+   "meta": "TMS-M-001",
+   "badge": "BUILD, SLIMMED",
+   "fields": [
+    {
+     "fieldname": "default_distance_uom",
+     "type": "Link/UOM",
+     "reqd": "Yes",
+     "purpose": "Distance unit used for routes and trips",
+     "options": []
+    },
+    {
+     "fieldname": "default_weight_uom",
+     "type": "Link/UOM",
+     "reqd": "Yes",
+     "purpose": "Weight unit; all totals are normalised to it",
+     "options": []
+    },
+    {
+     "fieldname": "default_volume_uom",
+     "type": "Link/UOM",
+     "reqd": "Yes",
+     "purpose": "Volume unit; all totals are normalised to it",
+     "options": []
+    },
+    {
+     "fieldname": "default_fuel_uom",
+     "type": "Link/UOM",
+     "reqd": "No",
+     "purpose": "Fuel unit",
+     "options": []
+    },
+    {
+     "fieldname": "default_temperature_uom",
+     "type": "Link/UOM",
+     "reqd": "No",
+     "purpose": "Temperature unit",
+     "options": []
+    },
+    {
+     "fieldname": "default_transport_facility",
+     "type": "Link/Logistics Facility",
+     "reqd": "No",
+     "purpose": "Default dispatch facility",
+     "options": []
+    },
+    {
+     "fieldname": "default_service_type",
+     "type": "Link/Logistics Service Type",
+     "reqd": "Yes",
+     "purpose": "Service type for road jobs (Road Transport)",
+     "options": []
+    },
+    {
+     "fieldname": "default_transport_mode",
+     "type": "Link/Logistics Transport Mode",
+     "reqd": "Yes",
+     "purpose": "Mode written to Logistics Job (ROAD)",
+     "options": []
+    },
+    {
+     "fieldname": "charge_item_group",
+     "type": "Link/Item Group",
+     "reqd": "Yes",
+     "purpose": "Item Group for transport charge items (default Logistics Charges)",
+     "options": []
+    },
+    {
+     "fieldname": "expense_item_group",
+     "type": "Link/Item Group",
+     "reqd": "Yes",
+     "purpose": "Item Group for trip expense items (default Transport Expenses)",
+     "options": []
+    },
+    {
+     "fieldname": "require_transport_request_approval",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Request goes through Workflow approval before jobs are created",
+     "options": []
+    },
+    {
+     "fieldname": "allow_job_without_transport_request",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Allow ad-hoc jobs (still linked to a Logistics Job)",
+     "options": []
+    },
+    {
+     "fieldname": "credit_check_on_request",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "ERPNext credit limit check on request submit",
+     "options": [
+      "Block",
+      "Warn",
+      "Off"
+     ]
+    },
+    {
+     "fieldname": "duplicate_check_window_hours",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Window for duplicate request detection on customer + route + pickup date",
+     "options": []
+    },
+    {
+     "fieldname": "allow_multi_job_trip",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Allow more than one job on a trip",
+     "options": []
+    },
+    {
+     "fieldname": "allow_multi_customer_trip",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Allow jobs of several customers on one trip (customer flag can still forbid)",
+     "options": []
+    },
+    {
+     "fieldname": "allow_vehicle_overbooking",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Allow volume or package overbooking within tolerance (never weight)",
+     "options": []
+    },
+    {
+     "fieldname": "capacity_tolerance_percent",
+     "type": "Percent",
+     "reqd": "No",
+     "purpose": "Volume/package tolerance when overbooking is allowed",
+     "options": []
+    },
+    {
+     "fieldname": "max_driving_minutes_per_day",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Driver hours limit checked at dispatch",
+     "options": []
+    },
+    {
+     "fieldname": "min_rest_minutes_between_trips",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Minimum rest between a driver's trips",
+     "options": []
+    },
+    {
+     "fieldname": "require_commercial_lock_before_trip",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Job must have a locked sell rate before dispatch",
+     "options": []
+    },
+    {
+     "fieldname": "document_expiry_reminder_days",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Default reminder days for vehicle and driver documents",
+     "options": []
+    },
+    {
+     "fieldname": "block_on_overdue_maintenance",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Block dispatch when a blocking Maintenance Rule is overdue",
+     "options": []
+    },
+    {
+     "fieldname": "bill_on",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Event that makes charge lines billable",
+     "options": [
+      "POD Verified",
+      "Job Completed",
+      "Trip Completed",
+      "Manual Release"
+     ]
+    },
+    {
+     "fieldname": "billing_quantity_on_shortage",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Quantity billed when POD shows a shortage",
+     "options": [
+      "Ordered Quantity",
+      "Delivered Quantity",
+      "Per Contract"
+     ]
+    },
+    {
+     "fieldname": "pod_due_hours",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Hours after delivery before a missing POD is flagged",
+     "options": []
+    },
+    {
+     "fieldname": "cancellation_charge_after",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Point after which customer cancellation is charged",
+     "options": [
+      "Vehicle Assigned",
+      "Dispatched",
+      "Arrived at Pickup",
+      "Never"
+     ]
+    },
+    {
+     "fieldname": "auto_resolve_customer_rate",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Resolve sell rates on request submit",
+     "options": []
+    },
+    {
+     "fieldname": "auto_resolve_transporter_rate",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Resolve buy rates when a transporter is assigned",
+     "options": []
+    },
+    {
+     "fieldname": "rate_exception_requires_approval",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Manual rates need Rate Exception approval",
+     "options": []
+    },
+    {
+     "fieldname": "auto_create_charge_entries",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Create Logistics Charge Entry when a Transport Job is submitted",
+     "options": []
+    },
+    {
+     "fieldname": "auto_create_transporter_trip_order",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Create the Purchase Order (trip order) when a subcontracted trip is planned",
+     "options": []
+    },
+    {
+     "fieldname": "tender_response_hours",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Default hours a transporter has to accept a trip order",
+     "options": []
+    },
+    {
+     "fieldname": "auto_calculate_detention",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Create detention charge lines when a stop departs",
+     "options": []
+    },
+    {
+     "fieldname": "auto_calculate_fuel_surcharge",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Add fuel surcharge lines from Fuel Surcharge Rule",
+     "options": []
+    },
+    {
+     "fieldname": "internal_fleet_cost_posting_enabled",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Post own-fleet trip cost to jobs by Journal Entry",
+     "options": []
+    },
+    {
+     "fieldname": "auto_create_cost_allocation",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Create Transport Cost Allocation when a trip completes",
+     "options": []
+    },
+    {
+     "fieldname": "default_allocation_basis",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Basis to split trip cost across jobs",
+     "options": [
+      "Chargeable Weight",
+      "Weight",
+      "Volume",
+      "Distance",
+      "Pallets",
+      "Packages",
+      "Revenue",
+      "Equal"
+     ]
+    },
+    {
+     "fieldname": "require_trip_settlement",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Trip cannot be closed before Trip Settlement is submitted",
+     "options": []
+    },
+    {
+     "fieldname": "freight_bill_tolerance_percent",
+     "type": "Percent",
+     "reqd": "No",
+     "purpose": "Auto-approve freight bill variance up to this percent",
+     "options": []
+    },
+    {
+     "fieldname": "freight_bill_tolerance_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "\u2026 and up to this amount (both must hold)",
+     "options": []
+    },
+    {
+     "fieldname": "accrue_uninvoiced_trips",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Month-end accrual for completed trips without freight bill",
+     "options": []
+    },
+    {
+     "fieldname": "expense_tolerance_percent",
+     "type": "Percent",
+     "reqd": "No",
+     "purpose": "Expense above standard Item Price by more than this needs approval",
+     "options": []
+    },
+    {
+     "fieldname": "enable_telematics",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Process telematics messages",
+     "options": []
+    },
+    {
+     "fieldname": "default_telematics_provider",
+     "type": "Link/Telematics Provider",
+     "reqd": "No",
+     "purpose": "Default provider",
+     "options": []
+    },
+    {
+     "fieldname": "location_update_interval_minutes",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Expected position interval",
+     "options": []
+    },
+    {
+     "fieldname": "telematics_silence_alert_minutes",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Raise an alert when no position arrives for this long during a trip",
+     "options": []
+    },
+    {
+     "fieldname": "late_arrival_tolerance_minutes",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Tolerance before an arrival counts as late",
+     "options": []
+    },
+    {
+     "fieldname": "route_deviation_tolerance_km",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Distance off-route before a deviation is raised",
+     "options": []
+    },
+    {
+     "fieldname": "auto_create_route_deviation_exception",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Create an Issue for deviations",
+     "options": []
+    },
+    {
+     "fieldname": "temperature_excursion_tolerance",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Allowed drift outside the Temperature Class range",
+     "options": []
+    }
+   ]
+  },
+  "Customer Transport Profile \u2192 Customer": {
+   "kind": "reuse",
+   "id": "TMS-M-002",
+   "name": "Customer Transport Profile \u2192 Customer",
+   "meta": "TMS-M-002",
+   "badge": "REUSE ERPNEXT / FRAPPE",
+   "fields": [
+    {
+     "fieldname": "tms_billing_party",
+     "type": "Link/Customer",
+     "reqd": "No",
+     "purpose": "Bill-to party when different from the customer",
+     "options": []
+    },
+    {
+     "fieldname": "tms_default_billing_profile",
+     "type": "Link/Logistics Billing Profile",
+     "reqd": "No",
+     "purpose": "Billing profile for transport charges",
+     "options": []
+    },
+    {
+     "fieldname": "tms_default_service_profile",
+     "type": "Link/Transport Service Profile",
+     "reqd": "No",
+     "purpose": "Default service profile",
+     "options": []
+    },
+    {
+     "fieldname": "tms_default_route",
+     "type": "Link/Transport Route",
+     "reqd": "No",
+     "purpose": "Default route",
+     "options": []
+    },
+    {
+     "fieldname": "tms_preferred_transporter",
+     "type": "Link/Supplier",
+     "reqd": "No",
+     "purpose": "Preferred transporter",
+     "options": []
+    },
+    {
+     "fieldname": "tms_preferred_vehicle_type",
+     "type": "Link/Transport Vehicle Type",
+     "reqd": "No",
+     "purpose": "Preferred vehicle type",
+     "options": []
+    },
+    {
+     "fieldname": "tms_default_pickup_location",
+     "type": "Link/Logistics Location",
+     "reqd": "No",
+     "purpose": "Default pickup",
+     "options": []
+    },
+    {
+     "fieldname": "tms_default_delivery_location",
+     "type": "Link/Logistics Location",
+     "reqd": "No",
+     "purpose": "Default delivery",
+     "options": []
+    },
+    {
+     "fieldname": "tms_default_detention_rule",
+     "type": "Link/Detention Rule",
+     "reqd": "No",
+     "purpose": "Customer detention rule",
+     "options": []
+    },
+    {
+     "fieldname": "tms_default_fuel_surcharge_rule",
+     "type": "Link/Fuel Surcharge Rule",
+     "reqd": "No",
+     "purpose": "Customer fuel surcharge rule",
+     "options": []
+    },
+    {
+     "fieldname": "tms_pod_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "POD required",
+     "options": []
+    },
+    {
+     "fieldname": "tms_signed_pod_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Signed POD required",
+     "options": []
+    },
+    {
+     "fieldname": "tms_pod_photo_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "At least one POD photo attachment required",
+     "options": []
+    },
+    {
+     "fieldname": "tms_temperature_log_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Temperature log required at POD",
+     "options": []
+    },
+    {
+     "fieldname": "tms_customer_reference_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Customer reference mandatory on request",
+     "options": []
+    },
+    {
+     "fieldname": "tms_purchase_order_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Customer PO number mandatory on request",
+     "options": []
+    },
+    {
+     "fieldname": "tms_allow_consolidated_trip",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Jobs may share a vehicle",
+     "options": []
+    },
+    {
+     "fieldname": "tms_allow_multi_customer_trip",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Cargo may travel with other customers' cargo",
+     "options": []
+    },
+    {
+     "fieldname": "tms_billing_quantity_on_shortage",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Overrides Transport Settings when set",
+     "options": [
+      "",
+      "Ordered Quantity",
+      "Delivered Quantity",
+      "Per Contract"
+     ]
+    },
+    {
+     "fieldname": "tms_pod_due_hours",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Overrides Transport Settings when set",
+     "options": []
+    }
+   ]
+  },
+  "Transport Route": {
+   "kind": "master",
+   "id": "TMS-M-003",
+   "name": "Transport Route",
+   "meta": "TMS-M-003",
+   "badge": "BUILD",
+   "fields": [
+    {
+     "fieldname": "route_code",
+     "type": "Data, unique",
+     "reqd": "Yes",
+     "purpose": "Unique code (autoname)",
+     "options": []
+    },
+    {
+     "fieldname": "route_name",
+     "type": "Data",
+     "reqd": "Yes",
+     "purpose": "Name",
+     "options": []
+    },
+    {
+     "fieldname": "company",
+     "type": "Link/Company",
+     "reqd": "No",
+     "purpose": "Blank = all companies",
+     "options": []
+    },
+    {
+     "fieldname": "origin",
+     "type": "Link/Logistics Location",
+     "reqd": "Yes",
+     "purpose": "Origin",
+     "options": []
+    },
+    {
+     "fieldname": "destination",
+     "type": "Link/Logistics Location",
+     "reqd": "Yes",
+     "purpose": "Destination",
+     "options": []
+    },
+    {
+     "fieldname": "origin_zone",
+     "type": "Link/Logistics Location Group",
+     "reqd": "No",
+     "purpose": "Origin zone (was route_cluster)",
+     "options": []
+    },
+    {
+     "fieldname": "destination_zone",
+     "type": "Link/Logistics Location Group",
+     "reqd": "No",
+     "purpose": "Destination zone",
+     "options": []
+    },
+    {
+     "fieldname": "transport_mode",
+     "type": "Link/Logistics Transport Mode",
+     "reqd": "No",
+     "purpose": "Default ROAD",
+     "options": []
+    },
+    {
+     "fieldname": "default_segment",
+     "type": "Link/Logistics Segment",
+     "reqd": "No",
+     "purpose": "Segment defaulted to jobs on this route",
+     "options": []
+    },
+    {
+     "fieldname": "route_manager",
+     "type": "Link/Employee",
+     "reqd": "No",
+     "purpose": "Route manager",
+     "options": []
+    },
+    {
+     "fieldname": "distance",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Planned distance",
+     "options": []
+    },
+    {
+     "fieldname": "distance_uom",
+     "type": "Link/UOM",
+     "reqd": "No",
+     "purpose": "Default from Transport Settings",
+     "options": []
+    },
+    {
+     "fieldname": "transit_hours",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Planned transit time",
+     "options": []
+    },
+    {
+     "fieldname": "default_service_profile",
+     "type": "Link/Transport Service Profile",
+     "reqd": "No",
+     "purpose": "Default service profile",
+     "options": []
+    },
+    {
+     "fieldname": "cross_border",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Crosses a border; enables transit permit check",
+     "options": []
+    },
+    {
+     "fieldname": "customs_clearance_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Customs stop required",
+     "options": []
+    },
+    {
+     "fieldname": "hazardous_allowed",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "DG cargo allowed on this route",
+     "options": []
+    },
+    {
+     "fieldname": "temperature_controlled_allowed",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Reefer allowed",
+     "options": []
+    },
+    {
+     "fieldname": "toll_route",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Toll costs expected",
+     "options": []
+    },
+    {
+     "fieldname": "active",
+     "type": "Check",
+     "reqd": "Yes",
+     "purpose": "Active",
+     "options": []
+    },
+    {
+     "fieldname": "stops",
+     "type": "Table/Transport Route Stop",
+     "reqd": "No",
+     "purpose": "Planned stops",
+     "options": []
+    },
+    {
+     "fieldname": "notes",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "Notes",
+     "options": []
+    },
+    {
+     "fieldname": "legacy_route_code",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Legacy Oracle route code",
+     "options": []
+    }
+   ]
+  },
+  "Transport Route Stop": {
+   "kind": "child",
+   "id": null,
+   "name": "Transport Route Stop",
+   "meta": "Child Table",
+   "badge": "",
+   "fields": [
+    {
+     "fieldname": "stop_id",
+     "type": "Data, immutable",
+     "reqd": "Yes",
+     "purpose": "Hidden UUID",
+     "options": []
+    },
+    {
+     "fieldname": "sequence",
+     "type": "Int",
+     "reqd": "Yes",
+     "purpose": "Order",
+     "options": []
+    },
+    {
+     "fieldname": "location",
+     "type": "Link/Logistics Location",
+     "reqd": "Yes",
+     "purpose": "Stop location",
+     "options": []
+    },
+    {
+     "fieldname": "stop_type",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Stop type",
+     "options": [
+      "Pickup",
+      "Delivery",
+      "Via",
+      "Border",
+      "Customs",
+      "Rest",
+      "Fuel",
+      "Toll"
+     ]
+    },
+    {
+     "fieldname": "distance_from_previous",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Distance from previous stop",
+     "options": []
+    },
+    {
+     "fieldname": "cumulative_distance",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "Computed",
+     "options": []
+    },
+    {
+     "fieldname": "transit_hours_from_previous",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Transit hours",
+     "options": []
+    },
+    {
+     "fieldname": "clearance_type",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Customs clearance",
+     "options": [
+      "",
+      "Export",
+      "Import",
+      "Transit"
+     ]
+    },
+    {
+     "fieldname": "clearing_agent",
+     "type": "Link/Supplier",
+     "reqd": "No",
+     "purpose": "Clearing agent",
+     "options": []
+    },
+    {
+     "fieldname": "mandatory_stop",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Cannot be skipped",
+     "options": []
+    },
+    {
+     "fieldname": "planned_stop_minutes",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Planned dwell time",
+     "options": []
+    }
+   ]
+  },
+  "Route Cluster \u2192 Logistics Location Group": {
+   "kind": "corereuse",
+   "id": "TMS-M-004",
+   "name": "Route Cluster \u2192 Logistics Location Group",
+   "meta": "TMS-M-004",
+   "badge": "REUSE LOGISTICS_CORE",
+   "fields": [
+    {
+     "fieldname": "tms_is_route_zone",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Show this group in transport zone pickers",
+     "options": []
+    },
+    {
+     "fieldname": "tms_country",
+     "type": "Link/Country",
+     "reqd": "No",
+     "purpose": "Country",
+     "options": []
+    },
+    {
+     "fieldname": "tms_planning_manager",
+     "type": "Link/Employee",
+     "reqd": "No",
+     "purpose": "Planning manager",
+     "options": []
+    },
+    {
+     "fieldname": "tms_default_facility",
+     "type": "Link/Logistics Facility",
+     "reqd": "No",
+     "purpose": "Dispatch facility for the zone",
+     "options": []
+    }
+   ]
+  },
+  "Transport Vehicle Type": {
+   "kind": "master",
+   "id": "TMS-M-005",
+   "name": "Transport Vehicle Type",
+   "meta": "TMS-M-005",
+   "badge": "BUILD",
+   "fields": [
+    {
+     "fieldname": "vehicle_type_code",
+     "type": "Data, unique",
+     "reqd": "Yes",
+     "purpose": "Unique code",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle_type_name",
+     "type": "Data",
+     "reqd": "Yes",
+     "purpose": "Name",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle_category",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Category",
+     "options": [
+      "Truck",
+      "Tractor Unit",
+      "Trailer",
+      "Van",
+      "Pickup",
+      "Tanker",
+      "Other"
+     ]
+    },
+    {
+     "fieldname": "body_type",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Body",
+     "options": [
+      "Box",
+      "Curtain Side",
+      "Flatbed",
+      "Reefer",
+      "Tanker",
+      "Tipper",
+      "Low Bed",
+      "Container Chassis",
+      "Other"
+     ]
+    },
+    {
+     "fieldname": "maximum_weight",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Legal payload; hard limit at dispatch",
+     "options": []
+    },
+    {
+     "fieldname": "weight_uom",
+     "type": "Link/UOM",
+     "reqd": "No",
+     "purpose": "Weight unit",
+     "options": []
+    },
+    {
+     "fieldname": "maximum_volume",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Volume capacity",
+     "options": []
+    },
+    {
+     "fieldname": "volume_uom",
+     "type": "Link/UOM",
+     "reqd": "No",
+     "purpose": "Volume unit",
+     "options": []
+    },
+    {
+     "fieldname": "length",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Length",
+     "options": []
+    },
+    {
+     "fieldname": "width",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Width",
+     "options": []
+    },
+    {
+     "fieldname": "height",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Height",
+     "options": []
+    },
+    {
+     "fieldname": "dimension_uom",
+     "type": "Link/UOM",
+     "reqd": "No",
+     "purpose": "Dimension unit",
+     "options": []
+    },
+    {
+     "fieldname": "maximum_packages",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Package capacity",
+     "options": []
+    },
+    {
+     "fieldname": "maximum_pallets",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Pallet capacity",
+     "options": []
+    },
+    {
+     "fieldname": "max_containers_teu",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Container capacity in TEU",
+     "options": []
+    },
+    {
+     "fieldname": "number_of_axles",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Axles",
+     "options": []
+    },
+    {
+     "fieldname": "temperature_controlled",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Reefer",
+     "options": []
+    },
+    {
+     "fieldname": "container_transport",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Carries containers",
+     "options": []
+    },
+    {
+     "fieldname": "hazardous_allowed",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "ADR/DG equipped",
+     "options": []
+    },
+    {
+     "fieldname": "crane_equipped",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Crane",
+     "options": []
+    },
+    {
+     "fieldname": "standard_cost_per_km",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "Standard own-fleet cost estimate",
+     "options": []
+    },
+    {
+     "fieldname": "active",
+     "type": "Check",
+     "reqd": "Yes",
+     "purpose": "Active",
+     "options": []
+    },
+    {
+     "fieldname": "notes",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "Notes",
+     "options": []
+    }
+   ]
+  },
+  "Transport Service Profile": {
+   "kind": "master",
+   "id": "TMS-M-006",
+   "name": "Transport Service Profile",
+   "meta": "TMS-M-006",
+   "badge": "BUILD, SLIMMED",
+   "fields": [
+    {
+     "fieldname": "service_profile_code",
+     "type": "Data, unique",
+     "reqd": "Yes",
+     "purpose": "Unique code",
+     "options": []
+    },
+    {
+     "fieldname": "service_profile_name",
+     "type": "Data",
+     "reqd": "Yes",
+     "purpose": "Name",
+     "options": []
+    },
+    {
+     "fieldname": "logistics_service_type",
+     "type": "Link/Logistics Service Type",
+     "reqd": "Yes",
+     "purpose": "Core service type",
+     "options": []
+    },
+    {
+     "fieldname": "transport_mode",
+     "type": "Link/Logistics Transport Mode \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "Fetched from service type",
+     "options": []
+    },
+    {
+     "fieldname": "service_mode",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Service mode",
+     "options": [
+      "FTL",
+      "LTL",
+      "Container Haulage",
+      "Dedicated",
+      "Express",
+      "Milk Run"
+     ]
+    },
+    {
+     "fieldname": "movement_type",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Movement",
+     "options": [
+      "Door to Door",
+      "Pickup",
+      "Delivery",
+      "Port to Door",
+      "Door to Port",
+      "Shunting",
+      "Empty Repositioning"
+     ]
+    },
+    {
+     "fieldname": "default_segment",
+     "type": "Link/Logistics Segment",
+     "reqd": "No",
+     "purpose": "Segment default",
+     "options": []
+    },
+    {
+     "fieldname": "default_rate_basis",
+     "type": "Link/Logistics Rate Basis",
+     "reqd": "No",
+     "purpose": "Rate basis default",
+     "options": []
+    },
+    {
+     "fieldname": "dimension_calculation_profile",
+     "type": "Link/Dimension Calculation Profile",
+     "reqd": "No",
+     "purpose": "Chargeable weight rule",
+     "options": []
+    },
+    {
+     "fieldname": "default_vehicle_type",
+     "type": "Link/Transport Vehicle Type",
+     "reqd": "No",
+     "purpose": "Vehicle type default",
+     "options": []
+    },
+    {
+     "fieldname": "default_route",
+     "type": "Link/Transport Route",
+     "reqd": "No",
+     "purpose": "Route default",
+     "options": []
+    },
+    {
+     "fieldname": "dedicated_vehicle",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Dedicated vehicle",
+     "options": []
+    },
+    {
+     "fieldname": "consolidated_transport",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Consolidation allowed",
+     "options": []
+    },
+    {
+     "fieldname": "container_transport",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Container service",
+     "options": []
+    },
+    {
+     "fieldname": "round_trip",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Round trip",
+     "options": []
+    },
+    {
+     "fieldname": "temperature_class",
+     "type": "Link/Temperature Class",
+     "reqd": "No",
+     "purpose": "Required temperature class",
+     "options": []
+    },
+    {
+     "fieldname": "hazardous_allowed",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "DG allowed",
+     "options": []
+    },
+    {
+     "fieldname": "pod_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "POD required",
+     "options": []
+    },
+    {
+     "fieldname": "dock_appointment_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Dock appointment required",
+     "options": []
+    },
+    {
+     "fieldname": "trip_settlement_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Trip settlement required",
+     "options": []
+    },
+    {
+     "fieldname": "default_document_gate",
+     "type": "Link/Document Gate",
+     "reqd": "No",
+     "purpose": "Dispatch gate",
+     "options": []
+    },
+    {
+     "fieldname": "default_milestone_template",
+     "type": "Link/Milestone Template",
+     "reqd": "No",
+     "purpose": "Applied to the Logistics Job",
+     "options": []
+    },
+    {
+     "fieldname": "pre_trip_checklist_template",
+     "type": "Link/Logistics Checklist Template",
+     "reqd": "No",
+     "purpose": "Pre-trip inspection",
+     "options": []
+    },
+    {
+     "fieldname": "active",
+     "type": "Check",
+     "reqd": "Yes",
+     "purpose": "Active",
+     "options": []
+    },
+    {
+     "fieldname": "notes",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "Notes",
+     "options": []
+    }
+   ]
+  },
+  "Transport Expense Type \u2192 Item": {
+   "kind": "reuse",
+   "id": "TMS-M-007",
+   "name": "Transport Expense Type \u2192 Item",
+   "meta": "TMS-M-007",
+   "badge": "REUSE ERPNEXT / FRAPPE",
+   "fields": [
+    {
+     "fieldname": "tms_expense_category",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Category",
+     "options": [
+      "Fuel",
+      "Toll",
+      "Parking",
+      "Driver Allowance",
+      "Loading",
+      "Unloading",
+      "Weighbridge",
+      "Permit",
+      "Repair",
+      "Other"
+     ]
+    },
+    {
+     "fieldname": "tms_payable_to",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Who is paid",
+     "options": [
+      "Driver",
+      "Transporter",
+      "Vendor",
+      "Company Card"
+     ]
+    },
+    {
+     "fieldname": "tms_receipt_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Receipt attachment mandatory",
+     "options": []
+    },
+    {
+     "fieldname": "tms_approval_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Line approval needed",
+     "options": []
+    },
+    {
+     "fieldname": "tms_reimbursable",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Reimbursed to the driver",
+     "options": []
+    },
+    {
+     "fieldname": "tms_billable_to_customer",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Re-billed to customer",
+     "options": []
+    },
+    {
+     "fieldname": "tms_rebill_item",
+     "type": "Link/Item",
+     "reqd": "Cond",
+     "purpose": "Charge item for re-billing (mandatory if billable)",
+     "options": []
+    },
+    {
+     "fieldname": "tms_expense_claim_type",
+     "type": "Link/Expense Claim Type",
+     "reqd": "No",
+     "purpose": "HRMS claim type (optional)",
+     "options": []
+    }
+   ]
+  },
+  "Transport Rate Contract": {
+   "kind": "master",
+   "id": "TMS-M-008",
+   "name": "Transport Rate Contract",
+   "meta": "TMS-M-008",
+   "badge": "BUILD, SLIMMED",
+   "fields": [
+    {
+     "fieldname": "naming_series",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Series",
+     "options": []
+    },
+    {
+     "fieldname": "contract_name",
+     "type": "Data",
+     "reqd": "Yes",
+     "purpose": "Name",
+     "options": []
+    },
+    {
+     "fieldname": "contract",
+     "type": "Link/Contract",
+     "reqd": "Yes",
+     "purpose": "ERPNext Contract (was logistics_contract)",
+     "options": []
+    },
+    {
+     "fieldname": "rate_direction",
+     "type": "Select, read-only",
+     "reqd": "Yes",
+     "purpose": "From Contract type",
+     "options": [
+      "Sell",
+      "Buy"
+     ]
+    },
+    {
+     "fieldname": "company",
+     "type": "Link/Company \u00b7 fetch",
+     "reqd": "Yes",
+     "purpose": "From Contract",
+     "options": []
+    },
+    {
+     "fieldname": "party_type",
+     "type": "Select, read-only",
+     "reqd": "Yes",
+     "purpose": "Customer or Supplier",
+     "options": [
+      "Customer",
+      "Supplier"
+     ]
+    },
+    {
+     "fieldname": "party",
+     "type": "Dynamic Link \u00b7 fetch",
+     "reqd": "Yes",
+     "purpose": "From Contract",
+     "options": []
+    },
+    {
+     "fieldname": "billing_party",
+     "type": "Link/Customer",
+     "reqd": "No",
+     "purpose": "Sell only",
+     "options": []
+    },
+    {
+     "fieldname": "service_profile",
+     "type": "Link/Transport Service Profile",
+     "reqd": "No",
+     "purpose": "Service profile",
+     "options": []
+    },
+    {
+     "fieldname": "segment",
+     "type": "Link/Logistics Segment",
+     "reqd": "No",
+     "purpose": "Segment",
+     "options": []
+    },
+    {
+     "fieldname": "transport_mode",
+     "type": "Link/Logistics Transport Mode",
+     "reqd": "No",
+     "purpose": "Mode",
+     "options": []
+    },
+    {
+     "fieldname": "rate_type",
+     "type": "Link/Logistics Rate Type",
+     "reqd": "No",
+     "purpose": "Contract, Tariff, Spot\u2026",
+     "options": []
+    },
+    {
+     "fieldname": "route",
+     "type": "Link/Transport Route",
+     "reqd": "No",
+     "purpose": "Route",
+     "options": []
+    },
+    {
+     "fieldname": "origin_zone",
+     "type": "Link/Logistics Location Group",
+     "reqd": "No",
+     "purpose": "Origin zone",
+     "options": []
+    },
+    {
+     "fieldname": "destination_zone",
+     "type": "Link/Logistics Location Group",
+     "reqd": "No",
+     "purpose": "Destination zone",
+     "options": []
+    },
+    {
+     "fieldname": "currency",
+     "type": "Link/Currency",
+     "reqd": "Yes",
+     "purpose": "Currency",
+     "options": []
+    },
+    {
+     "fieldname": "valid_from",
+     "type": "Date",
+     "reqd": "Yes",
+     "purpose": "Default from Contract",
+     "options": []
+    },
+    {
+     "fieldname": "valid_to",
+     "type": "Date",
+     "reqd": "Yes",
+     "purpose": "Default from Contract",
+     "options": []
+    },
+    {
+     "fieldname": "minimum_invoice_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "Sell only",
+     "options": []
+    },
+    {
+     "fieldname": "payment_terms_template",
+     "type": "Link/Payment Terms Template",
+     "reqd": "No",
+     "purpose": "Buy override; default from Supplier",
+     "options": []
+    },
+    {
+     "fieldname": "priority",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Lower wins",
+     "options": []
+    },
+    {
+     "fieldname": "status",
+     "type": "Select, read-only",
+     "reqd": "Yes",
+     "purpose": "Computed from docstatus and dates",
+     "options": [
+      "Draft",
+      "Active",
+      "Expired",
+      "Suspended",
+      "Superseded"
+     ]
+    },
+    {
+     "fieldname": "rate_lines",
+     "type": "Table/Transport Rate Line",
+     "reqd": "Yes",
+     "purpose": "Rates",
+     "options": []
+    },
+    {
+     "fieldname": "notes",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "Notes",
+     "options": []
+    }
+   ]
+  },
+  "Transport Rate Line": {
+   "kind": "child",
+   "id": null,
+   "name": "Transport Rate Line",
+   "meta": "Child Table",
+   "badge": "",
+   "fields": [
+    {
+     "fieldname": "rate_line_id",
+     "type": "Data, immutable",
+     "reqd": "Yes",
+     "purpose": "Hidden UUID, stored on jobs",
+     "options": []
+    },
+    {
+     "fieldname": "origin",
+     "type": "Link/Logistics Location",
+     "reqd": "No",
+     "purpose": "Origin",
+     "options": []
+    },
+    {
+     "fieldname": "destination",
+     "type": "Link/Logistics Location",
+     "reqd": "No",
+     "purpose": "Destination",
+     "options": []
+    },
+    {
+     "fieldname": "origin_zone",
+     "type": "Link/Logistics Location Group",
+     "reqd": "No",
+     "purpose": "Origin zone",
+     "options": []
+    },
+    {
+     "fieldname": "destination_zone",
+     "type": "Link/Logistics Location Group",
+     "reqd": "No",
+     "purpose": "Destination zone",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle_type",
+     "type": "Link/Transport Vehicle Type",
+     "reqd": "No",
+     "purpose": "Vehicle type",
+     "options": []
+    },
+    {
+     "fieldname": "container_type",
+     "type": "Link/Logistics Container Type",
+     "reqd": "No",
+     "purpose": "Container type",
+     "options": []
+    },
+    {
+     "fieldname": "temperature_class",
+     "type": "Link/Temperature Class",
+     "reqd": "No",
+     "purpose": "Temperature class",
+     "options": []
+    },
+    {
+     "fieldname": "charge_item",
+     "type": "Link/Item",
+     "reqd": "Yes",
+     "purpose": "Charge item (Logistics Charges)",
+     "options": []
+    },
+    {
+     "fieldname": "rate_basis",
+     "type": "Link/Logistics Rate Basis",
+     "reqd": "Yes",
+     "purpose": "Per trip, per kg, per km\u2026",
+     "options": []
+    },
+    {
+     "fieldname": "rate_type",
+     "type": "Link/Logistics Rate Type",
+     "reqd": "No",
+     "purpose": "Overrides header",
+     "options": []
+    },
+    {
+     "fieldname": "charge_period",
+     "type": "Link/Logistics Charge Period",
+     "reqd": "No",
+     "purpose": "For time-based charges",
+     "options": []
+    },
+    {
+     "fieldname": "weight_from",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Slab",
+     "options": []
+    },
+    {
+     "fieldname": "weight_to",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Slab",
+     "options": []
+    },
+    {
+     "fieldname": "volume_from",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Slab",
+     "options": []
+    },
+    {
+     "fieldname": "volume_to",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Slab",
+     "options": []
+    },
+    {
+     "fieldname": "distance_from",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Slab",
+     "options": []
+    },
+    {
+     "fieldname": "distance_to",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Slab",
+     "options": []
+    },
+    {
+     "fieldname": "quantity_from",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Slab",
+     "options": []
+    },
+    {
+     "fieldname": "quantity_to",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Slab",
+     "options": []
+    },
+    {
+     "fieldname": "uom",
+     "type": "Link/UOM",
+     "reqd": "No",
+     "purpose": "Unit",
+     "options": []
+    },
+    {
+     "fieldname": "rate",
+     "type": "Currency",
+     "reqd": "Yes",
+     "purpose": "Rate",
+     "options": []
+    },
+    {
+     "fieldname": "minimum_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "Minimum",
+     "options": []
+    },
+    {
+     "fieldname": "maximum_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "Maximum",
+     "options": []
+    },
+    {
+     "fieldname": "lump_sum",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Rate is a lump sum",
+     "options": []
+    },
+    {
+     "fieldname": "round_trip_rate",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "Round trip",
+     "options": []
+    },
+    {
+     "fieldname": "empty_return_rate",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "Empty return",
+     "options": []
+    },
+    {
+     "fieldname": "detention_rule",
+     "type": "Link/Detention Rule",
+     "reqd": "No",
+     "purpose": "Detention",
+     "options": []
+    },
+    {
+     "fieldname": "fuel_surcharge_rule",
+     "type": "Link/Fuel Surcharge Rule",
+     "reqd": "No",
+     "purpose": "Fuel surcharge",
+     "options": []
+    },
+    {
+     "fieldname": "carrier_free_minutes",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Buy only (depends_on direction)",
+     "options": []
+    },
+    {
+     "fieldname": "loading_free_minutes",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Buy only",
+     "options": []
+    },
+    {
+     "fieldname": "unloading_free_minutes",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Buy only",
+     "options": []
+    },
+    {
+     "fieldname": "driver_allowance_included",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Buy only",
+     "options": []
+    },
+    {
+     "fieldname": "tolls_included",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Buy only",
+     "options": []
+    },
+    {
+     "fieldname": "fuel_included",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Buy only",
+     "options": []
+    },
+    {
+     "fieldname": "tax_included",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Buy only",
+     "options": []
+    },
+    {
+     "fieldname": "active",
+     "type": "Check",
+     "reqd": "Yes",
+     "purpose": "Active",
+     "options": []
+    }
+   ]
+  },
+  "Transport Vehicle \u2192 Vehicle": {
+   "kind": "reuse",
+   "id": "TMS-M-010",
+   "name": "Transport Vehicle \u2192 Vehicle",
+   "meta": "TMS-M-010",
+   "badge": "REUSE ERPNEXT / FRAPPE",
+   "fields": [
+    {
+     "fieldname": "tms_vehicle_type",
+     "type": "Link/Transport Vehicle Type",
+     "reqd": "Yes",
+     "purpose": "Vehicle type",
+     "options": []
+    },
+    {
+     "fieldname": "tms_ownership",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Ownership",
+     "options": [
+      "Own",
+      "Leased",
+      "Subcontracted",
+      "Market Hire"
+     ]
+    },
+    {
+     "fieldname": "tms_transporter",
+     "type": "Link/Supplier",
+     "reqd": "Cond",
+     "purpose": "Mandatory for Subcontracted and Market Hire",
+     "options": []
+    },
+    {
+     "fieldname": "tms_asset",
+     "type": "Link/Asset",
+     "reqd": "Cond",
+     "purpose": "Mandatory for Own and Leased",
+     "options": []
+    },
+    {
+     "fieldname": "tms_company",
+     "type": "Link/Company",
+     "reqd": "Cond",
+     "purpose": "Mandatory for Own and Leased",
+     "options": []
+    },
+    {
+     "fieldname": "tms_branch",
+     "type": "Link/Branch",
+     "reqd": "No",
+     "purpose": "Branch",
+     "options": []
+    },
+    {
+     "fieldname": "tms_active",
+     "type": "Check",
+     "reqd": "Yes",
+     "purpose": "Active",
+     "options": []
+    },
+    {
+     "fieldname": "tms_manufacturing_year",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Year",
+     "options": []
+    },
+    {
+     "fieldname": "tms_engine_number",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Engine number",
+     "options": []
+    },
+    {
+     "fieldname": "tms_maximum_weight",
+     "type": "Float \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "From vehicle type, editable",
+     "options": []
+    },
+    {
+     "fieldname": "tms_maximum_volume",
+     "type": "Float \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "From vehicle type, editable",
+     "options": []
+    },
+    {
+     "fieldname": "tms_number_of_axles",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Axles",
+     "options": []
+    },
+    {
+     "fieldname": "tms_crane_capacity",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Crane capacity",
+     "options": []
+    },
+    {
+     "fieldname": "tms_fuel_tank_capacity",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Tank capacity",
+     "options": []
+    },
+    {
+     "fieldname": "tms_temperature_controlled",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Reefer",
+     "options": []
+    },
+    {
+     "fieldname": "tms_container_transport",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Container chassis",
+     "options": []
+    },
+    {
+     "fieldname": "tms_hazardous_allowed",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "ADR equipped",
+     "options": []
+    },
+    {
+     "fieldname": "tms_current_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "Computed",
+     "options": [
+      "Available",
+      "On Trip",
+      "In Maintenance",
+      "Out of Service",
+      "Blocked",
+      "Disposed"
+     ]
+    },
+    {
+     "fieldname": "tms_current_location",
+     "type": "Link/Logistics Location",
+     "reqd": "No",
+     "purpose": "Last known location",
+     "options": []
+    },
+    {
+     "fieldname": "tms_last_position_lat",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "Telematics",
+     "options": []
+    },
+    {
+     "fieldname": "tms_last_position_lng",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "Telematics",
+     "options": []
+    },
+    {
+     "fieldname": "tms_last_position_at",
+     "type": "Datetime, read-only",
+     "reqd": "No",
+     "purpose": "Telematics",
+     "options": []
+    },
+    {
+     "fieldname": "tms_default_driver",
+     "type": "Link/Driver",
+     "reqd": "No",
+     "purpose": "Default driver",
+     "options": []
+    },
+    {
+     "fieldname": "tms_telematics_provider",
+     "type": "Link/Telematics Provider",
+     "reqd": "No",
+     "purpose": "Provider",
+     "options": []
+    },
+    {
+     "fieldname": "tms_telematics_vehicle_id",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "ID at the provider (unique)",
+     "options": []
+    },
+    {
+     "fieldname": "tms_next_service_date",
+     "type": "Date, read-only",
+     "reqd": "No",
+     "purpose": "From Maintenance Rule",
+     "options": []
+    },
+    {
+     "fieldname": "tms_next_service_odometer",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "From Maintenance Rule",
+     "options": []
+    },
+    {
+     "fieldname": "tms_documents",
+     "type": "Table/Transport Compliance Document",
+     "reqd": "No",
+     "purpose": "Registration, permit, fitness\u2026",
+     "options": []
+    },
+    {
+     "fieldname": "tms_compartments",
+     "type": "Table/Vehicle Compartment",
+     "reqd": "No",
+     "purpose": "Multi-temperature compartments",
+     "options": []
+    }
+   ]
+  },
+  "Transport Compliance Document": {
+   "kind": "child",
+   "id": null,
+   "name": "Transport Compliance Document",
+   "meta": "Child Table",
+   "badge": "",
+   "fields": [
+    {
+     "fieldname": "line_id",
+     "type": "Data, immutable",
+     "reqd": "Yes",
+     "purpose": "Hidden UUID",
+     "options": []
+    },
+    {
+     "fieldname": "document_type",
+     "type": "Link/Logistics Document Type",
+     "reqd": "Yes",
+     "purpose": "Filtered by applies_to",
+     "options": []
+    },
+    {
+     "fieldname": "document_number",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Number",
+     "options": []
+    },
+    {
+     "fieldname": "issue_date",
+     "type": "Date",
+     "reqd": "No",
+     "purpose": "Issue date",
+     "options": []
+    },
+    {
+     "fieldname": "expiry_date",
+     "type": "Date",
+     "reqd": "Cond",
+     "purpose": "Mandatory when type has expiry_required",
+     "options": []
+    },
+    {
+     "fieldname": "issuing_authority",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Authority",
+     "options": []
+    },
+    {
+     "fieldname": "status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "Computed daily",
+     "options": [
+      "Valid",
+      "Expiring",
+      "Expired",
+      "Pending Verification",
+      "Rejected"
+     ]
+    },
+    {
+     "fieldname": "attachment",
+     "type": "Attach",
+     "reqd": "Cond",
+     "purpose": "Mandatory when type has attachment_required",
+     "options": []
+    },
+    {
+     "fieldname": "verified_by",
+     "type": "Link/User, read-only",
+     "reqd": "No",
+     "purpose": "Verifier",
+     "options": []
+    },
+    {
+     "fieldname": "verified_at",
+     "type": "Datetime, read-only",
+     "reqd": "No",
+     "purpose": "Verified at",
+     "options": []
+    }
+   ]
+  },
+  "Vehicle Compartment": {
+   "kind": "child",
+   "id": null,
+   "name": "Vehicle Compartment",
+   "meta": "Child Table",
+   "badge": "",
+   "fields": [
+    {
+     "fieldname": "compartment_id",
+     "type": "Data, immutable",
+     "reqd": "Yes",
+     "purpose": "Hidden UUID",
+     "options": []
+    },
+    {
+     "fieldname": "compartment_number",
+     "type": "Data",
+     "reqd": "Yes",
+     "purpose": "Number",
+     "options": []
+    },
+    {
+     "fieldname": "compartment_type",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Type",
+     "options": [
+      "Dry",
+      "Chilled",
+      "Frozen",
+      "Tank",
+      "Other"
+     ]
+    },
+    {
+     "fieldname": "capacity_volume",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Capacity",
+     "options": []
+    },
+    {
+     "fieldname": "temperature_class",
+     "type": "Link/Temperature Class",
+     "reqd": "No",
+     "purpose": "Class it can hold",
+     "options": []
+    },
+    {
+     "fieldname": "minimum_temperature",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Min",
+     "options": []
+    },
+    {
+     "fieldname": "maximum_temperature",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Max",
+     "options": []
+    }
+   ]
+  },
+  "Transport Driver \u2192 Driver": {
+   "kind": "reuse",
+   "id": "TMS-M-011",
+   "name": "Transport Driver \u2192 Driver",
+   "meta": "TMS-M-011",
+   "badge": "REUSE ERPNEXT / FRAPPE",
+   "fields": [
+    {
+     "fieldname": "tms_driver_type",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Type",
+     "options": [
+      "Employee",
+      "Transporter",
+      "Freelance"
+     ]
+    },
+    {
+     "fieldname": "tms_company",
+     "type": "Link/Company",
+     "reqd": "No",
+     "purpose": "Company",
+     "options": []
+    },
+    {
+     "fieldname": "tms_branch",
+     "type": "Link/Branch",
+     "reqd": "No",
+     "purpose": "Branch",
+     "options": []
+    },
+    {
+     "fieldname": "tms_email",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Email",
+     "options": []
+    },
+    {
+     "fieldname": "tms_portal_user",
+     "type": "Link/User",
+     "reqd": "No",
+     "purpose": "Driver app user",
+     "options": []
+    },
+    {
+     "fieldname": "tms_licence_country",
+     "type": "Link/Country",
+     "reqd": "No",
+     "purpose": "Licence country",
+     "options": []
+    },
+    {
+     "fieldname": "tms_hazardous_certified",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "DG certified",
+     "options": []
+    },
+    {
+     "fieldname": "tms_hazardous_certificate_expiry",
+     "type": "Date",
+     "reqd": "Cond",
+     "purpose": "Mandatory when certified",
+     "options": []
+    },
+    {
+     "fieldname": "tms_shift_start_time",
+     "type": "Time",
+     "reqd": "No",
+     "purpose": "Shift start",
+     "options": []
+    },
+    {
+     "fieldname": "tms_shift_end_time",
+     "type": "Time",
+     "reqd": "No",
+     "purpose": "Shift end",
+     "options": []
+    },
+    {
+     "fieldname": "tms_default_vehicle",
+     "type": "Link/Vehicle",
+     "reqd": "No",
+     "purpose": "Default vehicle",
+     "options": []
+    },
+    {
+     "fieldname": "tms_current_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "Computed",
+     "options": [
+      "Available",
+      "On Trip",
+      "Off Duty",
+      "On Leave",
+      "Blocked"
+     ]
+    },
+    {
+     "fieldname": "tms_documents",
+     "type": "Table/Transport Compliance Document",
+     "reqd": "No",
+     "purpose": "Driver documents",
+     "options": []
+    },
+    {
+     "fieldname": "tms_legacy_driver_code",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Legacy Oracle code",
+     "options": []
+    }
+   ]
+  },
+  "Vehicle Document Type \u2192 Logistics Document Type": {
+   "kind": "corereuse",
+   "id": "TMS-M-012",
+   "name": "Vehicle Document Type \u2192 Logistics Document Type",
+   "meta": "TMS-M-012",
+   "badge": "REUSE LOGISTICS_CORE",
+   "fields": [
+    {
+     "fieldname": "tms_applicable_vehicle_type",
+     "type": "Link/Transport Vehicle Type",
+     "reqd": "No",
+     "purpose": "Limit to one vehicle type (blank = all)",
+     "options": []
+    }
+   ]
+  },
+  "Vehicle Inspection Template \u2192 Logistics Checklist Template": {
+   "kind": "corereuse",
+   "id": "TMS-M-013",
+   "name": "Vehicle Inspection Template \u2192 Logistics Checklist Template",
+   "meta": "TMS-M-013",
+   "badge": "REUSE LOGISTICS_CORE",
+   "fields": [
+    {
+     "fieldname": "tms_vehicle_type",
+     "type": "Link/Transport Vehicle Type",
+     "reqd": "No",
+     "purpose": "Vehicle type",
+     "options": []
+    },
+    {
+     "fieldname": "tms_inspection_type",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Inspection",
+     "options": [
+      "Pre-Trip",
+      "Post-Trip",
+      "Periodic",
+      "Handover",
+      "Accident"
+     ]
+    },
+    {
+     "fieldname": "tms_effective_from",
+     "type": "Date",
+     "reqd": "No",
+     "purpose": "From",
+     "options": []
+    },
+    {
+     "fieldname": "tms_effective_to",
+     "type": "Date",
+     "reqd": "No",
+     "purpose": "To",
+     "options": []
+    }
+   ]
+  },
+  "Maintenance Rule": {
+   "kind": "master",
+   "id": "TMS-M-014",
+   "name": "Maintenance Rule",
+   "meta": "TMS-M-014",
+   "badge": "BUILD, SLIMMED",
+   "fields": [
+    {
+     "fieldname": "rule_code",
+     "type": "Data, unique",
+     "reqd": "Yes",
+     "purpose": "Code",
+     "options": []
+    },
+    {
+     "fieldname": "rule_name",
+     "type": "Data",
+     "reqd": "Yes",
+     "purpose": "Name",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle_type",
+     "type": "Link/Transport Vehicle Type",
+     "reqd": "No",
+     "purpose": "Blank = all",
+     "options": []
+    },
+    {
+     "fieldname": "applies_to_ownership",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Ownership",
+     "options": [
+      "Own and Leased",
+      "Own",
+      "Leased"
+     ]
+    },
+    {
+     "fieldname": "maintenance_type",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Type",
+     "options": [
+      "Preventive",
+      "Statutory",
+      "Tyre",
+      "Oil Change",
+      "Inspection",
+      "Other"
+     ]
+    },
+    {
+     "fieldname": "service_item",
+     "type": "Link/Item",
+     "reqd": "No",
+     "purpose": "Service item for the repair",
+     "options": []
+    },
+    {
+     "fieldname": "odometer_interval",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Every n km",
+     "options": []
+    },
+    {
+     "fieldname": "day_interval",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Every n days",
+     "options": []
+    },
+    {
+     "fieldname": "engine_hour_interval",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Every n engine hours",
+     "options": []
+    },
+    {
+     "fieldname": "warning_before_distance",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Warn before",
+     "options": []
+    },
+    {
+     "fieldname": "warning_before_days",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Warn before",
+     "options": []
+    },
+    {
+     "fieldname": "preferred_supplier",
+     "type": "Link/Supplier",
+     "reqd": "No",
+     "purpose": "Workshop",
+     "options": []
+    },
+    {
+     "fieldname": "estimated_cost",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "Estimate",
+     "options": []
+    },
+    {
+     "fieldname": "currency",
+     "type": "Link/Currency",
+     "reqd": "No",
+     "purpose": "Currency",
+     "options": []
+    },
+    {
+     "fieldname": "blocking_when_overdue",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Block dispatch when overdue",
+     "options": []
+    },
+    {
+     "fieldname": "create_asset_maintenance",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Generate Asset Maintenance tasks for linked Assets",
+     "options": []
+    },
+    {
+     "fieldname": "active",
+     "type": "Check",
+     "reqd": "Yes",
+     "purpose": "Active",
+     "options": []
+    },
+    {
+     "fieldname": "notes",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "Notes",
+     "options": []
+    }
+   ]
+  },
+  "Driver Allowance Rule": {
+   "kind": "master",
+   "id": "TMS-M-015",
+   "name": "Driver Allowance Rule",
+   "meta": "TMS-M-015",
+   "badge": "BUILD",
+   "fields": [
+    {
+     "fieldname": "rule_code",
+     "type": "Data, unique",
+     "reqd": "Yes",
+     "purpose": "Code",
+     "options": []
+    },
+    {
+     "fieldname": "rule_name",
+     "type": "Data",
+     "reqd": "Yes",
+     "purpose": "Name",
+     "options": []
+    },
+    {
+     "fieldname": "company",
+     "type": "Link/Company",
+     "reqd": "No",
+     "purpose": "Company",
+     "options": []
+    },
+    {
+     "fieldname": "segment",
+     "type": "Link/Logistics Segment",
+     "reqd": "No",
+     "purpose": "Segment",
+     "options": []
+    },
+    {
+     "fieldname": "route",
+     "type": "Link/Transport Route",
+     "reqd": "No",
+     "purpose": "Route",
+     "options": []
+    },
+    {
+     "fieldname": "origin_zone",
+     "type": "Link/Logistics Location Group",
+     "reqd": "No",
+     "purpose": "Zone",
+     "options": []
+    },
+    {
+     "fieldname": "destination_zone",
+     "type": "Link/Logistics Location Group",
+     "reqd": "No",
+     "purpose": "Zone",
+     "options": []
+    },
+    {
+     "fieldname": "service_profile",
+     "type": "Link/Transport Service Profile",
+     "reqd": "No",
+     "purpose": "Service profile",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle_type",
+     "type": "Link/Transport Vehicle Type",
+     "reqd": "No",
+     "purpose": "Vehicle type",
+     "options": []
+    },
+    {
+     "fieldname": "driver_type",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Driver type",
+     "options": [
+      "",
+      "Employee",
+      "Transporter",
+      "Freelance"
+     ]
+    },
+    {
+     "fieldname": "trip_type",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Trip",
+     "options": [
+      "",
+      "Local",
+      "Upcountry",
+      "Cross Border",
+      "Round Trip"
+     ]
+    },
+    {
+     "fieldname": "allowance_type",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Allowance",
+     "options": [
+      "Daily Allowance",
+      "Night Out",
+      "Trip Allowance",
+      "Per Km",
+      "Loading Bonus"
+     ]
+    },
+    {
+     "fieldname": "rate_basis",
+     "type": "Link/Logistics Rate Basis",
+     "reqd": "Yes",
+     "purpose": "Per day, per km, per trip",
+     "options": []
+    },
+    {
+     "fieldname": "amount",
+     "type": "Currency",
+     "reqd": "Yes",
+     "purpose": "Rate",
+     "options": []
+    },
+    {
+     "fieldname": "currency",
+     "type": "Link/Currency",
+     "reqd": "Yes",
+     "purpose": "Currency",
+     "options": []
+    },
+    {
+     "fieldname": "minimum_hours",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Qualifies after",
+     "options": []
+    },
+    {
+     "fieldname": "minimum_distance",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Qualifies after",
+     "options": []
+    },
+    {
+     "fieldname": "overnight_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Only with overnight stop",
+     "options": []
+    },
+    {
+     "fieldname": "expense_item",
+     "type": "Link/Item",
+     "reqd": "Yes",
+     "purpose": "Expense item (category Driver Allowance)",
+     "options": []
+    },
+    {
+     "fieldname": "salary_component",
+     "type": "Link/Salary Component",
+     "reqd": "No",
+     "purpose": "HRMS component for employee drivers",
+     "options": []
+    },
+    {
+     "fieldname": "effective_from",
+     "type": "Date",
+     "reqd": "Yes",
+     "purpose": "From",
+     "options": []
+    },
+    {
+     "fieldname": "effective_to",
+     "type": "Date",
+     "reqd": "No",
+     "purpose": "To",
+     "options": []
+    },
+    {
+     "fieldname": "active",
+     "type": "Check",
+     "reqd": "Yes",
+     "purpose": "Active",
+     "options": []
+    }
+   ]
+  },
+  "Telematics Provider": {
+   "kind": "master",
+   "id": "TMS-M-016",
+   "name": "Telematics Provider",
+   "meta": "TMS-M-016",
+   "badge": "BUILD",
+   "fields": [
+    {
+     "fieldname": "provider_code",
+     "type": "Data, unique",
+     "reqd": "Yes",
+     "purpose": "Code",
+     "options": []
+    },
+    {
+     "fieldname": "provider_name",
+     "type": "Data",
+     "reqd": "Yes",
+     "purpose": "Name",
+     "options": []
+    },
+    {
+     "fieldname": "integration_endpoint",
+     "type": "Link/Integration Endpoint Configuration",
+     "reqd": "Yes",
+     "purpose": "Connection",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle_identifier_field",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "How vehicles are matched",
+     "options": [
+      "Telematics Vehicle ID",
+      "License Plate",
+      "Chassis No"
+     ]
+    },
+    {
+     "fieldname": "driver_identifier_field",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "How drivers are matched",
+     "options": [
+      "",
+      "Driver Card",
+      "Mobile",
+      "License Number"
+     ]
+    },
+    {
+     "fieldname": "location_update_supported",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "odometer_supported",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "fuel_supported",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "temperature_supported",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "geofence_supported",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "polling_interval_minutes",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Polling interval",
+     "options": []
+    },
+    {
+     "fieldname": "active",
+     "type": "Check",
+     "reqd": "Yes",
+     "purpose": "Active",
+     "options": []
+    },
+    {
+     "fieldname": "notes",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "Notes",
+     "options": []
+    }
+   ]
+  },
+  "Delivery Location Transport Profile \u2192 Logistics Location": {
+   "kind": "corereuse",
+   "id": "TMS-M-017",
+   "name": "Delivery Location Transport Profile \u2192 Logistics Location",
+   "meta": "TMS-M-017",
+   "badge": "REUSE LOGISTICS_CORE",
+   "fields": [
+    {
+     "fieldname": "tms_contact",
+     "type": "Link/Contact",
+     "reqd": "No",
+     "purpose": "Site contact",
+     "options": []
+    },
+    {
+     "fieldname": "tms_access_time_from",
+     "type": "Time",
+     "reqd": "No",
+     "purpose": "Gate opens",
+     "options": []
+    },
+    {
+     "fieldname": "tms_access_time_to",
+     "type": "Time",
+     "reqd": "No",
+     "purpose": "Gate closes",
+     "options": []
+    },
+    {
+     "fieldname": "tms_working_days",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "e.g. Sun-Thu",
+     "options": []
+    },
+    {
+     "fieldname": "tms_appointment_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Dock appointment needed",
+     "options": []
+    },
+    {
+     "fieldname": "tms_advance_appointment_hours",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Book ahead",
+     "options": []
+    },
+    {
+     "fieldname": "tms_max_vehicle_length",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Limit",
+     "options": []
+    },
+    {
+     "fieldname": "tms_max_vehicle_height",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Limit",
+     "options": []
+    },
+    {
+     "fieldname": "tms_max_vehicle_weight",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Limit",
+     "options": []
+    },
+    {
+     "fieldname": "tms_allowed_vehicle_types",
+     "type": "Table MultiSelect/Transport Allowed Vehicle Type",
+     "reqd": "No",
+     "purpose": "Blank = any",
+     "options": []
+    },
+    {
+     "fieldname": "tms_loading_facility_available",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_unloading_facility_available",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_customer_free_minutes",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Free time at this site",
+     "options": []
+    },
+    {
+     "fieldname": "tms_detention_rule",
+     "type": "Link/Detention Rule",
+     "reqd": "No",
+     "purpose": "Site detention rule",
+     "options": []
+    },
+    {
+     "fieldname": "tms_geofence_radius_m",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Radius for arrival detection and POD position check",
+     "options": []
+    },
+    {
+     "fieldname": "tms_special_instructions",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "Instructions to the driver",
+     "options": []
+    }
+   ]
+  },
+  "Transport Allowed Vehicle Type": {
+   "kind": "child",
+   "id": null,
+   "name": "Transport Allowed Vehicle Type",
+   "meta": "Child Table",
+   "badge": "",
+   "fields": [
+    {
+     "fieldname": "vehicle_type",
+     "type": "Link/Transport Vehicle Type",
+     "reqd": "Yes",
+     "purpose": "Allowed type",
+     "options": []
+    }
+   ]
+  },
+  "Detention Rule": {
+   "kind": "master",
+   "id": "TMS-M-018",
+   "name": "Detention Rule",
+   "meta": "TMS-M-018",
+   "badge": "BUILD",
+   "fields": [
+    {
+     "fieldname": "rule_code",
+     "type": "Data, unique",
+     "reqd": "Yes",
+     "purpose": "Code",
+     "options": []
+    },
+    {
+     "fieldname": "rule_name",
+     "type": "Data",
+     "reqd": "Yes",
+     "purpose": "Name",
+     "options": []
+    },
+    {
+     "fieldname": "rule_type",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Direction",
+     "options": [
+      "Customer (Sell)",
+      "Transporter (Buy)"
+     ]
+    },
+    {
+     "fieldname": "customer",
+     "type": "Link/Customer",
+     "reqd": "Cond",
+     "purpose": "Sell rules",
+     "options": []
+    },
+    {
+     "fieldname": "transporter",
+     "type": "Link/Supplier",
+     "reqd": "Cond",
+     "purpose": "Buy rules",
+     "options": []
+    },
+    {
+     "fieldname": "segment",
+     "type": "Link/Logistics Segment",
+     "reqd": "No",
+     "purpose": "Segment",
+     "options": []
+    },
+    {
+     "fieldname": "route",
+     "type": "Link/Transport Route",
+     "reqd": "No",
+     "purpose": "Route",
+     "options": []
+    },
+    {
+     "fieldname": "location",
+     "type": "Link/Logistics Location",
+     "reqd": "No",
+     "purpose": "Site",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle_type",
+     "type": "Link/Transport Vehicle Type",
+     "reqd": "No",
+     "purpose": "Vehicle type",
+     "options": []
+    },
+    {
+     "fieldname": "stop_type",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Stop",
+     "options": [
+      "Any",
+      "Pickup",
+      "Delivery",
+      "Border",
+      "Customs"
+     ]
+    },
+    {
+     "fieldname": "clock_start",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "When waiting starts",
+     "options": [
+      "Later of Arrival and Appointment",
+      "Arrival",
+      "Appointment Time"
+     ]
+    },
+    {
+     "fieldname": "clock_end",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "When waiting ends",
+     "options": [
+      "Departure",
+      "Service End"
+     ]
+    },
+    {
+     "fieldname": "exclude_if_vehicle_late",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "No customer detention when the vehicle arrived later than the appointment tolerance",
+     "options": []
+    },
+    {
+     "fieldname": "free_minutes",
+     "type": "Int",
+     "reqd": "Yes",
+     "purpose": "Free time",
+     "options": []
+    },
+    {
+     "fieldname": "calculation_period_minutes",
+     "type": "Int",
+     "reqd": "Yes",
+     "purpose": "Charging block",
+     "options": []
+    },
+    {
+     "fieldname": "rounding_method",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Rounding",
+     "options": [
+      "Up",
+      "Down",
+      "Nearest"
+     ]
+    },
+    {
+     "fieldname": "rate_basis",
+     "type": "Link/Logistics Rate Basis",
+     "reqd": "No",
+     "purpose": "Basis",
+     "options": []
+    },
+    {
+     "fieldname": "charge_period",
+     "type": "Link/Logistics Charge Period",
+     "reqd": "No",
+     "purpose": "Period",
+     "options": []
+    },
+    {
+     "fieldname": "rate_per_period",
+     "type": "Currency",
+     "reqd": "Yes",
+     "purpose": "Rate",
+     "options": []
+    },
+    {
+     "fieldname": "minimum_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "Min",
+     "options": []
+    },
+    {
+     "fieldname": "maximum_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "Cap",
+     "options": []
+    },
+    {
+     "fieldname": "currency",
+     "type": "Link/Currency",
+     "reqd": "Yes",
+     "purpose": "Currency",
+     "options": []
+    },
+    {
+     "fieldname": "charge_item",
+     "type": "Link/Item",
+     "reqd": "Yes",
+     "purpose": "Charge item",
+     "options": []
+    },
+    {
+     "fieldname": "effective_from",
+     "type": "Date",
+     "reqd": "Yes",
+     "purpose": "From",
+     "options": []
+    },
+    {
+     "fieldname": "effective_to",
+     "type": "Date",
+     "reqd": "No",
+     "purpose": "To",
+     "options": []
+    },
+    {
+     "fieldname": "approval_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Charge line waits in Charge Entry workflow",
+     "options": []
+    },
+    {
+     "fieldname": "evidence_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Stop arrival/departure evidence required",
+     "options": []
+    },
+    {
+     "fieldname": "active",
+     "type": "Check",
+     "reqd": "Yes",
+     "purpose": "Active",
+     "options": []
+    }
+   ]
+  },
+  "Fuel Surcharge Rule": {
+   "kind": "master",
+   "id": "TMS-M-019",
+   "name": "Fuel Surcharge Rule",
+   "meta": "TMS-M-019",
+   "badge": "BUILD, SLIMMED",
+   "fields": [
+    {
+     "fieldname": "rule_code",
+     "type": "Data, unique",
+     "reqd": "Yes",
+     "purpose": "Code",
+     "options": []
+    },
+    {
+     "fieldname": "rule_name",
+     "type": "Data",
+     "reqd": "Yes",
+     "purpose": "Name",
+     "options": []
+    },
+    {
+     "fieldname": "customer",
+     "type": "Link/Customer",
+     "reqd": "No",
+     "purpose": "Sell",
+     "options": []
+    },
+    {
+     "fieldname": "transporter",
+     "type": "Link/Supplier",
+     "reqd": "No",
+     "purpose": "Buy",
+     "options": []
+    },
+    {
+     "fieldname": "segment",
+     "type": "Link/Logistics Segment",
+     "reqd": "No",
+     "purpose": "Segment",
+     "options": []
+    },
+    {
+     "fieldname": "route",
+     "type": "Link/Transport Route",
+     "reqd": "No",
+     "purpose": "Route",
+     "options": []
+    },
+    {
+     "fieldname": "service_profile",
+     "type": "Link/Transport Service Profile",
+     "reqd": "No",
+     "purpose": "Service profile",
+     "options": []
+    },
+    {
+     "fieldname": "fuel_type",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Fuel",
+     "options": [
+      "Diesel",
+      "Petrol",
+      "CNG",
+      "LNG",
+      "Electric"
+     ]
+    },
+    {
+     "fieldname": "fuel_index_item",
+     "type": "Link/Item",
+     "reqd": "Yes",
+     "purpose": "Index item",
+     "options": []
+    },
+    {
+     "fieldname": "fuel_index_price_list",
+     "type": "Link/Price List",
+     "reqd": "Yes",
+     "purpose": "Index price list",
+     "options": []
+    },
+    {
+     "fieldname": "index_source",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Published source",
+     "options": []
+    },
+    {
+     "fieldname": "base_fuel_price",
+     "type": "Currency",
+     "reqd": "Yes",
+     "purpose": "Base",
+     "options": []
+    },
+    {
+     "fieldname": "currency",
+     "type": "Link/Currency",
+     "reqd": "Yes",
+     "purpose": "Currency",
+     "options": []
+    },
+    {
+     "fieldname": "calculation_method",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Method",
+     "options": [
+      "Percentage per Price Step",
+      "Fixed Percentage",
+      "Amount per Km"
+     ]
+    },
+    {
+     "fieldname": "price_step",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "Step size",
+     "options": []
+    },
+    {
+     "fieldname": "fixed_percentage",
+     "type": "Percent",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "percentage_per_price_change",
+     "type": "Percent",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "minimum_percentage",
+     "type": "Percent",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "maximum_percentage",
+     "type": "Percent",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "rate_basis",
+     "type": "Link/Logistics Rate Basis",
+     "reqd": "No",
+     "purpose": "Basis",
+     "options": []
+    },
+    {
+     "fieldname": "charge_item",
+     "type": "Link/Item",
+     "reqd": "Yes",
+     "purpose": "Charge item",
+     "options": []
+    },
+    {
+     "fieldname": "effective_from",
+     "type": "Date",
+     "reqd": "Yes",
+     "purpose": "From",
+     "options": []
+    },
+    {
+     "fieldname": "effective_to",
+     "type": "Date",
+     "reqd": "No",
+     "purpose": "To",
+     "options": []
+    },
+    {
+     "fieldname": "active",
+     "type": "Check",
+     "reqd": "Yes",
+     "purpose": "Active",
+     "options": []
+    },
+    {
+     "fieldname": "notes",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "Notes",
+     "options": []
+    }
+   ]
+  },
+  "Transport Import Batch \u2192 Data Import": {
+   "kind": "reuse",
+   "id": "TMS-T-002",
+   "name": "Transport Import Batch \u2192 Data Import",
+   "meta": "TMS-T-002",
+   "badge": "REUSE ERPNEXT / FRAPPE",
+   "fields": [
+    {
+     "fieldname": "tms_source_system",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Sending system",
+     "options": []
+    },
+    {
+     "fieldname": "tms_import_type",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Content",
+     "options": [
+      "Transport Requests",
+      "Rate Lines",
+      "Vehicles",
+      "Drivers",
+      "Routes"
+     ]
+    }
+   ]
+  },
+  "Transport Request": {
+   "kind": "transaction",
+   "id": "TMS-T-003",
+   "name": "Transport Request",
+   "meta": "TMS-T-003",
+   "badge": "BUILD, SLIMMED",
+   "fields": [
+    {
+     "fieldname": "naming_series",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Series",
+     "options": []
+    },
+    {
+     "fieldname": "request_stage",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Stage",
+     "options": [
+      "Order",
+      "Enquiry"
+     ]
+    },
+    {
+     "fieldname": "request_date",
+     "type": "Date",
+     "reqd": "Yes",
+     "purpose": "Date",
+     "options": []
+    },
+    {
+     "fieldname": "logistics_job",
+     "type": "Link/Logistics Job",
+     "reqd": "Cond",
+     "purpose": "Mandatory at stage Order; auto-created on submit when blank",
+     "options": []
+    },
+    {
+     "fieldname": "requesting_module",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Origin",
+     "options": [
+      "Manual",
+      "Customer Portal",
+      "API",
+      "FFMS",
+      "CFS",
+      "WMS"
+     ]
+    },
+    {
+     "fieldname": "source_doctype",
+     "type": "Link/DocType",
+     "reqd": "No",
+     "purpose": "Source document type",
+     "options": []
+    },
+    {
+     "fieldname": "source_document",
+     "type": "Dynamic Link",
+     "reqd": "No",
+     "purpose": "Source document",
+     "options": []
+    },
+    {
+     "fieldname": "source_line_key",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Source line UUID",
+     "options": []
+    },
+    {
+     "fieldname": "external_reference",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Customer's order number; unique per customer (idempotency)",
+     "options": []
+    },
+    {
+     "fieldname": "company",
+     "type": "Link/Company \u00b7 fetch",
+     "reqd": "Yes",
+     "purpose": "From Logistics Job",
+     "options": []
+    },
+    {
+     "fieldname": "branch",
+     "type": "Link/Branch \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "From Logistics Job",
+     "options": []
+    },
+    {
+     "fieldname": "customer",
+     "type": "Link/Customer \u00b7 fetch",
+     "reqd": "Yes",
+     "purpose": "From Logistics Job",
+     "options": []
+    },
+    {
+     "fieldname": "billing_party",
+     "type": "Link/Customer \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "From Customer tms_billing_party",
+     "options": []
+    },
+    {
+     "fieldname": "segment",
+     "type": "Link/Logistics Segment \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "From Logistics Job",
+     "options": []
+    },
+    {
+     "fieldname": "service_profile",
+     "type": "Link/Transport Service Profile",
+     "reqd": "Yes",
+     "purpose": "Default from Customer",
+     "options": []
+    },
+    {
+     "fieldname": "transport_mode",
+     "type": "Link/Logistics Transport Mode \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "From service profile",
+     "options": []
+    },
+    {
+     "fieldname": "route",
+     "type": "Link/Transport Route",
+     "reqd": "No",
+     "purpose": "Route",
+     "options": []
+    },
+    {
+     "fieldname": "transporter_preference",
+     "type": "Link/Supplier",
+     "reqd": "No",
+     "purpose": "Preferred transporter",
+     "options": []
+    },
+    {
+     "fieldname": "customer_reference",
+     "type": "Data",
+     "reqd": "Cond",
+     "purpose": "Copied to Job References; mandatory per Customer flag",
+     "options": []
+    },
+    {
+     "fieldname": "customer_purchase_order",
+     "type": "Data",
+     "reqd": "Cond",
+     "purpose": "Copied to Job References; mandatory per Customer flag",
+     "options": []
+    },
+    {
+     "fieldname": "required_vehicle_type",
+     "type": "Link/Transport Vehicle Type",
+     "reqd": "No",
+     "purpose": "Vehicle type",
+     "options": []
+    },
+    {
+     "fieldname": "number_of_vehicles",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Vehicles",
+     "options": []
+    },
+    {
+     "fieldname": "cargo_class",
+     "type": "Link/Logistics Cargo Class",
+     "reqd": "No",
+     "purpose": "Cargo class",
+     "options": []
+    },
+    {
+     "fieldname": "commodity_group",
+     "type": "Link/Logistics Commodity Group",
+     "reqd": "No",
+     "purpose": "Commodity",
+     "options": []
+    },
+    {
+     "fieldname": "dangerous_goods_classification",
+     "type": "Link/Dangerous Goods Classification",
+     "reqd": "No",
+     "purpose": "Replaces hazardous",
+     "options": []
+    },
+    {
+     "fieldname": "un_number",
+     "type": "Data",
+     "reqd": "Cond",
+     "purpose": "Mandatory with DG class",
+     "options": []
+    },
+    {
+     "fieldname": "temperature_class",
+     "type": "Link/Temperature Class",
+     "reqd": "No",
+     "purpose": "Temperature control",
+     "options": []
+    },
+    {
+     "fieldname": "high_value_cargo",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Triggers tighter tracking",
+     "options": []
+    },
+    {
+     "fieldname": "declared_value",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "For insurance and claims",
+     "options": []
+    },
+    {
+     "fieldname": "container_type",
+     "type": "Link/Logistics Container Type",
+     "reqd": "No",
+     "purpose": "Container type",
+     "options": []
+    },
+    {
+     "fieldname": "number_of_containers",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Containers",
+     "options": []
+    },
+    {
+     "fieldname": "container_number",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Single container (ISO 6346 checked)",
+     "options": []
+    },
+    {
+     "fieldname": "total_packages",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "From items",
+     "options": []
+    },
+    {
+     "fieldname": "total_gross_weight",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "From items, in default UOM",
+     "options": []
+    },
+    {
+     "fieldname": "total_volume",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "From items, in default UOM",
+     "options": []
+    },
+    {
+     "fieldname": "total_pallets",
+     "type": "Int, read-only",
+     "reqd": "No",
+     "purpose": "From items",
+     "options": []
+    },
+    {
+     "fieldname": "chargeable_weight",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "Dimension Calculation Profile",
+     "options": []
+    },
+    {
+     "fieldname": "requested_pickup_from",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "Window",
+     "options": []
+    },
+    {
+     "fieldname": "requested_pickup_to",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "Window",
+     "options": []
+    },
+    {
+     "fieldname": "requested_delivery_from",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "Window",
+     "options": []
+    },
+    {
+     "fieldname": "requested_delivery_to",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "Window",
+     "options": []
+    },
+    {
+     "fieldname": "priority",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Priority",
+     "options": [
+      "Normal",
+      "Urgent",
+      "Critical"
+     ]
+    },
+    {
+     "fieldname": "appointment_required",
+     "type": "Check \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "From delivery location",
+     "options": []
+    },
+    {
+     "fieldname": "pod_required",
+     "type": "Check \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "From Customer",
+     "options": []
+    },
+    {
+     "fieldname": "transit_permit_number",
+     "type": "Data",
+     "reqd": "Cond",
+     "purpose": "e-Way Bill or transit document (mandatory when route is cross-border or law requires)",
+     "options": []
+    },
+    {
+     "fieldname": "transit_permit_valid_to",
+     "type": "Datetime",
+     "reqd": "Cond",
+     "purpose": "Checked against planned delivery",
+     "options": []
+    },
+    {
+     "fieldname": "special_instructions",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "Instructions",
+     "options": []
+    },
+    {
+     "fieldname": "operational_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "Computed",
+     "options": [
+      "Draft",
+      "Enquiry",
+      "Credit Hold",
+      "Rate Pending",
+      "Confirmed",
+      "Planned",
+      "In Progress",
+      "Completed",
+      "Cancelled"
+     ]
+    },
+    {
+     "fieldname": "billing_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "From jobs",
+     "options": [
+      "Not Billed",
+      "Partly Billed",
+      "Billed"
+     ]
+    },
+    {
+     "fieldname": "transport_jobs_created",
+     "type": "Int, read-only",
+     "reqd": "No",
+     "purpose": "Count",
+     "options": []
+    },
+    {
+     "fieldname": "cancellation_reason",
+     "type": "Small Text",
+     "reqd": "Cond",
+     "purpose": "Mandatory on cancel",
+     "options": []
+    },
+    {
+     "fieldname": "items",
+     "type": "Table/Transport Request Item",
+     "reqd": "No",
+     "purpose": "Cargo lines",
+     "options": []
+    },
+    {
+     "fieldname": "stops",
+     "type": "Table/Transport Request Stop",
+     "reqd": "Yes",
+     "purpose": "At least one pickup and one delivery",
+     "options": []
+    }
+   ]
+  },
+  "Transport Request Item": {
+   "kind": "child",
+   "id": null,
+   "name": "Transport Request Item",
+   "meta": "Child Table",
+   "badge": "",
+   "fields": [
+    {
+     "fieldname": "request_line_id",
+     "type": "Data, immutable",
+     "reqd": "Yes",
+     "purpose": "Hidden UUID; POD lines refer to it",
+     "options": []
+    },
+    {
+     "fieldname": "item",
+     "type": "Link/Item",
+     "reqd": "No",
+     "purpose": "SKU if known (WMS)",
+     "options": []
+    },
+    {
+     "fieldname": "item_description",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Description",
+     "options": []
+    },
+    {
+     "fieldname": "package_uom",
+     "type": "Link/UOM",
+     "reqd": "No",
+     "purpose": "Package type (was package_type), filtered ils_is_package",
+     "options": []
+    },
+    {
+     "fieldname": "number_of_packages",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Packages",
+     "options": []
+    },
+    {
+     "fieldname": "quantity",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Quantity",
+     "options": []
+    },
+    {
+     "fieldname": "uom",
+     "type": "Link/UOM",
+     "reqd": "No",
+     "purpose": "Unit",
+     "options": []
+    },
+    {
+     "fieldname": "gross_weight",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Gross",
+     "options": []
+    },
+    {
+     "fieldname": "net_weight",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Net",
+     "options": []
+    },
+    {
+     "fieldname": "volume",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "Volume",
+     "options": []
+    },
+    {
+     "fieldname": "pallet_quantity",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "Pallets",
+     "options": []
+    },
+    {
+     "fieldname": "dangerous_goods_classification",
+     "type": "Link/Dangerous Goods Classification",
+     "reqd": "No",
+     "purpose": "Line DG class",
+     "options": []
+    },
+    {
+     "fieldname": "pickup_stop_id",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Stop where loaded",
+     "options": []
+    },
+    {
+     "fieldname": "delivery_stop_id",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Stop where delivered",
+     "options": []
+    },
+    {
+     "fieldname": "customer_line_reference",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Customer line ref",
+     "options": []
+    }
+   ]
+  },
+  "Transport Request Stop": {
+   "kind": "child",
+   "id": null,
+   "name": "Transport Request Stop",
+   "meta": "Child Table",
+   "badge": "",
+   "fields": [
+    {
+     "fieldname": "stop_id",
+     "type": "Data, immutable",
+     "reqd": "Yes",
+     "purpose": "Hidden UUID",
+     "options": []
+    },
+    {
+     "fieldname": "sequence",
+     "type": "Int",
+     "reqd": "Yes",
+     "purpose": "Order",
+     "options": []
+    },
+    {
+     "fieldname": "stop_type",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Type",
+     "options": [
+      "Pickup",
+      "Delivery",
+      "Via",
+      "Border",
+      "Customs",
+      "Container Pickup",
+      "Container Drop",
+      "Empty Return"
+     ]
+    },
+    {
+     "fieldname": "location",
+     "type": "Link/Logistics Location",
+     "reqd": "Yes",
+     "purpose": "Site",
+     "options": []
+    },
+    {
+     "fieldname": "address",
+     "type": "Link/Address \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "From location (core v0.3)",
+     "options": []
+    },
+    {
+     "fieldname": "contact_person",
+     "type": "Link/Contact \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "From location tms_contact",
+     "options": []
+    },
+    {
+     "fieldname": "contact_phone",
+     "type": "Data, read-only",
+     "reqd": "No",
+     "purpose": "From contact",
+     "options": []
+    },
+    {
+     "fieldname": "requested_from",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "Window",
+     "options": []
+    },
+    {
+     "fieldname": "requested_to",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "Window",
+     "options": []
+    },
+    {
+     "fieldname": "reference_number",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Site reference",
+     "options": []
+    },
+    {
+     "fieldname": "loading_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "unloading_required",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "appointment_required",
+     "type": "Check \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "From location",
+     "options": []
+    }
+   ]
+  },
+  "Transport Job": {
+   "kind": "transaction",
+   "id": "TMS-T-004",
+   "name": "Transport Job",
+   "meta": "TMS-T-004",
+   "badge": "BUILD, SLIMMED",
+   "fields": [
+    {
+     "fieldname": "naming_series",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Series",
+     "options": []
+    },
+    {
+     "fieldname": "transport_request",
+     "type": "Link/Transport Request",
+     "reqd": "Yes",
+     "purpose": "Request",
+     "options": []
+    },
+    {
+     "fieldname": "logistics_job",
+     "type": "Link/Logistics Job \u00b7 fetch",
+     "reqd": "Yes",
+     "purpose": "From request",
+     "options": []
+    },
+    {
+     "fieldname": "job_purpose",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Purpose",
+     "options": [
+      "Normal",
+      "Split",
+      "Redelivery",
+      "Return to Origin",
+      "Recovery",
+      "Empty Repositioning"
+     ]
+    },
+    {
+     "fieldname": "parent_transport_job",
+     "type": "Link/Transport Job",
+     "reqd": "Cond",
+     "purpose": "Mandatory unless Normal",
+     "options": []
+    },
+    {
+     "fieldname": "job_date",
+     "type": "Date",
+     "reqd": "Yes",
+     "purpose": "Date",
+     "options": []
+    },
+    {
+     "fieldname": "company",
+     "type": "Link/Company \u00b7 fetch",
+     "reqd": "Yes",
+     "purpose": "From Logistics Job",
+     "options": []
+    },
+    {
+     "fieldname": "branch",
+     "type": "Link/Branch \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "customer",
+     "type": "Link/Customer \u00b7 fetch",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "billing_party",
+     "type": "Link/Customer \u00b7 fetch",
+     "reqd": "Yes",
+     "purpose": "From request",
+     "options": []
+    },
+    {
+     "fieldname": "segment",
+     "type": "Link/Logistics Segment \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "service_profile",
+     "type": "Link/Transport Service Profile",
+     "reqd": "Yes",
+     "purpose": "From request",
+     "options": []
+    },
+    {
+     "fieldname": "transport_mode",
+     "type": "Link/Logistics Transport Mode \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "route",
+     "type": "Link/Transport Route",
+     "reqd": "No",
+     "purpose": "Route",
+     "options": []
+    },
+    {
+     "fieldname": "origin",
+     "type": "Link/Logistics Location",
+     "reqd": "No",
+     "purpose": "First pickup",
+     "options": []
+    },
+    {
+     "fieldname": "destination",
+     "type": "Link/Logistics Location",
+     "reqd": "No",
+     "purpose": "Last delivery",
+     "options": []
+    },
+    {
+     "fieldname": "planned_pickup",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "planned_delivery",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "actual_pickup",
+     "type": "Datetime, read-only",
+     "reqd": "No",
+     "purpose": "From trip stop",
+     "options": []
+    },
+    {
+     "fieldname": "actual_delivery",
+     "type": "Datetime, read-only",
+     "reqd": "No",
+     "purpose": "From trip stop",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle_type",
+     "type": "Link/Transport Vehicle Type",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "number_of_vehicles",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "transporter",
+     "type": "Link/Supplier",
+     "reqd": "No",
+     "purpose": "Planned transporter",
+     "options": []
+    },
+    {
+     "fieldname": "container_type",
+     "type": "Link/Logistics Container Type",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "container_number",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "ISO 6346 checked",
+     "options": []
+    },
+    {
+     "fieldname": "seal_number",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Checked at dock and POD",
+     "options": []
+    },
+    {
+     "fieldname": "cargo_weight",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "cargo_volume",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "number_of_packages",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "chargeable_weight",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "From request",
+     "options": []
+    },
+    {
+     "fieldname": "dangerous_goods_classification",
+     "type": "Link/Dangerous Goods Classification \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "temperature_class",
+     "type": "Link/Temperature Class \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "pod_required",
+     "type": "Check \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "customer_rate_contract",
+     "type": "Link/Transport Rate Contract",
+     "reqd": "No",
+     "purpose": "Sell card used",
+     "options": []
+    },
+    {
+     "fieldname": "customer_rate_line_id",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Sell line used",
+     "options": []
+    },
+    {
+     "fieldname": "transporter_rate_contract",
+     "type": "Link/Transport Rate Contract",
+     "reqd": "No",
+     "purpose": "Buy card used",
+     "options": []
+    },
+    {
+     "fieldname": "transporter_rate_line_id",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Buy line used",
+     "options": []
+    },
+    {
+     "fieldname": "charge_entry",
+     "type": "Link/Logistics Charge Entry, read-only",
+     "reqd": "No",
+     "purpose": "Revenue charges",
+     "options": []
+    },
+    {
+     "fieldname": "sell_currency",
+     "type": "Link/Currency",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "estimated_sell_amount",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "Sum of revenue lines",
+     "options": []
+    },
+    {
+     "fieldname": "buy_currency",
+     "type": "Link/Currency",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "estimated_buy_amount",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "Sum of cost lines",
+     "options": []
+    },
+    {
+     "fieldname": "estimated_margin",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "Company currency",
+     "options": []
+    },
+    {
+     "fieldname": "estimated_margin_percentage",
+     "type": "Percent, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "commercial_lock",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Sell rate locked",
+     "options": []
+    },
+    {
+     "fieldname": "commercial_locked_by",
+     "type": "Link/User, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "commercial_locked_at",
+     "type": "Datetime, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "operational_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "Computed",
+     "options": [
+      "Open",
+      "Planned",
+      "Dispatched",
+      "In Transit",
+      "Delivered",
+      "Partially Delivered",
+      "Failed",
+      "Completed",
+      "Cancelled"
+     ]
+    },
+    {
+     "fieldname": "trip_allocation_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Unallocated",
+      "Partly Allocated",
+      "Allocated"
+     ]
+    },
+    {
+     "fieldname": "pod_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Not Required",
+      "Pending",
+      "Received",
+      "Verified",
+      "Disputed"
+     ]
+    },
+    {
+     "fieldname": "document_gate_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Not Checked",
+      "Passed",
+      "Failed",
+      "Overridden"
+     ]
+    },
+    {
+     "fieldname": "billing_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Not Billable",
+      "Ready to Bill",
+      "In Billing Batch",
+      "Billed",
+      "On Hold"
+     ]
+    },
+    {
+     "fieldname": "cost_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Not Accrued",
+      "Accrued",
+      "Invoiced"
+     ]
+    },
+    {
+     "fieldname": "open_exceptions",
+     "type": "Int, read-only",
+     "reqd": "No",
+     "purpose": "Open Issues for this job",
+     "options": []
+    },
+    {
+     "fieldname": "cancellation_reason",
+     "type": "Small Text",
+     "reqd": "Cond",
+     "purpose": "On cancel",
+     "options": []
+    },
+    {
+     "fieldname": "cancellation_charge_applied",
+     "type": "Check, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "notes",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "Notes",
+     "options": []
+    }
+   ]
+  },
+  "Transport Trip": {
+   "kind": "transaction",
+   "id": "TMS-T-005",
+   "name": "Transport Trip",
+   "meta": "TMS-T-005",
+   "badge": "BUILD, SLIMMED",
+   "fields": [
+    {
+     "fieldname": "naming_series",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Series",
+     "options": []
+    },
+    {
+     "fieldname": "trip_date",
+     "type": "Date",
+     "reqd": "Yes",
+     "purpose": "Date",
+     "options": []
+    },
+    {
+     "fieldname": "company",
+     "type": "Link/Company",
+     "reqd": "Yes",
+     "purpose": "Company",
+     "options": []
+    },
+    {
+     "fieldname": "branch",
+     "type": "Link/Branch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "facility",
+     "type": "Link/Logistics Facility",
+     "reqd": "No",
+     "purpose": "Dispatch facility",
+     "options": []
+    },
+    {
+     "fieldname": "segment",
+     "type": "Link/Logistics Segment",
+     "reqd": "No",
+     "purpose": "Default for cost lines",
+     "options": []
+    },
+    {
+     "fieldname": "route",
+     "type": "Link/Transport Route",
+     "reqd": "No",
+     "purpose": "Route",
+     "options": []
+    },
+    {
+     "fieldname": "trip_type",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Type",
+     "options": [
+      "Own Fleet",
+      "Subcontracted",
+      "Market Hire"
+     ]
+    },
+    {
+     "fieldname": "transporter",
+     "type": "Link/Supplier",
+     "reqd": "Cond",
+     "purpose": "Mandatory unless Own Fleet",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle",
+     "type": "Link/Vehicle",
+     "reqd": "Yes",
+     "purpose": "Vehicle",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle_type",
+     "type": "Link/Transport Vehicle Type \u00b7 fetch",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "trailer",
+     "type": "Link/Vehicle",
+     "reqd": "No",
+     "purpose": "Trailer",
+     "options": []
+    },
+    {
+     "fieldname": "driver",
+     "type": "Link/Driver",
+     "reqd": "Yes",
+     "purpose": "Driver",
+     "options": []
+    },
+    {
+     "fieldname": "assistant_driver",
+     "type": "Link/Driver",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "planned_start",
+     "type": "Datetime",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "planned_end",
+     "type": "Datetime",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "actual_start",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "allow_on_submit",
+     "options": []
+    },
+    {
+     "fieldname": "actual_end",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "allow_on_submit",
+     "options": []
+    },
+    {
+     "fieldname": "origin",
+     "type": "Link/Logistics Location",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "destination",
+     "type": "Link/Logistics Location",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "odometer_start",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "odometer_end",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "planned_distance",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "actual_distance",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "distance_uom",
+     "type": "Link/UOM",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "fuel_start_quantity",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "fuel_end_quantity",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "fuel_purchased",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "Sum of fuel expense lines",
+     "options": []
+    },
+    {
+     "fieldname": "fuel_consumed",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "fuel_uom",
+     "type": "Link/UOM",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "allocated_weight",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "allocated_volume",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "capacity_utilisation_percent",
+     "type": "Percent, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "pre_trip_checklist",
+     "type": "Link/Logistics Checklist, read-only",
+     "reqd": "No",
+     "purpose": "Auto-created",
+     "options": []
+    },
+    {
+     "fieldname": "post_trip_checklist",
+     "type": "Link/Logistics Checklist, read-only",
+     "reqd": "No",
+     "purpose": "Auto-created",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle_document_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Valid",
+      "Expiring",
+      "Expired",
+      "Overridden"
+     ]
+    },
+    {
+     "fieldname": "driver_document_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Valid",
+      "Expiring",
+      "Expired",
+      "Overridden"
+     ]
+    },
+    {
+     "fieldname": "document_gate_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Not Checked",
+      "Passed",
+      "Failed",
+      "Overridden"
+     ]
+    },
+    {
+     "fieldname": "telematics_tracking_enabled",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "last_position_at",
+     "type": "Datetime, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "trip_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "Computed",
+     "options": [
+      "Draft",
+      "Planned",
+      "Dispatched",
+      "In Transit",
+      "Interrupted",
+      "Completed",
+      "Closed",
+      "Cancelled"
+     ]
+    },
+    {
+     "fieldname": "interrupted_reason",
+     "type": "Small Text",
+     "reqd": "Cond",
+     "purpose": "When Interrupted",
+     "options": []
+    },
+    {
+     "fieldname": "recovery_trip",
+     "type": "Link/Transport Trip, read-only",
+     "reqd": "No",
+     "purpose": "Trip that took over",
+     "options": []
+    },
+    {
+     "fieldname": "original_trip",
+     "type": "Link/Transport Trip",
+     "reqd": "No",
+     "purpose": "Set on a recovery trip",
+     "options": []
+    },
+    {
+     "fieldname": "pod_completeness_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Pending",
+      "Partial",
+      "Complete"
+     ]
+    },
+    {
+     "fieldname": "transporter_trip_order",
+     "type": "Link/Purchase Order, read-only",
+     "reqd": "No",
+     "purpose": "Trip order",
+     "options": []
+    },
+    {
+     "fieldname": "cost_allocation_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Pending",
+      "Allocated",
+      "Posted"
+     ]
+    },
+    {
+     "fieldname": "settlement_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Not Required",
+      "Pending",
+      "Settled"
+     ]
+    },
+    {
+     "fieldname": "trip_settlement",
+     "type": "Link/Trip Settlement, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "allocations",
+     "type": "Table/Transport Trip Allocation",
+     "reqd": "Yes",
+     "purpose": "Jobs on the trip",
+     "options": []
+    },
+    {
+     "fieldname": "stops",
+     "type": "Table/Transport Trip Stop",
+     "reqd": "Yes",
+     "purpose": "Stops",
+     "options": []
+    },
+    {
+     "fieldname": "expenses",
+     "type": "Table/Transport Trip Expense",
+     "reqd": "No",
+     "purpose": "Fuel, tolls, allowances",
+     "options": []
+    }
+   ]
+  },
+  "Transport Trip Allocation": {
+   "kind": "child",
+   "id": null,
+   "name": "Transport Trip Allocation",
+   "meta": "Child Table",
+   "badge": "",
+   "fields": [
+    {
+     "fieldname": "allocation_id",
+     "type": "Data, immutable",
+     "reqd": "Yes",
+     "purpose": "Hidden UUID",
+     "options": []
+    },
+    {
+     "fieldname": "transport_job",
+     "type": "Link/Transport Job",
+     "reqd": "Yes",
+     "purpose": "Job",
+     "options": []
+    },
+    {
+     "fieldname": "logistics_job",
+     "type": "Link/Logistics Job \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "customer",
+     "type": "Link/Customer \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "pickup_stop_id",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "delivery_stop_id",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "container_number",
+     "type": "Data \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "number_of_packages",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "allocated_weight",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "allocated_volume",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "allocation_percentage",
+     "type": "Percent, read-only",
+     "reqd": "No",
+     "purpose": "Cost share",
+     "options": []
+    },
+    {
+     "fieldname": "allocation_status",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Status",
+     "options": [
+      "Planned",
+      "Loaded",
+      "Delivered",
+      "Partially Delivered",
+      "Failed",
+      "Transferred"
+     ]
+    },
+    {
+     "fieldname": "transferred_to_trip",
+     "type": "Link/Transport Trip, read-only",
+     "reqd": "No",
+     "purpose": "Recovery trip",
+     "options": []
+    },
+    {
+     "fieldname": "proof_of_delivery",
+     "type": "Link/Proof of Delivery, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    }
+   ]
+  },
+  "Transport Trip Stop": {
+   "kind": "child",
+   "id": null,
+   "name": "Transport Trip Stop",
+   "meta": "Child Table",
+   "badge": "",
+   "fields": [
+    {
+     "fieldname": "trip_stop_id",
+     "type": "Data, immutable",
+     "reqd": "Yes",
+     "purpose": "Hidden UUID",
+     "options": []
+    },
+    {
+     "fieldname": "sequence",
+     "type": "Int",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "stop_type",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Type",
+     "options": [
+      "Pickup",
+      "Delivery",
+      "Via",
+      "Border",
+      "Customs",
+      "Rest",
+      "Fuel",
+      "Container Pickup",
+      "Container Drop",
+      "Empty Return"
+     ]
+    },
+    {
+     "fieldname": "location",
+     "type": "Link/Logistics Location",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "address",
+     "type": "Link/Address \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "contact_person",
+     "type": "Link/Contact \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "transport_job",
+     "type": "Link/Transport Job",
+     "reqd": "No",
+     "purpose": "Job served (blank for via stops)",
+     "options": []
+    },
+    {
+     "fieldname": "appointment",
+     "type": "Link/Dock Appointment",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "appointment_time",
+     "type": "Datetime \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "planned_arrival",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "actual_arrival",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "planned_departure",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "actual_departure",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "service_start",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "Loading/unloading start",
+     "options": []
+    },
+    {
+     "fieldname": "service_end",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "arrival_source",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Source",
+     "options": [
+      "Driver App",
+      "Telematics Geofence",
+      "Manual",
+      "Integration"
+     ]
+    },
+    {
+     "fieldname": "waiting_minutes",
+     "type": "Int, read-only",
+     "reqd": "No",
+     "purpose": "Per detention clock rules",
+     "options": []
+    },
+    {
+     "fieldname": "free_minutes",
+     "type": "Int \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "Rule \u2192 location \u2192 contract",
+     "options": []
+    },
+    {
+     "fieldname": "billable_waiting_minutes",
+     "type": "Int, read-only",
+     "reqd": "No",
+     "purpose": "Customer",
+     "options": []
+    },
+    {
+     "fieldname": "carrier_payable_minutes",
+     "type": "Int, read-only",
+     "reqd": "No",
+     "purpose": "Transporter",
+     "options": []
+    },
+    {
+     "fieldname": "arrival_evidence",
+     "type": "Attach",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "departure_evidence",
+     "type": "Attach",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "stop_status",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Status",
+     "options": [
+      "Planned",
+      "Arrived",
+      "In Service",
+      "Completed",
+      "Skipped",
+      "Failed",
+      "On Hold"
+     ]
+    },
+    {
+     "fieldname": "exception_type",
+     "type": "Link/Logistics Exception Type",
+     "reqd": "Cond",
+     "purpose": "When Failed, Skipped or On Hold",
+     "options": []
+    },
+    {
+     "fieldname": "failure_reason",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "latitude",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "longitude",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "deviation_distance",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "route_deviation",
+     "type": "Check, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "issue",
+     "type": "Link/Issue, read-only",
+     "reqd": "No",
+     "purpose": "Exception raised",
+     "options": []
+    }
+   ]
+  },
+  "Transport Trip Expense": {
+   "kind": "child",
+   "id": null,
+   "name": "Transport Trip Expense",
+   "meta": "Child Table",
+   "badge": "",
+   "fields": [
+    {
+     "fieldname": "trip_expense_id",
+     "type": "Data, immutable",
+     "reqd": "Yes",
+     "purpose": "Hidden UUID",
+     "options": []
+    },
+    {
+     "fieldname": "expense_item",
+     "type": "Link/Item",
+     "reqd": "Yes",
+     "purpose": "Item Group Transport Expenses",
+     "options": []
+    },
+    {
+     "fieldname": "expense_date",
+     "type": "Date",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "paid_by",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Payer",
+     "options": [
+      "Driver Cash",
+      "Company Card",
+      "Transporter",
+      "Vendor Credit"
+     ]
+    },
+    {
+     "fieldname": "party_type",
+     "type": "Link/DocType",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "party",
+     "type": "Dynamic Link",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "description",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "quantity",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "e.g. litres",
+     "options": []
+    },
+    {
+     "fieldname": "uom",
+     "type": "Link/UOM",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "currency",
+     "type": "Link/Currency",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "amount",
+     "type": "Currency",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "exchange_rate",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "company_currency_amount",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "receipt",
+     "type": "Attach",
+     "reqd": "Cond",
+     "purpose": "When item tms_receipt_required",
+     "options": []
+    },
+    {
+     "fieldname": "billable_to_customer",
+     "type": "Check \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "From item",
+     "options": []
+    },
+    {
+     "fieldname": "transport_job",
+     "type": "Link/Transport Job",
+     "reqd": "Cond",
+     "purpose": "Job to re-bill",
+     "options": []
+    },
+    {
+     "fieldname": "line_approval",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Approval",
+     "options": [
+      "Pending",
+      "Approved",
+      "Rejected"
+     ]
+    },
+    {
+     "fieldname": "approved_by",
+     "type": "Link/User, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "charge_entry",
+     "type": "Link/Logistics Charge Entry, read-only",
+     "reqd": "No",
+     "purpose": "Re-bill line",
+     "options": []
+    },
+    {
+     "fieldname": "expense_claim",
+     "type": "Link/Expense Claim, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "purchase_invoice",
+     "type": "Link/Purchase Invoice, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    }
+   ]
+  },
+  "Dock Appointment": {
+   "kind": "transaction",
+   "id": "TMS-T-006",
+   "name": "Dock Appointment",
+   "meta": "TMS-T-006",
+   "badge": "BUILD",
+   "fields": [
+    {
+     "fieldname": "naming_series",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Series",
+     "options": []
+    },
+    {
+     "fieldname": "company",
+     "type": "Link/Company",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "facility",
+     "type": "Link/Logistics Facility",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "dock_door",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "dock_reference_doctype",
+     "type": "Link/DocType",
+     "reqd": "No",
+     "purpose": "WMS/CFS document type",
+     "options": []
+    },
+    {
+     "fieldname": "dock_reference",
+     "type": "Dynamic Link",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "appointment_type",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Type",
+     "options": [
+      "Inbound",
+      "Outbound",
+      "Container Drop",
+      "Container Pickup"
+     ]
+    },
+    {
+     "fieldname": "transport_job",
+     "type": "Link/Transport Job",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "trip",
+     "type": "Link/Transport Trip",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "trip_stop_id",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle",
+     "type": "Link/Vehicle",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle_registration_number",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "Market vehicles not in master",
+     "options": []
+    },
+    {
+     "fieldname": "driver",
+     "type": "Link/Driver",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "driver_mobile_number",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "scheduled_arrival",
+     "type": "Datetime",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "scheduled_departure",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "actual_arrival",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "actual_dock_in",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "actual_dock_out",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "actual_departure",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "late_minutes",
+     "type": "Int, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "cargo_type",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Cargo",
+     "options": [
+      "Palletised",
+      "Loose",
+      "Container",
+      "Bulk"
+     ]
+    },
+    {
+     "fieldname": "container_number",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "appointment_status",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Status",
+     "options": [
+      "Requested",
+      "Confirmed",
+      "Arrived",
+      "Docked",
+      "Completed",
+      "Late",
+      "No Show",
+      "Rescheduled",
+      "Cancelled"
+     ]
+    },
+    {
+     "fieldname": "gate_pass_reference",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "notes",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    }
+   ]
+  },
+  "Proof of Delivery": {
+   "kind": "transaction",
+   "id": "TMS-T-007",
+   "name": "Proof of Delivery",
+   "meta": "TMS-T-007",
+   "badge": "BUILD, SLIMMED",
+   "fields": [
+    {
+     "fieldname": "naming_series",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Series",
+     "options": []
+    },
+    {
+     "fieldname": "transport_job",
+     "type": "Link/Transport Job",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "logistics_job",
+     "type": "Link/Logistics Job \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "trip",
+     "type": "Link/Transport Trip",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "trip_stop_id",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "delivery_location",
+     "type": "Link/Logistics Location",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "delivery_datetime",
+     "type": "Datetime",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "received_by_name",
+     "type": "Data",
+     "reqd": "Cond",
+     "purpose": "Mandatory unless Refused/Failed",
+     "options": []
+    },
+    {
+     "fieldname": "received_by_designation",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "received_by_contact",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "recipient_id_reference",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "delivery_status",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Outcome",
+     "options": [
+      "Delivered in Full",
+      "Delivered with Exceptions",
+      "Partially Delivered",
+      "Refused",
+      "Failed"
+     ]
+    },
+    {
+     "fieldname": "signature",
+     "type": "Signature",
+     "reqd": "Cond",
+     "purpose": "When Customer requires signed POD",
+     "options": []
+    },
+    {
+     "fieldname": "signed_document",
+     "type": "Attach",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "latitude",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "longitude",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "geofence_match",
+     "type": "Check, read-only",
+     "reqd": "No",
+     "purpose": "Within location radius",
+     "options": []
+    },
+    {
+     "fieldname": "seal_number_at_delivery",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "seal_intact",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "temperature_at_delivery",
+     "type": "Float",
+     "reqd": "Cond",
+     "purpose": "When Customer requires a temperature log",
+     "options": []
+    },
+    {
+     "fieldname": "captured_by",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Channel",
+     "options": [
+      "Driver App",
+      "Office",
+      "Customer Portal"
+     ]
+    },
+    {
+     "fieldname": "device_captured_at",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "Device time (offline capture)",
+     "options": []
+    },
+    {
+     "fieldname": "verified_by",
+     "type": "Link/User, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "verified_at",
+     "type": "Datetime, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "pod_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Pending Verification",
+      "Verified",
+      "Rejected",
+      "Disputed"
+     ]
+    },
+    {
+     "fieldname": "dispute_reason",
+     "type": "Small Text",
+     "reqd": "Cond",
+     "purpose": "When Disputed",
+     "options": []
+    },
+    {
+     "fieldname": "remarks",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "items",
+     "type": "Table/POD Item",
+     "reqd": "No",
+     "purpose": "Lines",
+     "options": []
+    }
+   ]
+  },
+  "POD Item": {
+   "kind": "child",
+   "id": null,
+   "name": "POD Item",
+   "meta": "Child Table",
+   "badge": "",
+   "fields": [
+    {
+     "fieldname": "pod_line_id",
+     "type": "Data, immutable",
+     "reqd": "Yes",
+     "purpose": "Hidden UUID",
+     "options": []
+    },
+    {
+     "fieldname": "transport_request_item_id",
+     "type": "Data",
+     "reqd": "Yes",
+     "purpose": "Request line",
+     "options": []
+    },
+    {
+     "fieldname": "item",
+     "type": "Link/Item",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "item_description",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "expected_quantity",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "delivered_quantity",
+     "type": "Float",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "short_quantity",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "damaged_quantity",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "rejected_quantity",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "uom",
+     "type": "Link/UOM",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "delivery_condition",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Condition",
+     "options": [
+      "Good",
+      "Damaged",
+      "Wet",
+      "Opened",
+      "Other"
+     ]
+    },
+    {
+     "fieldname": "exception_type",
+     "type": "Link/Logistics Exception Type",
+     "reqd": "Cond",
+     "purpose": "When short, damaged or rejected",
+     "options": []
+    }
+   ]
+  },
+  "Delivery Exception \u2192 Issue": {
+   "kind": "reuse",
+   "id": "TMS-T-008",
+   "name": "Delivery Exception \u2192 Issue",
+   "meta": "TMS-T-008",
+   "badge": "REUSE ERPNEXT / FRAPPE",
+   "fields": [
+    {
+     "fieldname": "tms_exception_type",
+     "type": "Link/Logistics Exception Type",
+     "reqd": "Yes",
+     "purpose": "Type",
+     "options": []
+    },
+    {
+     "fieldname": "tms_logistics_job",
+     "type": "Link/Logistics Job",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_transport_job",
+     "type": "Link/Transport Job",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_trip",
+     "type": "Link/Transport Trip",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_trip_stop_id",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_proof_of_delivery",
+     "type": "Link/Proof of Delivery",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_occurred_at",
+     "type": "Datetime",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_location",
+     "type": "Link/Logistics Location",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_affected_quantity",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_estimated_delay_minutes",
+     "type": "Int",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_customer_impact",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_billing_impact",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Effect on billing",
+     "options": [
+      "None",
+      "Hold Billing",
+      "Reduce Charge",
+      "Waive Charge",
+      "Additional Charge"
+     ]
+    },
+    {
+     "fieldname": "tms_liable_party",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Who bears the cost",
+     "options": [
+      "",
+      "Customer",
+      "Transporter",
+      "Company",
+      "Third Party",
+      "Insurer"
+     ]
+    },
+    {
+     "fieldname": "tms_claim_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_customer_notified",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_customer_notified_at",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_status_event",
+     "type": "Link/Logistics Status Event, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    }
+   ]
+  },
+  "Vehicle Inspection \u2192 Logistics Checklist": {
+   "kind": "corereuse",
+   "id": "TMS-T-010",
+   "name": "Vehicle Inspection \u2192 Logistics Checklist",
+   "meta": "TMS-T-010",
+   "badge": "REUSE LOGISTICS_CORE",
+   "fields": [
+    {
+     "fieldname": "tms_vehicle",
+     "type": "Link/Vehicle",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_driver",
+     "type": "Link/Driver",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_odometer_reading",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_overall_result",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "Computed",
+     "options": [
+      "Pass",
+      "Pass with Defects",
+      "Fail"
+     ]
+    },
+    {
+     "fieldname": "tms_dispatch_blocked",
+     "type": "Check, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_asset_repair",
+     "type": "Link/Asset Repair, read-only",
+     "reqd": "No",
+     "purpose": "Repair raised",
+     "options": []
+    }
+   ]
+  },
+  "Vehicle Service Request \u2192 Asset Repair": {
+   "kind": "reuse",
+   "id": "TMS-T-011",
+   "name": "Vehicle Service Request \u2192 Asset Repair",
+   "meta": "TMS-T-011",
+   "badge": "REUSE ERPNEXT / FRAPPE",
+   "fields": [
+    {
+     "fieldname": "tms_vehicle",
+     "type": "Link/Vehicle",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_maintenance_rule",
+     "type": "Link/Maintenance Rule",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_source_checklist",
+     "type": "Link/Logistics Checklist",
+     "reqd": "No",
+     "purpose": "Inspection that raised it",
+     "options": []
+    },
+    {
+     "fieldname": "tms_service_type",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Type",
+     "options": [
+      "Preventive",
+      "Breakdown",
+      "Accident",
+      "Inspection Defect",
+      "Statutory"
+     ]
+    },
+    {
+     "fieldname": "tms_priority",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Priority",
+     "options": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+     ]
+    },
+    {
+     "fieldname": "tms_vehicle_out_of_service",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Sets Vehicle status Out of Service",
+     "options": []
+    },
+    {
+     "fieldname": "tms_odometer",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_workshop",
+     "type": "Link/Supplier",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_planned_service_date",
+     "type": "Date",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_insurance_claim",
+     "type": "Link/Vehicle Insurance Claim",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    }
+   ]
+  },
+  "Vehicle Insurance Policy": {
+   "kind": "transaction",
+   "id": "TMS-T-012",
+   "name": "Vehicle Insurance Policy",
+   "meta": "TMS-T-012",
+   "badge": "BUILD, SLIMMED",
+   "fields": [
+    {
+     "fieldname": "policy_number",
+     "type": "Data, unique",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle",
+     "type": "Link/Vehicle",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "insurance_company",
+     "type": "Link/Supplier",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "policy_type",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Type",
+     "options": [
+      "Comprehensive",
+      "Third Party",
+      "Goods in Transit",
+      "Fleet"
+     ]
+    },
+    {
+     "fieldname": "coverage_scope",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Covers",
+     "options": [
+      "Vehicle",
+      "Cargo",
+      "Vehicle and Cargo"
+     ]
+    },
+    {
+     "fieldname": "valid_from",
+     "type": "Date",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "valid_to",
+     "type": "Date",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "insured_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "currency",
+     "type": "Link/Currency",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "liability_limit",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "deductible_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "premium_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "purchase_invoice",
+     "type": "Link/Purchase Invoice",
+     "reqd": "No",
+     "purpose": "Premium bill",
+     "options": []
+    },
+    {
+     "fieldname": "agency_repair",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "policy_document",
+     "type": "Attach",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Draft",
+      "Active",
+      "Expiring",
+      "Expired",
+      "Cancelled",
+      "Renewed"
+     ]
+    },
+    {
+     "fieldname": "renewal_policy",
+     "type": "Link/Vehicle Insurance Policy",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "notes",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    }
+   ]
+  },
+  "Vehicle Insurance Claim": {
+   "kind": "transaction",
+   "id": "TMS-T-013",
+   "name": "Vehicle Insurance Claim",
+   "meta": "TMS-T-013",
+   "badge": "BUILD",
+   "fields": [
+    {
+     "fieldname": "claim_number",
+     "type": "Data, unique",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "insurance_policy",
+     "type": "Link/Vehicle Insurance Policy",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle",
+     "type": "Link/Vehicle \u00b7 fetch",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "trip",
+     "type": "Link/Transport Trip",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "transport_job",
+     "type": "Link/Transport Job",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "issue",
+     "type": "Link/Issue",
+     "reqd": "No",
+     "purpose": "Exception that triggered the claim",
+     "options": []
+    },
+    {
+     "fieldname": "incident_datetime",
+     "type": "Datetime",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "incident_location",
+     "type": "Link/Logistics Location",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "incident_description",
+     "type": "Text Editor",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "police_report_number",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "estimated_claim_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "approved_claim_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "settled_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "currency",
+     "type": "Link/Currency",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "deductible_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "asset_repair",
+     "type": "Link/Asset Repair",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "payment_entry",
+     "type": "Link/Payment Entry",
+     "reqd": "No",
+     "purpose": "Settlement received",
+     "options": []
+    },
+    {
+     "fieldname": "claim_document",
+     "type": "Attach",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "evidence",
+     "type": "Attach",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "reported_to_insurer_at",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "settlement_date",
+     "type": "Date",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "status",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Status",
+     "options": [
+      "Draft",
+      "Reported",
+      "Under Survey",
+      "Approved",
+      "Rejected",
+      "Settled",
+      "Closed"
+     ]
+    },
+    {
+     "fieldname": "notes",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    }
+   ]
+  },
+  "Transport Cost Allocation": {
+   "kind": "transaction",
+   "id": "TMS-T-014",
+   "name": "Transport Cost Allocation",
+   "meta": "TMS-T-014",
+   "badge": "BUILD, SLIMMED",
+   "fields": [
+    {
+     "fieldname": "naming_series",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Series",
+     "options": []
+    },
+    {
+     "fieldname": "trip",
+     "type": "Link/Transport Trip",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "company",
+     "type": "Link/Company \u00b7 fetch",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "allocation_date",
+     "type": "Date",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "allocation_basis",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Basis",
+     "options": [
+      "Chargeable Weight",
+      "Weight",
+      "Volume",
+      "Distance",
+      "Pallets",
+      "Packages",
+      "Revenue",
+      "Equal",
+      "Manual"
+     ]
+    },
+    {
+     "fieldname": "currency",
+     "type": "Link/Currency",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "total_trip_cost",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "Trip order + approved expenses (or own-fleet cost)",
+     "options": []
+    },
+    {
+     "fieldname": "total_allocated_cost",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "unallocated_cost",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "Must be 0 to submit",
+     "options": []
+    },
+    {
+     "fieldname": "source_cost_center",
+     "type": "Link/Cost Center",
+     "reqd": "Cond",
+     "purpose": "Own fleet",
+     "options": []
+    },
+    {
+     "fieldname": "journal_entry",
+     "type": "Link/Journal Entry, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Draft",
+      "Allocated",
+      "Posted",
+      "Reversed",
+      "Cancelled"
+     ]
+    },
+    {
+     "fieldname": "details",
+     "type": "Table/Transport Cost Allocation Detail",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "notes",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    }
+   ]
+  },
+  "Transport Cost Allocation Detail": {
+   "kind": "child",
+   "id": null,
+   "name": "Transport Cost Allocation Detail",
+   "meta": "Child Table",
+   "badge": "",
+   "fields": [
+    {
+     "fieldname": "allocation_line_id",
+     "type": "Data, immutable",
+     "reqd": "Yes",
+     "purpose": "Hidden UUID",
+     "options": []
+    },
+    {
+     "fieldname": "transport_job",
+     "type": "Link/Transport Job",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "logistics_job",
+     "type": "Link/Logistics Job \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "customer",
+     "type": "Link/Customer \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "segment",
+     "type": "Link/Logistics Segment \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "basis_quantity",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "allocation_percentage",
+     "type": "Percent",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "allocated_amount",
+     "type": "Currency",
+     "reqd": "Yes",
+     "purpose": "Rounding difference goes to the largest line",
+     "options": []
+    },
+    {
+     "fieldname": "cost_center",
+     "type": "Link/Cost Center \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "From segment",
+     "options": []
+    },
+    {
+     "fieldname": "charge_entry",
+     "type": "Link/Logistics Charge Entry, read-only",
+     "reqd": "No",
+     "purpose": "Cost line",
+     "options": []
+    }
+   ]
+  },
+  "Transporter Trip Order \u2192 Purchase Order": {
+   "kind": "reuse",
+   "id": "TMS-T-016",
+   "name": "Transporter Trip Order \u2192 Purchase Order",
+   "meta": "TMS-T-016",
+   "badge": "REUSE ERPNEXT / FRAPPE",
+   "fields": [
+    {
+     "fieldname": "tms_trip",
+     "type": "Link/Transport Trip",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_transport_rate_contract",
+     "type": "Link/Transport Rate Contract",
+     "reqd": "No",
+     "purpose": "Buy card",
+     "options": []
+    },
+    {
+     "fieldname": "tms_tender_status",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Tender",
+     "options": [
+      "Tendered",
+      "Accepted",
+      "Rejected",
+      "Expired",
+      "Cancelled"
+     ]
+    },
+    {
+     "fieldname": "tms_tender_deadline",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_accepted_at",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_rejection_reason",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_transporter_reference",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_vehicle",
+     "type": "Link/Vehicle",
+     "reqd": "No",
+     "purpose": "Registered by transporter",
+     "options": []
+    },
+    {
+     "fieldname": "tms_driver",
+     "type": "Link/Driver",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    }
+   ]
+  },
+  "Carrier Freight Bill \u2192 Purchase Invoice": {
+   "kind": "reuse",
+   "id": "TMS-T-017",
+   "name": "Carrier Freight Bill \u2192 Purchase Invoice",
+   "meta": "TMS-T-017",
+   "badge": "REUSE ERPNEXT / FRAPPE",
+   "fields": [
+    {
+     "fieldname": "tms_is_freight_bill",
+     "type": "Check",
+     "reqd": "No",
+     "purpose": "Enables TMS matching",
+     "options": []
+    },
+    {
+     "fieldname": "tms_claimed_amount",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "Total on the carrier's document",
+     "options": []
+    },
+    {
+     "fieldname": "tms_variance_amount",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "tms_match_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "Result",
+     "options": [
+      "Matched",
+      "Within Tolerance",
+      "Variance - Approval Required",
+      "Disputed"
+     ]
+    }
+   ]
+  },
+  "Transport Rate Exception": {
+   "kind": "transaction",
+   "id": "TMS-T-018",
+   "name": "Transport Rate Exception",
+   "meta": "TMS-T-018",
+   "badge": "BUILD, SLIMMED",
+   "fields": [
+    {
+     "fieldname": "naming_series",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Series",
+     "options": []
+    },
+    {
+     "fieldname": "direction",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Direction",
+     "options": [
+      "Sell",
+      "Buy"
+     ]
+    },
+    {
+     "fieldname": "transport_request",
+     "type": "Link/Transport Request",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "transport_job",
+     "type": "Link/Transport Job",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "customer",
+     "type": "Link/Customer",
+     "reqd": "Cond",
+     "purpose": "Sell",
+     "options": []
+    },
+    {
+     "fieldname": "transporter",
+     "type": "Link/Supplier",
+     "reqd": "Cond",
+     "purpose": "Buy",
+     "options": []
+    },
+    {
+     "fieldname": "route",
+     "type": "Link/Transport Route",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle_type",
+     "type": "Link/Transport Vehicle Type",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "charge_item",
+     "type": "Link/Item",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "expected_rate_contract",
+     "type": "Link/Transport Rate Contract",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "expected_rate_line_id",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "expected_rate",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "requested_rate",
+     "type": "Currency",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "approved_rate",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "currency",
+     "type": "Link/Currency",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "exception_reason",
+     "type": "Small Text",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "valid_for",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Scope",
+     "options": [
+      "This Job Only",
+      "This Request",
+      "Until Date"
+     ]
+    },
+    {
+     "fieldname": "valid_until",
+     "type": "Date",
+     "reqd": "Cond",
+     "purpose": "When Until Date",
+     "options": []
+    },
+    {
+     "fieldname": "rate_resolution_log",
+     "type": "Link/Rate Resolution Log, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    }
+   ]
+  },
+  "Container Movement": {
+   "kind": "transaction",
+   "id": "TMS-T-019",
+   "name": "Container Movement",
+   "meta": "TMS-T-019",
+   "badge": "BUILD, SLIMMED",
+   "fields": [
+    {
+     "fieldname": "naming_series",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Series",
+     "options": []
+    },
+    {
+     "fieldname": "container_number",
+     "type": "Data",
+     "reqd": "Yes",
+     "purpose": "ISO 6346 check digit validated",
+     "options": []
+    },
+    {
+     "fieldname": "container_type",
+     "type": "Link/Logistics Container Type",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "container_owner",
+     "type": "Link/Supplier",
+     "reqd": "No",
+     "purpose": "Shipping line or lessor",
+     "options": []
+    },
+    {
+     "fieldname": "empty_laden",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "State",
+     "options": [
+      "Laden",
+      "Empty"
+     ]
+    },
+    {
+     "fieldname": "container_status",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Status",
+     "options": [
+      "Gate Out Empty",
+      "Picked Up",
+      "At Customer",
+      "Stuffed",
+      "Destuffed",
+      "Gate In",
+      "Returned",
+      "Off-Hired",
+      "Damaged"
+     ]
+    },
+    {
+     "fieldname": "logistics_job",
+     "type": "Link/Logistics Job",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "transport_job",
+     "type": "Link/Transport Job",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "trip",
+     "type": "Link/Transport Trip",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "source_doctype",
+     "type": "Link/DocType",
+     "reqd": "No",
+     "purpose": "FFMS/CFS document type",
+     "options": []
+    },
+    {
+     "fieldname": "source_document",
+     "type": "Dynamic Link",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "from_location",
+     "type": "Link/Logistics Location",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "to_location",
+     "type": "Link/Logistics Location",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "movement_type",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Type",
+     "options": [
+      "Import Delivery",
+      "Export Pickup",
+      "Empty Pickup",
+      "Empty Return",
+      "Port Transfer",
+      "Shunting"
+     ]
+    },
+    {
+     "fieldname": "movement_datetime",
+     "type": "Datetime",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle",
+     "type": "Link/Vehicle",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "driver",
+     "type": "Link/Driver",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "carrier",
+     "type": "Link/Supplier",
+     "reqd": "No",
+     "purpose": "Shipping line",
+     "options": []
+    },
+    {
+     "fieldname": "vessel_name",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "voyage_number",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "booking_number",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "seal_number",
+     "type": "Data",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "gross_weight",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "VGM",
+     "options": []
+    },
+    {
+     "fieldname": "temperature",
+     "type": "Float",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "temperature_uom",
+     "type": "Link/UOM",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "dangerous_goods_classification",
+     "type": "Link/Dangerous Goods Classification",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "free_time_until",
+     "type": "Date",
+     "reqd": "No",
+     "purpose": "Last free day from the shipping line",
+     "options": []
+    },
+    {
+     "fieldname": "return_by_date",
+     "type": "Date",
+     "reqd": "No",
+     "purpose": "Empty return deadline",
+     "options": []
+    },
+    {
+     "fieldname": "status",
+     "type": "Select",
+     "reqd": "No",
+     "purpose": "Status",
+     "options": [
+      "Planned",
+      "In Progress",
+      "Completed",
+      "Cancelled"
+     ]
+    },
+    {
+     "fieldname": "notes",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    }
+   ]
+  },
+  "Trip Settlement": {
+   "kind": "transaction",
+   "id": "TMS-T-021",
+   "name": "Trip Settlement",
+   "meta": "TMS-T-021",
+   "badge": "BUILD, SLIMMED",
+   "fields": [
+    {
+     "fieldname": "naming_series",
+     "type": "Select",
+     "reqd": "Yes",
+     "purpose": "Series",
+     "options": []
+    },
+    {
+     "fieldname": "trip",
+     "type": "Link/Transport Trip",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "settlement_date",
+     "type": "Date",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "company",
+     "type": "Link/Company \u00b7 fetch",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "trip_type",
+     "type": "Select \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Own Fleet",
+      "Subcontracted",
+      "Market Hire"
+     ]
+    },
+    {
+     "fieldname": "transporter",
+     "type": "Link/Supplier \u00b7 fetch",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "vehicle",
+     "type": "Link/Vehicle \u00b7 fetch",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "driver",
+     "type": "Link/Driver \u00b7 fetch",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "actual_distance",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "fuel_consumed",
+     "type": "Float, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "currency",
+     "type": "Link/Currency",
+     "reqd": "Yes",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "driver_expenses",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "driver_allowance",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "fuel_cost",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "toll_cost",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "detention_revenue",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "detention_cost",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "transporter_payable",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "customer_revenue",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "unapproved_expenses",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "Must be 0",
+     "options": []
+    },
+    {
+     "fieldname": "total_trip_cost",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "driver_advance",
+     "type": "Currency",
+     "reqd": "No",
+     "purpose": "Cash given at dispatch",
+     "options": []
+    },
+    {
+     "fieldname": "employee_advance",
+     "type": "Link/Employee Advance",
+     "reqd": "No",
+     "purpose": "HRMS advance (employee drivers)",
+     "options": []
+    },
+    {
+     "fieldname": "driver_balance",
+     "type": "Currency, read-only",
+     "reqd": "No",
+     "purpose": "Advance \u2212 driver-paid expenses \u2212 allowance",
+     "options": []
+    },
+    {
+     "fieldname": "pod_completeness_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Pending",
+      "Partial",
+      "Complete"
+     ]
+    },
+    {
+     "fieldname": "document_gate_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Passed",
+      "Failed",
+      "Overridden"
+     ]
+    },
+    {
+     "fieldname": "checklist_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Pending",
+      "Passed",
+      "Failed"
+     ]
+    },
+    {
+     "fieldname": "expense_approval_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Pending",
+      "Approved"
+     ]
+    },
+    {
+     "fieldname": "detention_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "None",
+      "Pending Approval",
+      "Approved"
+     ]
+    },
+    {
+     "fieldname": "cost_allocation_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Pending",
+      "Allocated",
+      "Posted"
+     ]
+    },
+    {
+     "fieldname": "transporter_bill_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Not Applicable",
+      "Awaited",
+      "Accrued",
+      "Billed"
+     ]
+    },
+    {
+     "fieldname": "open_exceptions",
+     "type": "Int, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "settlement_status",
+     "type": "Select, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": [
+      "Draft",
+      "Pending Checks",
+      "Ready",
+      "Settled",
+      "Reopened"
+     ]
+    },
+    {
+     "fieldname": "expense_claim",
+     "type": "Link/Expense Claim, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "journal_entry",
+     "type": "Link/Journal Entry, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "cost_allocation",
+     "type": "Link/Transport Cost Allocation, read-only",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    },
+    {
+     "fieldname": "purchase_order",
+     "type": "Link/Purchase Order, read-only",
+     "reqd": "No",
+     "purpose": "Trip order",
+     "options": []
+    },
+    {
+     "fieldname": "notes",
+     "type": "Small Text",
+     "reqd": "No",
+     "purpose": "",
+     "options": []
+    }
+   ]
+  }
+ },
+ "custom_fields": {}
+}

@@ -1,0 +1,430 @@
+{
+ "doctype": "DocType",
+ "name": "Driver Allowance Rule",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_tab_1",
+  "layout_section_1",
+  "rule_code",
+  "rule_name",
+  "company",
+  "layout_column_1_2",
+  "active",
+  "layout_section_2",
+  "allowance_type",
+  "rate_basis",
+  "expense_item",
+  "layout_column_2_2",
+  "amount",
+  "currency",
+  "salary_component",
+  "layout_section_3",
+  "effective_from",
+  "layout_column_3_2",
+  "effective_to",
+  "layout_tab_2",
+  "layout_section_4",
+  "route",
+  "segment",
+  "service_profile",
+  "layout_column_4_2",
+  "origin_zone",
+  "destination_zone",
+  "vehicle_type",
+  "layout_section_5",
+  "driver_type",
+  "trip_type",
+  "overnight_required",
+  "layout_column_5_2",
+  "minimum_hours",
+  "minimum_distance"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_1",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "rule_code",
+   "label": "Rule Code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "bold": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rule_name",
+   "label": "Rule Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Allowance"
+  },
+  {
+   "fieldname": "allowance_type",
+   "label": "Allowance Type",
+   "fieldtype": "Select",
+   "options": "Daily Allowance\nNight Out\nTrip Allowance\nPer Km\nLoading Bonus",
+   "reqd": 1,
+   "default": "Daily Allowance",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "rate_basis",
+   "label": "Rate Basis",
+   "fieldtype": "Link",
+   "options": "Logistics Rate Basis",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expense_item",
+   "label": "Expense Item",
+   "fieldtype": "Link",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amount",
+   "label": "Amount",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "reqd": 1,
+   "fetch_from": "company.default_currency",
+   "fetch_if_empty": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "salary_component",
+   "label": "Salary Component",
+   "fieldtype": "Data",
+   "description": "HRMS component for employee drivers (HRMS not installed)",
+   "depends_on": "eval:doc.driver_type=='Employee' || !doc.driver_type"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Validity"
+  },
+  {
+   "fieldname": "effective_from",
+   "label": "Effective From",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "effective_to",
+   "label": "Effective To",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "layout_tab_2",
+   "label": "Scope",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Lane"
+  },
+  {
+   "fieldname": "route",
+   "label": "Route",
+   "fieldtype": "Link",
+   "options": "Transport Route"
+  },
+  {
+   "fieldname": "segment",
+   "label": "Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment"
+  },
+  {
+   "fieldname": "service_profile",
+   "label": "Service Profile",
+   "fieldtype": "Link",
+   "options": "Transport Service Profile"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "origin_zone",
+   "label": "Origin Zone",
+   "fieldtype": "Link",
+   "options": "Logistics Location Group"
+  },
+  {
+   "fieldname": "destination_zone",
+   "label": "Destination Zone",
+   "fieldtype": "Link",
+   "options": "Logistics Location Group"
+  },
+  {
+   "fieldname": "vehicle_type",
+   "label": "Vehicle Type",
+   "fieldtype": "Link",
+   "options": "Transport Vehicle Type"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Applicability"
+  },
+  {
+   "fieldname": "driver_type",
+   "label": "Driver Type",
+   "fieldtype": "Select",
+   "options": "\nEmployee\nTransporter\nFreelance",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "trip_type",
+   "label": "Trip Type",
+   "fieldtype": "Select",
+   "options": "\nLocal\nUpcountry\nCross Border\nRound Trip"
+  },
+  {
+   "fieldname": "overnight_required",
+   "label": "Overnight Required",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "layout_column_5_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "minimum_hours",
+   "label": "Minimum Hours",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "minimum_distance",
+   "label": "Minimum Distance",
+   "fieldtype": "Float"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "field:rule_code",
+ "naming_rule": "By fieldname",
+ "title_field": "rule_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "rule_name,allowance_type",
+ "sort_field": "name",
+ "sort_order": "ASC",
+ "permissions": [
+  {
+   "role": "Transport Pricing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Finance Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "TMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Request User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Planner",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Dispatcher",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Trip Expense",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_section_1",
+  "expense_item",
+  "expense_date",
+  "paid_by",
+  "description",
+  "layout_column_1_2",
+  "currency",
+  "amount",
+  "quantity",
+  "uom",
+  "layout_section_2",
+  "billable_to_customer",
+  "transport_job",
+  "layout_column_2_2",
+  "receipt",
+  "layout_section_3",
+  "party_type",
+  "party",
+  "layout_column_3_2",
+  "exchange_rate",
+  "layout_section_4",
+  "line_approval",
+  "approved_by",
+  "company_currency_amount",
+  "trip_expense_id",
+  "layout_column_4_2",
+  "charge_entry",
+  "expense_claim",
+  "purchase_invoice"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "expense_item",
+   "label": "Expense Item",
+   "fieldtype": "Link",
+   "options": "Item",
+   "reqd": 1,
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "expense_date",
+   "label": "Expense Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "default": "Today",
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "paid_by",
+   "label": "Paid By",
+   "fieldtype": "Select",
+   "options": "Driver Cash\nCompany Card\nTransporter\nVendor Credit",
+   "reqd": 1,
+   "default": "Driver Cash",
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "description",
+   "label": "Description",
+   "fieldtype": "Data",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "reqd": 1,
+   "fetch_from": "parent.currency",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amount",
+   "label": "Amount",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "quantity",
+   "label": "Quantity",
+   "fieldtype": "Float",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "uom",
+   "label": "UOM",
+   "fieldtype": "Link",
+   "options": "UOM",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "fieldname": "billable_to_customer",
+   "label": "Billable To Customer",
+   "fieldtype": "Check",
+   "fetch_from": "expense_item.tms_billable_to_customer",
+   "fetch_if_empty": 1,
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "transport_job",
+   "label": "Transport Job",
+   "fieldtype": "Link",
+   "options": "Transport Job",
+   "depends_on": "eval:doc.billable_to_customer || doc.transport_job",
+   "mandatory_depends_on": "eval:doc.billable_to_customer",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "receipt",
+   "label": "Receipt",
+   "fieldtype": "Attach",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Party",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.party || doc.party_type"
+  },
+  {
+   "fieldname": "party_type",
+   "label": "Party Type",
+   "fieldtype": "Link",
+   "options": "DocType",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "party",
+   "label": "Party",
+   "fieldtype": "Dynamic Link",
+   "options": "party_type",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exchange_rate",
+   "label": "Exchange Rate",
+   "fieldtype": "Float",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Approval",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.line_approval && doc.line_approval!='Pending'"
+  },
+  {
+   "fieldname": "line_approval",
+   "label": "Line Approval",
+   "fieldtype": "Select",
+   "options": "Pending\nApproved\nRejected",
+   "default": "Pending",
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "label": "Approved By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "company_currency_amount",
+   "label": "Company Currency Amount",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "trip_expense_id",
+   "label": "Trip Expense ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "charge_entry",
+   "label": "Charge Entry",
+   "fieldtype": "Link",
+   "options": "Logistics Charge Entry",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "expense_claim",
+   "label": "Expense Claim",
+   "fieldtype": "Data",
+   "description": "Expense Claim name (HRMS is not installed, so this is a plain reference)",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "purchase_invoice",
+   "label": "Purchase Invoice",
+   "fieldtype": "Link",
+   "options": "Purchase Invoice",
+   "read_only": 1,
+   "allow_on_submit": 1
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1
+}

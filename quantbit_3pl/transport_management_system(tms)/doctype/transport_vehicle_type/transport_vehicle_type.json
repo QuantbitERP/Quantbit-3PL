@@ -1,0 +1,399 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Vehicle Type",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_section_1",
+  "vehicle_type_code",
+  "vehicle_type_name",
+  "layout_column_1_2",
+  "active",
+  "layout_section_2",
+  "vehicle_category",
+  "body_type",
+  "layout_column_2_2",
+  "temperature_controlled",
+  "container_transport",
+  "hazardous_allowed",
+  "crane_equipped",
+  "layout_section_3",
+  "maximum_weight",
+  "weight_uom",
+  "maximum_volume",
+  "volume_uom",
+  "layout_column_3_2",
+  "maximum_packages",
+  "maximum_pallets",
+  "max_containers_teu",
+  "number_of_axles",
+  "layout_section_4",
+  "length",
+  "width",
+  "height",
+  "layout_column_4_2",
+  "dimension_uom",
+  "layout_section_5",
+  "standard_cost_per_km",
+  "layout_section_6",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "vehicle_type_code",
+   "label": "Vehicle Type Code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "bold": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "vehicle_type_name",
+   "label": "Vehicle Type Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Classification"
+  },
+  {
+   "fieldname": "vehicle_category",
+   "label": "Vehicle Category",
+   "fieldtype": "Select",
+   "options": "Truck\nTractor Unit\nTrailer\nVan\nPickup\nTanker\nOther",
+   "reqd": 1,
+   "default": "Truck",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "body_type",
+   "label": "Body Type",
+   "fieldtype": "Select",
+   "options": "Box\nCurtain Side\nFlatbed\nReefer\nTanker\nTipper\nLow Bed\nContainer Chassis\nOther",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "temperature_controlled",
+   "label": "Temperature Controlled",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "container_transport",
+   "label": "Container Transport",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "hazardous_allowed",
+   "label": "Hazardous Allowed",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "crane_equipped",
+   "label": "Crane Equipped",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Capacity"
+  },
+  {
+   "fieldname": "maximum_weight",
+   "label": "Maximum Weight",
+   "fieldtype": "Float",
+   "description": "Legal payload; hard limit at dispatch",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "weight_uom",
+   "label": "Weight UOM",
+   "fieldtype": "Link",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "maximum_volume",
+   "label": "Maximum Volume",
+   "fieldtype": "Float",
+   "in_preview": 1
+  },
+  {
+   "fieldname": "volume_uom",
+   "label": "Volume UOM",
+   "fieldtype": "Link",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "maximum_packages",
+   "label": "Maximum Packages",
+   "fieldtype": "Int"
+  },
+  {
+   "fieldname": "maximum_pallets",
+   "label": "Maximum Pallets",
+   "fieldtype": "Int"
+  },
+  {
+   "fieldname": "max_containers_teu",
+   "label": "Max Containers TEU",
+   "fieldtype": "Int"
+  },
+  {
+   "fieldname": "number_of_axles",
+   "label": "Number Of Axles",
+   "fieldtype": "Int"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Dimensions",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.length || doc.width || doc.height"
+  },
+  {
+   "fieldname": "length",
+   "label": "Length",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "width",
+   "label": "Width",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "height",
+   "label": "Height",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dimension_uom",
+   "label": "Dimension UOM",
+   "fieldtype": "Link",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Costing"
+  },
+  {
+   "fieldname": "standard_cost_per_km",
+   "label": "Standard Cost Per Km",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "field:vehicle_type_code",
+ "naming_rule": "By fieldname",
+ "title_field": "vehicle_type_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "vehicle_type_name,vehicle_category",
+ "sort_field": "name",
+ "sort_order": "ASC",
+ "quick_entry": 1,
+ "permissions": [
+  {
+   "role": "Fleet Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "TMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Request User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Planner",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Dispatcher",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Finance Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

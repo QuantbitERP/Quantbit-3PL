@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "consolidation_number",
+  "logistics_job",
+  "port_of_loading",
+  "column_break_1",
+  "port_of_discharge",
+  "container_type",
+  "stuffing_order",
+  "column_break_2",
+  "total_packages",
+  "total_weight_kg",
+  "column_break_3",
+  "total_volume_cbm",
+  "status",
+  "section_break_2",
+  "lcl_lines"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Consolidation Header"
+  },
+  {
+   "fieldname": "consolidation_number",
+   "fieldtype": "Data",
+   "label": "Consolidation Number",
+   "reqd": 1,
+   "description": "Auto-generated",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "logistics_job",
+   "fieldtype": "Link",
+   "label": "Logistics Job",
+   "options": "Logistics Job",
+   "reqd": 1,
+   "description": "Parent job",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "port_of_loading",
+   "fieldtype": "Link",
+   "label": "Port Of Loading",
+   "options": "Logistics Location",
+   "reqd": 1,
+   "description": "Origin POL"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "port_of_discharge",
+   "fieldtype": "Link",
+   "label": "Port Of Discharge",
+   "options": "Logistics Location",
+   "reqd": 1,
+   "description": "Destination POD"
+  },
+  {
+   "fieldname": "container_type",
+   "fieldtype": "Link",
+   "label": "Container Type",
+   "options": "CFS Container Type",
+   "description": "Target container type"
+  },
+  {
+   "fieldname": "stuffing_order",
+   "fieldtype": "Link",
+   "label": "Stuffing Order",
+   "options": "CFS Stuffing Order",
+   "description": "Resulting stuffing order"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_packages",
+   "fieldtype": "Int",
+   "label": "Total Packages",
+   "description": "Total packages",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_weight_kg",
+   "fieldtype": "Float",
+   "label": "Total Weight Kg",
+   "description": "Total weight",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_volume_cbm",
+   "fieldtype": "Float",
+   "label": "Total Volume CBM",
+   "description": "Total volume",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nOpen\nStuffed\nCancelled",
+   "description": "Status",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "LCL Consignments"
+  },
+  {
+   "fieldname": "lcl_lines",
+   "fieldtype": "Table",
+   "label": "Lcl Lines",
+   "options": "CFS LCL Shipment Line",
+   "reqd": 1,
+   "description": "Individual LCL consignments"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Container Freight Station(CFS)",
+ "name": "CFS LCL Consolidation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "field:consolidation_number",
+ "naming_rule": "By fieldname"
+}

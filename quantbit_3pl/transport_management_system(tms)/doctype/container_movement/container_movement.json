@@ -1,0 +1,505 @@
+{
+ "doctype": "DocType",
+ "name": "Container Movement",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_tab_1",
+  "layout_section_1",
+  "naming_series",
+  "container_number",
+  "container_type",
+  "empty_laden",
+  "layout_column_1_2",
+  "movement_type",
+  "status",
+  "container_status",
+  "movement_datetime",
+  "layout_section_2",
+  "from_location",
+  "layout_column_2_2",
+  "to_location",
+  "layout_section_3",
+  "logistics_job",
+  "transport_job",
+  "trip",
+  "layout_column_3_2",
+  "vehicle",
+  "driver",
+  "source_doctype",
+  "source_document",
+  "layout_tab_2",
+  "layout_section_4",
+  "container_owner",
+  "carrier",
+  "booking_number",
+  "layout_column_4_2",
+  "vessel_name",
+  "voyage_number",
+  "seal_number",
+  "layout_section_5",
+  "gross_weight",
+  "dangerous_goods_classification",
+  "layout_column_5_2",
+  "temperature",
+  "temperature_uom",
+  "layout_section_6",
+  "free_time_until",
+  "layout_column_6_2",
+  "return_by_date",
+  "layout_section_7",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_1",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "naming_series",
+   "label": "Naming Series",
+   "fieldtype": "Select",
+   "options": "TCM-.YYYY.-.#####",
+   "reqd": 1,
+   "default": "TCM-.YYYY.-.#####",
+   "no_copy": 1,
+   "print_hide": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "container_number",
+   "label": "Container Number",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "bold": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "container_type",
+   "label": "Container Type",
+   "fieldtype": "Link",
+   "options": "Logistics Container Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "empty_laden",
+   "label": "Empty Laden",
+   "fieldtype": "Select",
+   "options": "Laden\nEmpty",
+   "reqd": 1,
+   "default": "Laden",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "movement_type",
+   "label": "Movement Type",
+   "fieldtype": "Select",
+   "options": "Import Delivery\nExport Pickup\nEmpty Pickup\nEmpty Return\nPort Transfer\nShunting",
+   "reqd": 1,
+   "default": "Import Delivery",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Planned\nIn Progress\nCompleted\nCancelled",
+   "default": "Planned",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "container_status",
+   "label": "Container Status",
+   "fieldtype": "Select",
+   "options": "Gate Out Empty\nPicked Up\nAt Customer\nStuffed\nDestuffed\nGate In\nReturned\nOff-Hired\nDamaged",
+   "in_standard_filter": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "movement_datetime",
+   "label": "Movement Datetime",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Route"
+  },
+  {
+   "fieldname": "from_location",
+   "label": "From Location",
+   "fieldtype": "Link",
+   "options": "Logistics Location",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "to_location",
+   "label": "To Location",
+   "fieldtype": "Link",
+   "options": "Logistics Location",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Links"
+  },
+  {
+   "fieldname": "logistics_job",
+   "label": "Logistics Job",
+   "fieldtype": "Link",
+   "options": "Logistics Job"
+  },
+  {
+   "fieldname": "transport_job",
+   "label": "Transport Job",
+   "fieldtype": "Link",
+   "options": "Transport Job"
+  },
+  {
+   "fieldname": "trip",
+   "label": "Trip",
+   "fieldtype": "Link",
+   "options": "Transport Trip"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vehicle",
+   "label": "Vehicle",
+   "fieldtype": "Link",
+   "options": "Vehicle"
+  },
+  {
+   "fieldname": "driver",
+   "label": "Driver",
+   "fieldtype": "Link",
+   "options": "Driver"
+  },
+  {
+   "fieldname": "source_doctype",
+   "label": "Source Doctype",
+   "fieldtype": "Link",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "source_document",
+   "label": "Source Document",
+   "fieldtype": "Dynamic Link",
+   "options": "source_doctype"
+  },
+  {
+   "fieldname": "layout_tab_2",
+   "label": "Shipping",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Booking"
+  },
+  {
+   "fieldname": "container_owner",
+   "label": "Container Owner",
+   "fieldtype": "Link",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "carrier",
+   "label": "Carrier",
+   "fieldtype": "Link",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "booking_number",
+   "label": "Booking Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vessel_name",
+   "label": "Vessel Name",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "voyage_number",
+   "label": "Voyage Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "seal_number",
+   "label": "Seal Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Cargo",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.gross_weight || doc.temperature || doc.dangerous_goods_classification"
+  },
+  {
+   "fieldname": "gross_weight",
+   "label": "Gross Weight",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "dangerous_goods_classification",
+   "label": "Dangerous Goods Classification",
+   "fieldtype": "Link",
+   "options": "Dangerous Goods Classification"
+  },
+  {
+   "fieldname": "layout_column_5_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "temperature",
+   "label": "Temperature",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "temperature_uom",
+   "label": "Temperature UOM",
+   "fieldtype": "Link",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Free Time"
+  },
+  {
+   "fieldname": "free_time_until",
+   "label": "Free Time Until",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "layout_column_6_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "return_by_date",
+   "label": "Return By Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "title_field": "container_number",
+ "show_title_field_in_link": 0,
+ "search_fields": "container_number,booking_number,seal_number",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "permissions": [
+  {
+   "role": "Transport Planner",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Dispatcher",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Operations User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "TMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Request User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Finance Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

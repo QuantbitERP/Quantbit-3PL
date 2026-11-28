@@ -1,0 +1,241 @@
+{
+ "doctype": "DocType",
+ "name": "Logistics Location",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_tab_details",
+  "layout_section_1",
+  "location_code",
+  "location_name",
+  "layout_column_1_2",
+  "active",
+  "layout_section_2",
+  "location_type",
+  "country",
+  "layout_column_2_2",
+  "city",
+  "default_segment",
+  "layout_tab_references",
+  "layout_section_3",
+  "un_locode",
+  "iata_code",
+  "layout_column_3_2",
+  "legacy_port_code",
+  "linked_facility",
+  "layout_section_4",
+  "latitude",
+  "layout_column_4_2",
+  "longitude",
+  "layout_section_5",
+  "timezone",
+  "layout_section_6",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_details",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "location_code",
+   "label": "Location Code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1,
+   "bold": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "location_name",
+   "label": "Location Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Classification"
+  },
+  {
+   "fieldname": "location_type",
+   "label": "Location Type",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Port\nAirport\nICD\nCFS\nWarehouse\nBorder Post\nOffice\nOther",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "country",
+   "label": "Country",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Country"
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "city",
+   "label": "City",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "default_segment",
+   "label": "Default Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment"
+  },
+  {
+   "fieldname": "layout_tab_references",
+   "label": "References",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Codes"
+  },
+  {
+   "fieldname": "un_locode",
+   "label": "UN Locode",
+   "fieldtype": "Data",
+   "description": "UN/LOCODE for standardized international location identification",
+   "search_index": 1
+  },
+  {
+   "fieldname": "iata_code",
+   "label": "IATA Code",
+   "fieldtype": "Data",
+   "search_index": 1
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "legacy_port_code",
+   "label": "Legacy Port Code",
+   "fieldtype": "Data",
+   "search_index": 1
+  },
+  {
+   "fieldname": "linked_facility",
+   "label": "Linked Facility",
+   "fieldtype": "Link",
+   "options": "Logistics Facility"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Coordinates",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:(doc.latitude != null && doc.latitude !== \"\" && doc.latitude !== 0) || (doc.longitude != null && doc.longitude !== \"\" && doc.longitude !== 0)"
+  },
+  {
+   "fieldname": "latitude",
+   "label": "Latitude",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "longitude",
+   "label": "Longitude",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Time Zone"
+  },
+  {
+   "fieldname": "timezone",
+   "label": "Timezone",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Logistics Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  },
+  {
+   "role": "Logistics User",
+   "read": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  }
+ ],
+ "custom": 0,
+ "allow_import": 1,
+ "title_field": "location_name",
+ "show_title_field_in_link": 1,
+ "show_preview_popup": 1,
+ "sort_field": "location_code",
+ "sort_order": "ASC",
+ "track_changes": 1,
+ "autoname": "field:location_code",
+ "naming_rule": "By fieldname",
+ "quick_entry": 1,
+ "search_fields": "location_code, location_name, un_locode, iata_code, legacy_port_code"
+}

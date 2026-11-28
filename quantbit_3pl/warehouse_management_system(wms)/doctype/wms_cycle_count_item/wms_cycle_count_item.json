@@ -1,0 +1,199 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "count_line_id",
+  "bin",
+  "item",
+  "batch_no",
+  "handling_unit",
+  "column_break_1",
+  "inventory_status",
+  "inventory_owner",
+  "system_qty",
+  "first_count_qty",
+  "column_break_2",
+  "second_count_qty",
+  "final_count_qty",
+  "variance_qty",
+  "variance_value",
+  "column_break_3",
+  "uom",
+  "variance_reason",
+  "recount_required",
+  "line_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Count Line"
+  },
+  {
+   "fieldname": "count_line_id",
+   "fieldtype": "Data",
+   "label": "Count Line ID",
+   "reqd": 1,
+   "description": "Immutable line ID"
+  },
+  {
+   "fieldname": "bin",
+   "fieldtype": "Link",
+   "label": "Bin",
+   "options": "Warehouse",
+   "reqd": 1,
+   "description": "Bin",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "description": "Item",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch No",
+   "options": "Batch",
+   "description": "Batch"
+  },
+  {
+   "fieldname": "handling_unit",
+   "fieldtype": "Link",
+   "label": "Handling Unit",
+   "options": "WMS Handling Unit",
+   "description": "Handling Unit"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "inventory_status",
+   "fieldtype": "Link",
+   "label": "Inventory Status",
+   "options": "WMS Inventory Status",
+   "description": "Inventory status"
+  },
+  {
+   "fieldname": "inventory_owner",
+   "fieldtype": "Link",
+   "label": "Inventory Owner",
+   "options": "WMS Inventory Owner Profile",
+   "description": "Inventory Owner"
+  },
+  {
+   "fieldname": "system_qty",
+   "fieldtype": "Float",
+   "label": "System Qty",
+   "reqd": 1,
+   "description": "Snapshot at release (hidden when blind)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "first_count_qty",
+   "fieldtype": "Float",
+   "label": "First Count Qty",
+   "description": "First count qty"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "second_count_qty",
+   "fieldtype": "Float",
+   "label": "Second Count Qty",
+   "description": "Second count qty"
+  },
+  {
+   "fieldname": "final_count_qty",
+   "fieldtype": "Float",
+   "label": "Final Count Qty",
+   "description": "Final count qty",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "variance_qty",
+   "fieldtype": "Float",
+   "label": "Variance Qty",
+   "description": "Variance qty",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "variance_value",
+   "fieldtype": "Currency",
+   "label": "Variance Value",
+   "description": "Declared value",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1,
+   "description": "UOM",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "variance_reason",
+   "fieldtype": "Link",
+   "label": "Variance Reason",
+   "options": "Logistics Exception Type",
+   "description": "When variance"
+  },
+  {
+   "fieldname": "recount_required",
+   "fieldtype": "Check",
+   "label": "Recount Required",
+   "description": "Recount required",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "line_status",
+   "fieldtype": "Select",
+   "label": "Line Status",
+   "options": "Pending Count\nCounted\nRecount Required\nCompleted\nAdjusted",
+   "description": "Line status",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Cycle Count Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "allow_bulk_edit": 1,
+ "autoname": "hash"
+}

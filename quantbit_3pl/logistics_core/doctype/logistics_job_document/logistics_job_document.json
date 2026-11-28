@@ -1,0 +1,87 @@
+{
+ "doctype": "DocType",
+ "name": "Logistics Job Document",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_section_1",
+  "document_type",
+  "document_number",
+  "layout_column_1_2",
+  "status",
+  "received_date",
+  "layout_section_2",
+  "attachment",
+  "line_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "document_type",
+   "label": "Document Type",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Logistics Document Type",
+   "in_list_view": 1,
+   "columns": 2,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "document_number",
+   "label": "Document Number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Expected\nReceived\nVerified\nRejected\nWaived",
+   "default": "Expected",
+   "in_list_view": 1,
+   "columns": 3,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "received_date",
+   "label": "Received Date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Evidence"
+  },
+  {
+   "fieldname": "attachment",
+   "label": "Attachment",
+   "fieldtype": "Attach"
+  },
+  {
+   "fieldname": "line_id",
+   "label": "Line ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "default": "__auto__"
+  }
+ ],
+ "permissions": [],
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

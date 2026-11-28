@@ -1,0 +1,280 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "tariff_line_id",
+  "charge_item",
+  "trigger_event",
+  "column_break_1",
+  "service_type",
+  "shipment_type",
+  "item",
+  "column_break_2",
+  "item_group",
+  "pack_uom",
+  "column_break_3",
+  "storage_type",
+  "zone",
+  "section_break_2",
+  "rate_basis",
+  "charge_period",
+  "uom",
+  "rate",
+  "column_break_4",
+  "cost_rate",
+  "minimum_quantity",
+  "minimum_amount",
+  "maximum_amount",
+  "column_break_5",
+  "free_quantity",
+  "free_days",
+  "fixed_quantity",
+  "fixed_amount",
+  "column_break_6",
+  "additional_rate",
+  "effective_from",
+  "effective_to",
+  "active"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Charge, Trigger & Scope"
+  },
+  {
+   "fieldname": "tariff_line_id",
+   "fieldtype": "Data",
+   "label": "Tariff Line ID",
+   "reqd": 1,
+   "description": "Immutable line ID"
+  },
+  {
+   "fieldname": "charge_item",
+   "fieldtype": "Link",
+   "label": "Charge Item",
+   "options": "Item",
+   "reqd": 1,
+   "description": "Charge item (was charge_code)",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "trigger_event",
+   "fieldtype": "Select",
+   "label": "Trigger Event",
+   "options": "Receipt\nReceipt Line\nPutaway Task\nOrder\nPick Line\nPackage\nVAS Line\nOutbound Shipment\nCycle Count\nDisposition\nStorage\nManual",
+   "reqd": 1,
+   "description": "What creates the charge",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "service_type",
+   "fieldtype": "Link",
+   "label": "Service Type",
+   "options": "Logistics Service Type",
+   "description": "Service type"
+  },
+  {
+   "fieldname": "shipment_type",
+   "fieldtype": "Select",
+   "label": "Shipment Type",
+   "options": "All\nInbound\nOutbound\nTransfer\nReturn",
+   "description": "Direction"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "description": "Item"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item_group",
+   "fieldtype": "Link",
+   "label": "Item Group",
+   "options": "Item Group",
+   "description": "Item Group"
+  },
+  {
+   "fieldname": "pack_uom",
+   "fieldtype": "Link",
+   "label": "Pack UOM",
+   "options": "UOM",
+   "description": "Pack UOM (was pack_profile)"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "storage_type",
+   "fieldtype": "Link",
+   "label": "Storage Type",
+   "options": "Warehouse Type",
+   "description": "Storage type"
+  },
+  {
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "label": "Zone",
+   "options": "Warehouse",
+   "description": "Zone"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Rates, Blocks & Validity"
+  },
+  {
+   "fieldname": "rate_basis",
+   "fieldtype": "Link",
+   "label": "Rate Basis",
+   "options": "Logistics Rate Basis",
+   "reqd": 1,
+   "description": "Rate basis",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "charge_period",
+   "fieldtype": "Link",
+   "label": "Charge Period",
+   "options": "Logistics Charge Period",
+   "description": "Charge period"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "description": "UOM",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Rate",
+   "reqd": 1,
+   "description": "Rate",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_rate",
+   "fieldtype": "Currency",
+   "label": "Cost Rate",
+   "description": "Internal cost for margin"
+  },
+  {
+   "fieldname": "minimum_quantity",
+   "fieldtype": "Float",
+   "label": "Minimum Quantity",
+   "description": "Min qty"
+  },
+  {
+   "fieldname": "minimum_amount",
+   "fieldtype": "Currency",
+   "label": "Minimum Amount",
+   "description": "Min amount"
+  },
+  {
+   "fieldname": "maximum_amount",
+   "fieldtype": "Currency",
+   "label": "Maximum Amount",
+   "description": "Max amount"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "free_quantity",
+   "fieldtype": "Float",
+   "label": "Free Quantity",
+   "description": "Free qty"
+  },
+  {
+   "fieldname": "free_days",
+   "fieldtype": "Int",
+   "label": "Free Days",
+   "description": "Free days"
+  },
+  {
+   "fieldname": "fixed_quantity",
+   "fieldtype": "Float",
+   "label": "Fixed Quantity",
+   "description": "Fixed block per period"
+  },
+  {
+   "fieldname": "fixed_amount",
+   "fieldtype": "Currency",
+   "label": "Fixed Amount",
+   "description": "Fixed amount"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "additional_rate",
+   "fieldtype": "Currency",
+   "label": "Additional Rate",
+   "description": "Above the fixed block"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From",
+   "description": "Effective from"
+  },
+  {
+   "fieldname": "effective_to",
+   "fieldtype": "Date",
+   "label": "Effective To",
+   "description": "Effective to"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "reqd": 1,
+   "description": "Active",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Tariff Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "allow_bulk_edit": 1,
+ "autoname": "hash"
+}

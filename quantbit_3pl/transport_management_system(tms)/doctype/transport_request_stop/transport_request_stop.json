@@ -1,0 +1,160 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Request Stop",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_section_1",
+  "sequence",
+  "stop_type",
+  "location",
+  "layout_column_1_2",
+  "requested_from",
+  "requested_to",
+  "reference_number",
+  "layout_section_2",
+  "loading_required",
+  "unloading_required",
+  "layout_column_2_2",
+  "appointment_required",
+  "layout_section_3",
+  "address",
+  "contact_person",
+  "stop_id",
+  "layout_column_3_2",
+  "contact_phone"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "sequence",
+   "label": "Sequence",
+   "fieldtype": "Int",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "stop_type",
+   "label": "Stop Type",
+   "fieldtype": "Select",
+   "options": "Pickup\nDelivery\nVia\nBorder\nCustoms\nContainer Pickup\nContainer Drop\nEmpty Return",
+   "reqd": 1,
+   "default": "Pickup",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "location",
+   "label": "Location",
+   "fieldtype": "Link",
+   "options": "Logistics Location",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "requested_from",
+   "label": "Requested From",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "requested_to",
+   "label": "Requested To",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "reference_number",
+   "label": "Reference Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Handling"
+  },
+  {
+   "fieldname": "loading_required",
+   "label": "Loading Required",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "unloading_required",
+   "label": "Unloading Required",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "appointment_required",
+   "label": "Appointment Required",
+   "fieldtype": "Check",
+   "fetch_from": "location.tms_appointment_required",
+   "fetch_if_empty": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Contact",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.address || doc.contact_person"
+  },
+  {
+   "fieldname": "address",
+   "label": "Address",
+   "fieldtype": "Link",
+   "options": "Address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contact_person",
+   "label": "Contact Person",
+   "fieldtype": "Link",
+   "options": "Contact",
+   "fetch_from": "location.tms_contact",
+   "fetch_if_empty": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "stop_id",
+   "label": "Stop ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_phone",
+   "label": "Contact Phone",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "fetch_from": "contact_person.phone",
+   "fetch_if_empty": 1
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1
+}

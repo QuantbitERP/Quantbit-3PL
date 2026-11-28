@@ -1,0 +1,86 @@
+{
+ "doctype": "DocType",
+ "name": "Milestone Template Line",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_section_1",
+  "sequence",
+  "event_type",
+  "layout_column_1_2",
+  "expected_offset_hours",
+  "mandatory",
+  "layout_section_2",
+  "notes",
+  "line_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "sequence",
+   "label": "Sequence",
+   "fieldtype": "Int",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "event_type",
+   "label": "Event Type",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Logistics Event Type",
+   "in_list_view": 1,
+   "columns": 2,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expected_offset_hours",
+   "label": "Expected Offset Hours",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "mandatory",
+   "label": "Mandatory",
+   "fieldtype": "Check",
+   "default": "0",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "line_id",
+   "label": "Line ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "default": "__auto__"
+  }
+ ],
+ "permissions": [],
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

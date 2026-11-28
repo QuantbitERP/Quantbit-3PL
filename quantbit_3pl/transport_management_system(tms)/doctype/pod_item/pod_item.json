@@ -1,0 +1,140 @@
+{
+ "doctype": "DocType",
+ "name": "POD Item",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_section_1",
+  "transport_request_item_id",
+  "item",
+  "item_description",
+  "uom",
+  "layout_column_1_2",
+  "expected_quantity",
+  "delivered_quantity",
+  "short_quantity",
+  "delivery_condition",
+  "layout_section_2",
+  "damaged_quantity",
+  "rejected_quantity",
+  "pod_line_id",
+  "layout_column_2_2",
+  "exception_type"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "transport_request_item_id",
+   "label": "Transport Request Item ID",
+   "fieldtype": "Data",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item",
+   "label": "Item",
+   "fieldtype": "Link",
+   "options": "Item"
+  },
+  {
+   "fieldname": "item_description",
+   "label": "Item Description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "uom",
+   "label": "UOM",
+   "fieldtype": "Link",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expected_quantity",
+   "label": "Expected Quantity",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "delivered_quantity",
+   "label": "Delivered Quantity",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "short_quantity",
+   "label": "Short Quantity",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "delivery_condition",
+   "label": "Delivery Condition",
+   "fieldtype": "Select",
+   "options": "Good\nDamaged\nWet\nOpened\nOther",
+   "default": "Good",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Exceptions",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.damaged_quantity || doc.rejected_quantity || doc.short_quantity"
+  },
+  {
+   "fieldname": "damaged_quantity",
+   "label": "Damaged Quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "rejected_quantity",
+   "label": "Rejected Quantity",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "pod_line_id",
+   "label": "POD Line ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exception_type",
+   "label": "Exception Type",
+   "fieldtype": "Link",
+   "options": "Logistics Exception Type",
+   "depends_on": "eval:doc.short_quantity>0 || doc.damaged_quantity>0 || doc.rejected_quantity>0 || doc.exception_type",
+   "mandatory_depends_on": "eval:doc.short_quantity>0 || doc.damaged_quantity>0 || doc.rejected_quantity>0"
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1
+}

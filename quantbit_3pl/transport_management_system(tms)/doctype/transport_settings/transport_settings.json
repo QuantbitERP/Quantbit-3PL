@@ -1,0 +1,607 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Settings",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_tab_1",
+  "layout_section_1",
+  "default_service_type",
+  "default_transport_mode",
+  "layout_column_1_2",
+  "default_transport_facility",
+  "layout_section_2",
+  "default_distance_uom",
+  "default_weight_uom",
+  "default_volume_uom",
+  "layout_column_2_2",
+  "default_fuel_uom",
+  "default_temperature_uom",
+  "layout_section_3",
+  "charge_item_group",
+  "layout_column_3_2",
+  "expense_item_group",
+  "layout_section_4",
+  "credit_check_on_request",
+  "bill_on",
+  "layout_column_4_2",
+  "billing_quantity_on_shortage",
+  "layout_tab_2",
+  "layout_section_5",
+  "require_transport_request_approval",
+  "allow_job_without_transport_request",
+  "duplicate_check_window_hours",
+  "layout_column_5_2",
+  "auto_resolve_customer_rate",
+  "auto_resolve_transporter_rate",
+  "rate_exception_requires_approval",
+  "layout_section_6",
+  "allow_multi_job_trip",
+  "allow_multi_customer_trip",
+  "allow_vehicle_overbooking",
+  "capacity_tolerance_percent",
+  "require_commercial_lock_before_trip",
+  "layout_column_6_2",
+  "max_driving_minutes_per_day",
+  "min_rest_minutes_between_trips",
+  "document_expiry_reminder_days",
+  "block_on_overdue_maintenance",
+  "layout_section_7",
+  "pod_due_hours",
+  "layout_column_7_2",
+  "cancellation_charge_after",
+  "layout_tab_3",
+  "layout_section_8",
+  "auto_create_charge_entries",
+  "auto_calculate_detention",
+  "auto_calculate_fuel_surcharge",
+  "auto_create_transporter_trip_order",
+  "tender_response_hours",
+  "layout_column_8_2",
+  "auto_create_cost_allocation",
+  "default_allocation_basis",
+  "internal_fleet_cost_posting_enabled",
+  "require_trip_settlement",
+  "layout_section_9",
+  "freight_bill_tolerance_percent",
+  "freight_bill_tolerance_amount",
+  "accrue_uninvoiced_trips",
+  "layout_column_9_2",
+  "expense_tolerance_percent",
+  "layout_tab_4",
+  "layout_section_10",
+  "enable_telematics",
+  "default_telematics_provider",
+  "layout_column_10_2",
+  "location_update_interval_minutes",
+  "telematics_silence_alert_minutes",
+  "layout_section_11",
+  "late_arrival_tolerance_minutes",
+  "route_deviation_tolerance_km",
+  "auto_create_route_deviation_exception",
+  "layout_column_11_2",
+  "temperature_excursion_tolerance"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_1",
+   "label": "Defaults",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "default_service_type",
+   "label": "Default Service Type",
+   "fieldtype": "Link",
+   "options": "Logistics Service Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "default_transport_mode",
+   "label": "Default Transport Mode",
+   "fieldtype": "Link",
+   "options": "Logistics Transport Mode",
+   "reqd": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_transport_facility",
+   "label": "Default Transport Facility",
+   "fieldtype": "Link",
+   "options": "Logistics Facility"
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Units"
+  },
+  {
+   "fieldname": "default_distance_uom",
+   "label": "Default Distance UOM",
+   "fieldtype": "Link",
+   "options": "UOM",
+   "reqd": 1
+  },
+  {
+   "fieldname": "default_weight_uom",
+   "label": "Default Weight UOM",
+   "fieldtype": "Link",
+   "options": "UOM",
+   "reqd": 1
+  },
+  {
+   "fieldname": "default_volume_uom",
+   "label": "Default Volume UOM",
+   "fieldtype": "Link",
+   "options": "UOM",
+   "reqd": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_fuel_uom",
+   "label": "Default Fuel UOM",
+   "fieldtype": "Link",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "default_temperature_uom",
+   "label": "Default Temperature UOM",
+   "fieldtype": "Link",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Item Groups"
+  },
+  {
+   "fieldname": "charge_item_group",
+   "label": "Charge Item Group",
+   "fieldtype": "Link",
+   "options": "Item Group",
+   "reqd": 1,
+   "description": "Defaults to Logistics Charges"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expense_item_group",
+   "label": "Expense Item Group",
+   "fieldtype": "Link",
+   "options": "Item Group",
+   "reqd": 1,
+   "description": "Defaults to Transport Expenses"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Policy"
+  },
+  {
+   "fieldname": "credit_check_on_request",
+   "label": "Credit Check On Request",
+   "fieldtype": "Select",
+   "options": "Block\nWarn\nOff",
+   "reqd": 1,
+   "default": "Warn"
+  },
+  {
+   "fieldname": "bill_on",
+   "label": "Bill On",
+   "fieldtype": "Select",
+   "options": "POD Verified\nJob Completed\nTrip Completed\nManual Release",
+   "reqd": 1,
+   "default": "POD Verified"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billing_quantity_on_shortage",
+   "label": "Billing Quantity On Shortage",
+   "fieldtype": "Select",
+   "options": "Ordered Quantity\nDelivered Quantity\nPer Contract",
+   "reqd": 1,
+   "default": "Delivered Quantity"
+  },
+  {
+   "fieldname": "layout_tab_2",
+   "label": "Rules",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Requests"
+  },
+  {
+   "fieldname": "require_transport_request_approval",
+   "label": "Require Transport Request Approval",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "allow_job_without_transport_request",
+   "label": "Allow Job Without Transport Request",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "duplicate_check_window_hours",
+   "label": "Duplicate Check Window Hours",
+   "fieldtype": "Int",
+   "default": "24"
+  },
+  {
+   "fieldname": "layout_column_5_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auto_resolve_customer_rate",
+   "label": "Auto Resolve Customer Rate",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "auto_resolve_transporter_rate",
+   "label": "Auto Resolve Transporter Rate",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "rate_exception_requires_approval",
+   "label": "Rate Exception Requires Approval",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Trips"
+  },
+  {
+   "fieldname": "allow_multi_job_trip",
+   "label": "Allow Multi Job Trip",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "allow_multi_customer_trip",
+   "label": "Allow Multi Customer Trip",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "allow_vehicle_overbooking",
+   "label": "Allow Vehicle Overbooking",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "capacity_tolerance_percent",
+   "label": "Capacity Tolerance Percent",
+   "fieldtype": "Percent",
+   "depends_on": "eval:doc.allow_vehicle_overbooking",
+   "default": "0"
+  },
+  {
+   "fieldname": "require_commercial_lock_before_trip",
+   "label": "Require Commercial Lock Before Trip",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "layout_column_6_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_driving_minutes_per_day",
+   "label": "Max Driving Minutes Per Day",
+   "fieldtype": "Int",
+   "default": "540"
+  },
+  {
+   "fieldname": "min_rest_minutes_between_trips",
+   "label": "Min Rest Minutes Between Trips",
+   "fieldtype": "Int",
+   "default": "480"
+  },
+  {
+   "fieldname": "document_expiry_reminder_days",
+   "label": "Document Expiry Reminder Days",
+   "fieldtype": "Int",
+   "default": "30"
+  },
+  {
+   "fieldname": "block_on_overdue_maintenance",
+   "label": "Block On Overdue Maintenance",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "fieldtype": "Section Break",
+   "label": "Delivery"
+  },
+  {
+   "fieldname": "pod_due_hours",
+   "label": "POD Due Hours",
+   "fieldtype": "Int",
+   "default": "48"
+  },
+  {
+   "fieldname": "layout_column_7_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cancellation_charge_after",
+   "label": "Cancellation Charge After",
+   "fieldtype": "Select",
+   "options": "Vehicle Assigned\nDispatched\nArrived at Pickup\nNever",
+   "default": "Dispatched"
+  },
+  {
+   "fieldname": "layout_tab_3",
+   "label": "Commercial",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_8",
+   "fieldtype": "Section Break",
+   "label": "Charges"
+  },
+  {
+   "fieldname": "auto_create_charge_entries",
+   "label": "Auto Create Charge Entries",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "auto_calculate_detention",
+   "label": "Auto Calculate Detention",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "auto_calculate_fuel_surcharge",
+   "label": "Auto Calculate Fuel Surcharge",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "auto_create_transporter_trip_order",
+   "label": "Auto Create Transporter Trip Order",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "tender_response_hours",
+   "label": "Tender Response Hours",
+   "fieldtype": "Int",
+   "default": "4"
+  },
+  {
+   "fieldname": "layout_column_8_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auto_create_cost_allocation",
+   "label": "Auto Create Cost Allocation",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "default_allocation_basis",
+   "label": "Default Allocation Basis",
+   "fieldtype": "Select",
+   "options": "Chargeable Weight\nWeight\nVolume\nDistance\nPallets\nPackages\nRevenue\nEqual",
+   "default": "Chargeable Weight"
+  },
+  {
+   "fieldname": "internal_fleet_cost_posting_enabled",
+   "label": "Internal Fleet Cost Posting Enabled",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "require_trip_settlement",
+   "label": "Require Trip Settlement",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "layout_section_9",
+   "fieldtype": "Section Break",
+   "label": "Tolerances"
+  },
+  {
+   "fieldname": "freight_bill_tolerance_percent",
+   "label": "Freight Bill Tolerance Percent",
+   "fieldtype": "Percent",
+   "default": "2"
+  },
+  {
+   "fieldname": "freight_bill_tolerance_amount",
+   "label": "Freight Bill Tolerance Amount",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "accrue_uninvoiced_trips",
+   "label": "Accrue Uninvoiced Trips",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "layout_column_9_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expense_tolerance_percent",
+   "label": "Expense Tolerance Percent",
+   "fieldtype": "Percent",
+   "default": "10"
+  },
+  {
+   "fieldname": "layout_tab_4",
+   "label": "Tracking",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_10",
+   "fieldtype": "Section Break",
+   "label": "Telematics"
+  },
+  {
+   "fieldname": "enable_telematics",
+   "label": "Enable Telematics",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "default_telematics_provider",
+   "label": "Default Telematics Provider",
+   "fieldtype": "Link",
+   "options": "Telematics Provider",
+   "depends_on": "eval:doc.enable_telematics"
+  },
+  {
+   "fieldname": "layout_column_10_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "location_update_interval_minutes",
+   "label": "Location Update Interval Minutes",
+   "fieldtype": "Int",
+   "depends_on": "eval:doc.enable_telematics",
+   "default": "5"
+  },
+  {
+   "fieldname": "telematics_silence_alert_minutes",
+   "label": "Telematics Silence Alert Minutes",
+   "fieldtype": "Int",
+   "depends_on": "eval:doc.enable_telematics",
+   "default": "30"
+  },
+  {
+   "fieldname": "layout_section_11",
+   "fieldtype": "Section Break",
+   "label": "Exceptions"
+  },
+  {
+   "fieldname": "late_arrival_tolerance_minutes",
+   "label": "Late Arrival Tolerance Minutes",
+   "fieldtype": "Int",
+   "default": "30"
+  },
+  {
+   "fieldname": "route_deviation_tolerance_km",
+   "label": "Route Deviation Tolerance Km",
+   "fieldtype": "Float",
+   "default": "2"
+  },
+  {
+   "fieldname": "auto_create_route_deviation_exception",
+   "label": "Auto Create Route Deviation Exception",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "layout_column_11_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "temperature_excursion_tolerance",
+   "label": "Temperature Excursion Tolerance",
+   "fieldtype": "Float",
+   "default": "2"
+  }
+ ],
+ "issingle": 1,
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "TMS Administrator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Request User",
+   "read": 1
+  },
+  {
+   "role": "Transport Planner",
+   "read": 1
+  },
+  {
+   "role": "Transport Dispatcher",
+   "read": 1
+  },
+  {
+   "role": "Transport Operations User",
+   "read": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "read": 1
+  },
+  {
+   "role": "Fleet User",
+   "read": 1
+  },
+  {
+   "role": "Fleet Manager",
+   "read": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "read": 1
+  },
+  {
+   "role": "Transport Pricing Manager",
+   "read": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "read": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "read": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "read": 1
+  },
+  {
+   "role": "Transport Finance Manager",
+   "read": 1
+  },
+  {
+   "role": "Credit Controller",
+   "read": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "read": 1
+  }
+ ]
+}

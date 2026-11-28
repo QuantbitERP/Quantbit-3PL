@@ -1,0 +1,165 @@
+{
+ "doctype": "DocType",
+ "name": "Logistics Billing Profile",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_section_1",
+  "profile_code",
+  "profile_name",
+  "layout_column_1_2",
+  "active",
+  "layout_section_2",
+  "company",
+  "billing_currency",
+  "layout_column_2_2",
+  "customer",
+  "payment_terms",
+  "invoice_consolidation",
+  "layout_section_3",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "profile_code",
+   "label": "Profile Code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1,
+   "bold": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "profile_name",
+   "label": "Profile Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Company",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "billing_currency",
+   "label": "Billing Currency",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Currency",
+   "fetch_from": "customer.default_currency",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "payment_terms",
+   "label": "Payment Terms",
+   "fieldtype": "Link",
+   "options": "Payment Terms Template",
+   "fetch_from": "customer.payment_terms",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "invoice_consolidation",
+   "label": "Invoice Consolidation",
+   "fieldtype": "Select",
+   "options": "Per Job\nPer Segment\nPer Period\nPer Request\nManual",
+   "default": "Per Job"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Logistics Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  },
+  {
+   "role": "Logistics User",
+   "read": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  }
+ ],
+ "custom": 0,
+ "allow_import": 1,
+ "title_field": "profile_name",
+ "show_title_field_in_link": 1,
+ "show_preview_popup": 1,
+ "sort_field": "profile_code",
+ "sort_order": "ASC",
+ "track_changes": 1,
+ "autoname": "field:profile_code",
+ "naming_rule": "By fieldname",
+ "quick_entry": 1,
+ "search_fields": "profile_code, profile_name"
+}

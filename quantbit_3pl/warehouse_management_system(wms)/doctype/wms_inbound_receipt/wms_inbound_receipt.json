@@ -1,0 +1,597 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "naming_series",
+  "receipt_type",
+  "posting_datetime",
+  "column_break_1",
+  "warehouse_order",
+  "asn",
+  "logistics_job",
+  "column_break_2",
+  "company",
+  "facility",
+  "warehouse",
+  "column_break_3",
+  "customer",
+  "inventory_owner",
+  "supplier",
+  "section_break_2",
+  "dock",
+  "dock_appointment",
+  "stage_in_bin",
+  "container_number",
+  "expected_seal_number",
+  "column_break_4",
+  "seal_number_found",
+  "seal_intact",
+  "arrival_temperature",
+  "unloading_start",
+  "unloading_end",
+  "column_break_5",
+  "bill_of_entry_number",
+  "bill_of_entry_date",
+  "declaration_number",
+  "customs_status",
+  "palletized",
+  "column_break_6",
+  "captured_by",
+  "stock_entry",
+  "purchase_receipt",
+  "posting_status",
+  "receipt_status",
+  "section_break_3",
+  "lines",
+  "section_break_4",
+  "notes",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Receipt Header"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "WMS-RCPT-.YYYY.-",
+   "reqd": 1,
+   "description": "Naming series"
+  },
+  {
+   "fieldname": "receipt_type",
+   "fieldtype": "Select",
+   "label": "Receipt Type",
+   "options": "Standard\nReturn\nCross-Dock\nBlind",
+   "reqd": 1,
+   "description": "Receipt type",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "posting_datetime",
+   "fieldtype": "Datetime",
+   "label": "Posting Datetime",
+   "reqd": 1,
+   "description": "Posting datetime",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "warehouse_order",
+   "fieldtype": "Link",
+   "label": "Warehouse Order",
+   "options": "WMS Warehouse Order",
+   "reqd": 1,
+   "description": "Warehouse Order",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "asn",
+   "fieldtype": "Link",
+   "label": "ASN",
+   "options": "Advanced Shipment Notice",
+   "description": "Mandatory when Settings asn_required"
+  },
+  {
+   "fieldname": "logistics_job",
+   "fieldtype": "Link",
+   "label": "Logistics Job",
+   "options": "Logistics Job",
+   "reqd": 1,
+   "description": "Logistics Job",
+   "fetch_from": "warehouse_order.logistics_job"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "description": "Company",
+   "fetch_from": "warehouse_order.company"
+  },
+  {
+   "fieldname": "facility",
+   "fieldtype": "Link",
+   "label": "Facility",
+   "options": "Logistics Facility",
+   "reqd": 1,
+   "description": "Facility",
+   "fetch_from": "warehouse_order.facility"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1,
+   "description": "Warehouse",
+   "fetch_from": "warehouse_order.warehouse"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1,
+   "description": "Customer",
+   "in_list_view": 1,
+   "fetch_from": "warehouse_order.customer"
+  },
+  {
+   "fieldname": "inventory_owner",
+   "fieldtype": "Link",
+   "label": "Inventory Owner",
+   "options": "WMS Inventory Owner Profile",
+   "reqd": 1,
+   "description": "Inventory Owner",
+   "fetch_from": "warehouse_order.inventory_owner"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "description": "Supplier"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Dock, Seal, Customs & Posting"
+  },
+  {
+   "fieldname": "dock",
+   "fieldtype": "Link",
+   "label": "Dock",
+   "options": "WMS Dock",
+   "description": "Dock"
+  },
+  {
+   "fieldname": "dock_appointment",
+   "fieldtype": "Link",
+   "label": "Dock Appointment",
+   "options": "Dock Appointment",
+   "description": "Dock Appointment"
+  },
+  {
+   "fieldname": "stage_in_bin",
+   "fieldtype": "Link",
+   "label": "Stage In Bin",
+   "options": "Warehouse",
+   "reqd": 1,
+   "description": "Default from facility"
+  },
+  {
+   "fieldname": "container_number",
+   "fieldtype": "Data",
+   "label": "Container Number",
+   "description": "Container number"
+  },
+  {
+   "fieldname": "expected_seal_number",
+   "fieldtype": "Data",
+   "label": "Expected Seal Number",
+   "description": "From ASN / job",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "seal_number_found",
+   "fieldtype": "Data",
+   "label": "Seal Number Found",
+   "description": "Seal number found"
+  },
+  {
+   "fieldname": "seal_intact",
+   "fieldtype": "Check",
+   "label": "Seal Intact",
+   "description": "Seal intact",
+   "default": "0"
+  },
+  {
+   "fieldname": "arrival_temperature",
+   "fieldtype": "Float",
+   "label": "Arrival Temperature",
+   "description": "Temperature-controlled items"
+  },
+  {
+   "fieldname": "unloading_start",
+   "fieldtype": "Datetime",
+   "label": "Unloading Start",
+   "description": "Unloading start"
+  },
+  {
+   "fieldname": "unloading_end",
+   "fieldtype": "Datetime",
+   "label": "Unloading End",
+   "description": "Unloading end"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bill_of_entry_number",
+   "fieldtype": "Data",
+   "label": "Bill Of Entry Number",
+   "description": "Customs Profile rule"
+  },
+  {
+   "fieldname": "bill_of_entry_date",
+   "fieldtype": "Date",
+   "label": "Bill Of Entry Date",
+   "description": "Bill of Entry date"
+  },
+  {
+   "fieldname": "declaration_number",
+   "fieldtype": "Data",
+   "label": "Declaration Number",
+   "description": "Declaration number"
+  },
+  {
+   "fieldname": "customs_status",
+   "fieldtype": "Select",
+   "label": "Customs Status",
+   "options": "Not Applicable\nPending Clearance\nCleared\nOn Hold",
+   "description": "Customs"
+  },
+  {
+   "fieldname": "palletized",
+   "fieldtype": "Check",
+   "label": "Palletized",
+   "description": "Palletized",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "captured_by",
+   "fieldtype": "Select",
+   "label": "Captured By",
+   "options": "RF Scanner\nDesktop\nIntegration",
+   "description": "Channel"
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Stock Entry",
+   "options": "Stock Entry",
+   "description": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_receipt",
+   "fieldtype": "Link",
+   "label": "Purchase Receipt",
+   "options": "Purchase Receipt",
+   "description": "Company-owned",
+   "read_only": 1
+  },
+  {
+   "fieldname": "posting_status",
+   "fieldtype": "Select",
+   "label": "Posting Status",
+   "options": "Pending\nPosted\nFailed\nReversed",
+   "description": "Posting status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "receipt_status",
+   "fieldtype": "Select",
+   "label": "Receipt Status",
+   "options": "Draft\nReceiving\nPartially Received\nReceived\nQC Pending\nPutaway Pending\nCompleted\nCancelled",
+   "description": "Receipt status",
+   "read_only": 1,
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Receipt Lines"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Lines",
+   "options": "Inbound Receipt Line",
+   "reqd": 1,
+   "description": "Lines"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Notes",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "description": "Notes"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "WMS Inbound Receipt",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Inbound Receipt",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "WMS Order User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Inbound Operator (RF)",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QC Inspector",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Dispatch Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Inventory Controller",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "is_submittable": 1,
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "naming_series:",
+ "naming_rule": "Expression"
+}

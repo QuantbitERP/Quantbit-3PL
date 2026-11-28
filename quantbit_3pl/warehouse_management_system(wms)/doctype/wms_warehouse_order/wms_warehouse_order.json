@@ -1,0 +1,728 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "naming_series",
+  "order_type",
+  "order_date",
+  "logistics_job",
+  "column_break_1",
+  "company",
+  "branch",
+  "customer",
+  "segment",
+  "column_break_2",
+  "inventory_owner",
+  "billing_party",
+  "contract",
+  "tariff",
+  "column_break_3",
+  "facility",
+  "warehouse",
+  "service_type",
+  "section_break_2",
+  "source_module",
+  "source_doctype",
+  "source_document",
+  "external_reference",
+  "column_break_4",
+  "customer_order_date",
+  "supplier",
+  "ship_to_location",
+  "ship_to_address",
+  "column_break_5",
+  "transport_mode",
+  "transport_required",
+  "transport_request",
+  "carrier",
+  "column_break_6",
+  "transporter",
+  "expected_date",
+  "actual_date",
+  "priority",
+  "section_break_3",
+  "customs_profile",
+  "customs_status",
+  "vas_required",
+  "blind_receipt",
+  "column_break_7",
+  "expiry_allowed",
+  "original_warehouse_order",
+  "original_outbound_shipment",
+  "return_reason",
+  "column_break_8",
+  "return_transport_required",
+  "cross_dock_inbound_order",
+  "operational_status",
+  "column_break_9",
+  "billing_status",
+  "document_gate_status",
+  "cancellation_reason",
+  "section_break_4",
+  "order_lines",
+  "section_break_5",
+  "notes",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Order Header"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "WMS-WO-.YYYY.-",
+   "reqd": 1,
+   "description": "Naming series"
+  },
+  {
+   "fieldname": "order_type",
+   "fieldtype": "Select",
+   "label": "Order Type",
+   "options": "Inbound\nOutbound\nReturn Inbound\nReturn Outbound\nTransfer\nCross-Dock\nVAS",
+   "reqd": 1,
+   "description": "Order type",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "order_date",
+   "fieldtype": "Date",
+   "label": "Order Date",
+   "reqd": 1,
+   "description": "Order date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "logistics_job",
+   "fieldtype": "Link",
+   "label": "Logistics Job",
+   "options": "Logistics Job",
+   "description": "Auto-created on submit when blank",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "description": "Company",
+   "fetch_from": "logistics_job.company"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "description": "Branch",
+   "fetch_from": "logistics_job.branch"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1,
+   "description": "Customer",
+   "in_list_view": 1,
+   "fetch_from": "logistics_job.customer"
+  },
+  {
+   "fieldname": "segment",
+   "fieldtype": "Link",
+   "label": "Segment",
+   "options": "Logistics Segment",
+   "description": "Segment",
+   "fetch_from": "logistics_job.segment"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "inventory_owner",
+   "fieldtype": "Link",
+   "label": "Inventory Owner",
+   "options": "WMS Inventory Owner Profile",
+   "reqd": 1,
+   "description": "Inventory Owner"
+  },
+  {
+   "fieldname": "billing_party",
+   "fieldtype": "Link",
+   "label": "Billing Party",
+   "options": "Customer",
+   "reqd": 1,
+   "description": "From owner billing_customer",
+   "fetch_from": "inventory_owner.billing_customer"
+  },
+  {
+   "fieldname": "contract",
+   "fieldtype": "Link",
+   "label": "Contract",
+   "options": "Contract",
+   "description": "Contract"
+  },
+  {
+   "fieldname": "tariff",
+   "fieldtype": "Link",
+   "label": "Tariff",
+   "options": "WMS Tariff",
+   "description": "Resolved",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "facility",
+   "fieldtype": "Link",
+   "label": "Facility",
+   "options": "Logistics Facility",
+   "reqd": 1,
+   "description": "Facility"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1,
+   "description": "Facility root",
+   "fetch_from": "facility.warehouse"
+  },
+  {
+   "fieldname": "service_type",
+   "fieldtype": "Link",
+   "label": "Service Type",
+   "options": "Logistics Service Type",
+   "reqd": 1,
+   "description": "Includes B2B/B2C"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Source, Transport & Routing"
+  },
+  {
+   "fieldname": "source_module",
+   "fieldtype": "Select",
+   "label": "Source Module",
+   "options": "Manual\nCustomer Portal\nEDI/API\nFFMS\nCFS\nTMS",
+   "description": "Origin"
+  },
+  {
+   "fieldname": "source_doctype",
+   "fieldtype": "Link",
+   "label": "Source Doctype",
+   "options": "DocType",
+   "description": "Source DocType"
+  },
+  {
+   "fieldname": "source_document",
+   "fieldtype": "Dynamic Link",
+   "label": "Source Document",
+   "options": "source_doctype",
+   "description": "Source document"
+  },
+  {
+   "fieldname": "external_reference",
+   "fieldtype": "Data",
+   "label": "External Reference",
+   "description": "Customer order no.; unique per owner"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer_order_date",
+   "fieldtype": "Date",
+   "label": "Customer Order Date",
+   "description": "Customer order date"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "description": "Inbound"
+  },
+  {
+   "fieldname": "ship_to_location",
+   "fieldtype": "Link",
+   "label": "Ship To Location",
+   "options": "Logistics Location",
+   "description": "Outbound destination / store"
+  },
+  {
+   "fieldname": "ship_to_address",
+   "fieldtype": "Link",
+   "label": "Ship To Address",
+   "options": "Address",
+   "description": "Ship-to address",
+   "fetch_from": "ship_to_location.address"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transport_mode",
+   "fieldtype": "Link",
+   "label": "Transport Mode",
+   "options": "Logistics Transport Mode",
+   "description": "Transport mode"
+  },
+  {
+   "fieldname": "transport_required",
+   "fieldtype": "Check",
+   "label": "Transport Required",
+   "description": "Create a TMS Transport Request",
+   "default": "0"
+  },
+  {
+   "fieldname": "transport_request",
+   "fieldtype": "Link",
+   "label": "Transport Request",
+   "options": "Transport Request",
+   "description": "Transport Request",
+   "read_only": 1
+  },
+  {
+   "fieldname": "carrier",
+   "fieldtype": "Link",
+   "label": "Carrier",
+   "options": "Supplier",
+   "description": "Carrier"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transporter",
+   "fieldtype": "Link",
+   "label": "Transporter",
+   "options": "Supplier",
+   "description": "Transporter"
+  },
+  {
+   "fieldname": "expected_date",
+   "fieldtype": "Datetime",
+   "label": "Expected Date",
+   "description": "Expected date"
+  },
+  {
+   "fieldname": "actual_date",
+   "fieldtype": "Datetime",
+   "label": "Actual Date",
+   "description": "Actual date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Normal\nHigh\nUrgent\nCritical",
+   "description": "Priority"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Customs, Returns, Cross-Dock & Status"
+  },
+  {
+   "fieldname": "customs_profile",
+   "fieldtype": "Link",
+   "label": "Customs Profile",
+   "options": "WMS Customs Profile",
+   "description": "Customs Profile",
+   "fetch_from": "facility.custom_wms_customs_profile"
+  },
+  {
+   "fieldname": "customs_status",
+   "fieldtype": "Select",
+   "label": "Customs Status",
+   "options": "Not Applicable\nPending Clearance\nCleared\nOn Hold\nSuspended\nSeized",
+   "description": "Customs status"
+  },
+  {
+   "fieldname": "vas_required",
+   "fieldtype": "Check",
+   "label": "VAS Required",
+   "description": "VAS required",
+   "default": "0"
+  },
+  {
+   "fieldname": "blind_receipt",
+   "fieldtype": "Check",
+   "label": "Blind Receipt",
+   "description": "Blind receipt",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expiry_allowed",
+   "fieldtype": "Check",
+   "label": "Expiry Allowed",
+   "description": "Expiry allowed",
+   "default": "0"
+  },
+  {
+   "fieldname": "original_warehouse_order",
+   "fieldtype": "Link",
+   "label": "Original Warehouse Order",
+   "options": "WMS Warehouse Order",
+   "description": "Returns: original outbound order"
+  },
+  {
+   "fieldname": "original_outbound_shipment",
+   "fieldtype": "Link",
+   "label": "Original Outbound Shipment",
+   "options": "WMS Outbound Shipment",
+   "description": "Returns"
+  },
+  {
+   "fieldname": "return_reason",
+   "fieldtype": "Link",
+   "label": "Return Reason",
+   "options": "Logistics Exception Type",
+   "description": "Returns"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "return_transport_required",
+   "fieldtype": "Check",
+   "label": "Return Transport Required",
+   "description": "Returns",
+   "default": "0"
+  },
+  {
+   "fieldname": "cross_dock_inbound_order",
+   "fieldtype": "Link",
+   "label": "Cross Dock Inbound Order",
+   "options": "WMS Warehouse Order",
+   "description": "Cross-dock outbound: inbound order"
+  },
+  {
+   "fieldname": "operational_status",
+   "fieldtype": "Select",
+   "label": "Operational Status",
+   "options": "Draft\nOpen\nPlanned\nInbound In Progress\nOutbound In Progress\nPartially Completed\nOperationally Completed\nOn Hold\nCancelled\nClosed",
+   "description": "Operational status",
+   "read_only": 1,
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billing_status",
+   "fieldtype": "Select",
+   "label": "Billing Status",
+   "options": "Not Started\nIn Progress\nReady to Bill\nBilled\nClosed",
+   "description": "Billing status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "document_gate_status",
+   "fieldtype": "Select",
+   "label": "Document Gate Status",
+   "options": "Pending\nPassed\nFailed\nOverridden",
+   "description": "Document gate status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cancellation_reason",
+   "fieldtype": "Small Text",
+   "label": "Cancellation Reason",
+   "description": "On cancel"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Order Lines"
+  },
+  {
+   "fieldname": "order_lines",
+   "fieldtype": "Table",
+   "label": "Order Lines",
+   "options": "WMS Warehouse Order Line",
+   "reqd": 1,
+   "description": "Order lines"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Notes",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "description": "Notes"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "WMS Warehouse Order",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Warehouse Order",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "WMS Order User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Dispatch Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Inventory Controller",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Customer Portal User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "is_submittable": 1,
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "naming_series:",
+ "naming_rule": "Expression"
+}

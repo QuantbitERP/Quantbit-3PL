@@ -1,0 +1,503 @@
+{
+ "doctype": "DocType",
+ "name": "Detention Rule",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_tab_1",
+  "layout_section_1",
+  "rule_code",
+  "rule_name",
+  "rule_type",
+  "layout_column_1_2",
+  "active",
+  "layout_section_2",
+  "customer",
+  "layout_column_2_2",
+  "transporter",
+  "layout_section_3",
+  "clock_start",
+  "free_minutes",
+  "calculation_period_minutes",
+  "layout_column_3_2",
+  "clock_end",
+  "rounding_method",
+  "exclude_if_vehicle_late",
+  "layout_section_4",
+  "charge_item",
+  "rate_per_period",
+  "minimum_amount",
+  "layout_column_4_2",
+  "currency",
+  "maximum_amount",
+  "layout_section_5",
+  "effective_from",
+  "layout_column_5_2",
+  "effective_to",
+  "layout_tab_2",
+  "layout_section_6",
+  "segment",
+  "route",
+  "location",
+  "layout_column_6_2",
+  "vehicle_type",
+  "stop_type",
+  "layout_section_7",
+  "approval_required",
+  "layout_column_7_2",
+  "evidence_required",
+  "layout_section_8",
+  "rate_basis",
+  "layout_column_8_2",
+  "charge_period"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_1",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "rule_code",
+   "label": "Rule Code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "bold": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rule_name",
+   "label": "Rule Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "rule_type",
+   "label": "Rule Type",
+   "fieldtype": "Select",
+   "options": "Customer (Sell)\nTransporter (Buy)",
+   "reqd": 1,
+   "default": "Customer (Sell)",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Party"
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "depends_on": "eval:doc.rule_type=='Customer (Sell)'",
+   "mandatory_depends_on": "eval:doc.rule_type=='Customer (Sell)'"
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transporter",
+   "label": "Transporter",
+   "fieldtype": "Link",
+   "options": "Supplier",
+   "depends_on": "eval:doc.rule_type=='Transporter (Buy)'",
+   "mandatory_depends_on": "eval:doc.rule_type=='Transporter (Buy)'"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Clock"
+  },
+  {
+   "fieldname": "clock_start",
+   "label": "Clock Start",
+   "fieldtype": "Select",
+   "options": "Later of Arrival and Appointment\nArrival\nAppointment Time",
+   "reqd": 1,
+   "default": "Later of Arrival and Appointment"
+  },
+  {
+   "fieldname": "free_minutes",
+   "label": "Free Minutes",
+   "fieldtype": "Int",
+   "reqd": 1,
+   "default": "120",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "calculation_period_minutes",
+   "label": "Calculation Period Minutes",
+   "fieldtype": "Int",
+   "reqd": 1,
+   "default": "60"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "clock_end",
+   "label": "Clock End",
+   "fieldtype": "Select",
+   "options": "Departure\nService End",
+   "reqd": 1,
+   "default": "Departure"
+  },
+  {
+   "fieldname": "rounding_method",
+   "label": "Rounding Method",
+   "fieldtype": "Select",
+   "options": "Up\nDown\nNearest",
+   "reqd": 1,
+   "default": "Up"
+  },
+  {
+   "fieldname": "exclude_if_vehicle_late",
+   "label": "Exclude If Vehicle Late",
+   "fieldtype": "Check",
+   "depends_on": "eval:doc.rule_type=='Customer (Sell)'"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Charge"
+  },
+  {
+   "fieldname": "charge_item",
+   "label": "Charge Item",
+   "fieldtype": "Link",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rate_per_period",
+   "label": "Rate Per Period",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "minimum_amount",
+   "label": "Minimum Amount",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "reqd": 1,
+   "fetch_from": "customer.default_currency"
+  },
+  {
+   "fieldname": "maximum_amount",
+   "label": "Maximum Amount",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Validity"
+  },
+  {
+   "fieldname": "effective_from",
+   "label": "Effective From",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "layout_column_5_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "effective_to",
+   "label": "Effective To",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "layout_tab_2",
+   "label": "Scope",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Where"
+  },
+  {
+   "fieldname": "segment",
+   "label": "Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment"
+  },
+  {
+   "fieldname": "route",
+   "label": "Route",
+   "fieldtype": "Link",
+   "options": "Transport Route"
+  },
+  {
+   "fieldname": "location",
+   "label": "Location",
+   "fieldtype": "Link",
+   "options": "Logistics Location"
+  },
+  {
+   "fieldname": "layout_column_6_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vehicle_type",
+   "label": "Vehicle Type",
+   "fieldtype": "Link",
+   "options": "Transport Vehicle Type"
+  },
+  {
+   "fieldname": "stop_type",
+   "label": "Stop Type",
+   "fieldtype": "Select",
+   "options": "Any\nPickup\nDelivery\nBorder\nCustoms",
+   "default": "Any",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_7",
+   "fieldtype": "Section Break",
+   "label": "Control"
+  },
+  {
+   "fieldname": "approval_required",
+   "label": "Approval Required",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "layout_column_7_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "evidence_required",
+   "label": "Evidence Required",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "layout_section_8",
+   "fieldtype": "Section Break",
+   "label": "Basis",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.rate_basis || doc.charge_period"
+  },
+  {
+   "fieldname": "rate_basis",
+   "label": "Rate Basis",
+   "fieldtype": "Link",
+   "options": "Logistics Rate Basis"
+  },
+  {
+   "fieldname": "layout_column_8_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "charge_period",
+   "label": "Charge Period",
+   "fieldtype": "Link",
+   "options": "Logistics Charge Period"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "field:rule_code",
+ "naming_rule": "By fieldname",
+ "title_field": "rule_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "rule_name,customer,transporter",
+ "sort_field": "name",
+ "sort_order": "ASC",
+ "permissions": [
+  {
+   "role": "Transport Pricing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "TMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Request User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Planner",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Dispatcher",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Finance Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

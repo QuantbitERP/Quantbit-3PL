@@ -1,0 +1,207 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "tariff_name",
+  "tariff_type",
+  "customer",
+  "contract",
+  "column_break_1",
+  "valid_from",
+  "valid_to",
+  "currency",
+  "storage_rate_per_day",
+  "column_break_2",
+  "storage_rate_basis",
+  "handling_in_rate",
+  "handling_out_rate",
+  "column_break_3",
+  "stuffing_rate",
+  "destuffing_rate",
+  "minimum_charge",
+  "section_break_2",
+  "tariff_slabs"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Tariff Header & Rates"
+  },
+  {
+   "fieldname": "tariff_name",
+   "fieldtype": "Data",
+   "label": "Tariff Name",
+   "reqd": 1,
+   "description": "Unique tariff name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tariff_type",
+   "fieldtype": "Select",
+   "label": "Tariff Type",
+   "options": "General\nCustomer-Specific\nShipping Line\nSpot",
+   "reqd": 1,
+   "description": "Type",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "description": "Customer (for specific tariffs)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "contract",
+   "fieldtype": "Link",
+   "label": "Contract",
+   "options": "Contract",
+   "description": "Linked contract"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "Valid From",
+   "reqd": 1,
+   "description": "Validity start"
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Date",
+   "label": "Valid To",
+   "reqd": 1,
+   "description": "Validity end"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1,
+   "description": "Rate currency"
+  },
+  {
+   "fieldname": "storage_rate_per_day",
+   "fieldtype": "Currency",
+   "label": "Storage Rate Per Day",
+   "description": "Storage rate per CBM/day"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "storage_rate_basis",
+   "fieldtype": "Link",
+   "label": "Storage Rate Basis",
+   "options": "Logistics Rate Basis",
+   "description": "Storage rate basis"
+  },
+  {
+   "fieldname": "handling_in_rate",
+   "fieldtype": "Currency",
+   "label": "Handling In Rate",
+   "description": "Handling-in rate per unit"
+  },
+  {
+   "fieldname": "handling_out_rate",
+   "fieldtype": "Currency",
+   "label": "Handling Out Rate",
+   "description": "Handling-out rate per unit"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stuffing_rate",
+   "fieldtype": "Currency",
+   "label": "Stuffing Rate",
+   "description": "Stuffing rate per container"
+  },
+  {
+   "fieldname": "destuffing_rate",
+   "fieldtype": "Currency",
+   "label": "Destuffing Rate",
+   "description": "Destuffing rate per container"
+  },
+  {
+   "fieldname": "minimum_charge",
+   "fieldtype": "Currency",
+   "label": "Minimum Charge",
+   "description": "Minimum billable per transaction"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Storage Slabs"
+  },
+  {
+   "fieldname": "tariff_slabs",
+   "fieldtype": "Table",
+   "label": "Tariff Slabs",
+   "options": "CFS Tariff Slab",
+   "description": "Storage slab rates"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Container Freight Station(CFS)",
+ "name": "CFS Tariff",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "field:tariff_name",
+ "naming_rule": "By fieldname"
+}

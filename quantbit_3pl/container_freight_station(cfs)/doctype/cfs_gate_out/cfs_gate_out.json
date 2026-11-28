@@ -1,0 +1,173 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "gate_out_number",
+  "gate_out_datetime",
+  "gate_in_ref",
+  "column_break_1",
+  "logistics_job",
+  "release_order",
+  "vehicle_number",
+  "column_break_2",
+  "driver_name",
+  "exit_seal_number",
+  "gross_weight_out_kg",
+  "column_break_3",
+  "customs_clearance_ref",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Gate Out Details"
+  },
+  {
+   "fieldname": "gate_out_number",
+   "fieldtype": "Data",
+   "label": "Gate Out Number",
+   "reqd": 1,
+   "description": "Auto-generated",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gate_out_datetime",
+   "fieldtype": "Datetime",
+   "label": "Gate Out Datetime",
+   "reqd": 1,
+   "description": "Gate-out timestamp",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gate_in_ref",
+   "fieldtype": "Link",
+   "label": "Gate In Ref",
+   "options": "CFS Gate In",
+   "reqd": 1,
+   "description": "Linked gate-in",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "logistics_job",
+   "fieldtype": "Link",
+   "label": "Logistics Job",
+   "options": "Logistics Job",
+   "description": "Linked job",
+   "fetch_from": "gate_in_ref.logistics_job"
+  },
+  {
+   "fieldname": "release_order",
+   "fieldtype": "Link",
+   "label": "Release Order",
+   "options": "CFS Container Release Order",
+   "reqd": 1,
+   "description": "Release authorisation"
+  },
+  {
+   "fieldname": "vehicle_number",
+   "fieldtype": "Data",
+   "label": "Vehicle Number",
+   "description": "Outbound vehicle/truck number"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "driver_name",
+   "fieldtype": "Data",
+   "label": "Driver Name",
+   "description": "Driver name"
+  },
+  {
+   "fieldname": "exit_seal_number",
+   "fieldtype": "Data",
+   "label": "Exit Seal Number",
+   "description": "Exit seal number"
+  },
+  {
+   "fieldname": "gross_weight_out_kg",
+   "fieldtype": "Float",
+   "label": "Gross Weight Out Kg",
+   "description": "Gross weight at exit weighbridge"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customs_clearance_ref",
+   "fieldtype": "Data",
+   "label": "Customs Clearance Ref",
+   "description": "Customs clearance BE number"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nGate Out Complete\nCancelled",
+   "description": "Status",
+   "default": "Draft",
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Container Freight Station(CFS)",
+ "name": "CFS Gate Out",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "field:gate_out_number",
+ "naming_rule": "By fieldname"
+}

@@ -1,0 +1,430 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Route",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_tab_1",
+  "layout_section_1",
+  "route_code",
+  "route_name",
+  "company",
+  "layout_column_1_2",
+  "active",
+  "layout_section_2",
+  "origin",
+  "origin_zone",
+  "layout_column_2_2",
+  "destination",
+  "destination_zone",
+  "layout_section_3",
+  "distance",
+  "transit_hours",
+  "transport_mode",
+  "layout_column_3_2",
+  "distance_uom",
+  "default_service_profile",
+  "default_segment",
+  "layout_section_4",
+  "cross_border",
+  "customs_clearance_required",
+  "toll_route",
+  "layout_column_4_2",
+  "hazardous_allowed",
+  "temperature_controlled_allowed",
+  "layout_section_5",
+  "route_manager",
+  "layout_column_5_2",
+  "legacy_route_code",
+  "layout_tab_2",
+  "layout_section_6",
+  "stops",
+  "layout_section_7",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_1",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "route_code",
+   "label": "Route Code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "bold": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "route_name",
+   "label": "Route Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Lane"
+  },
+  {
+   "fieldname": "origin",
+   "label": "Origin",
+   "fieldtype": "Link",
+   "options": "Logistics Location",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "origin_zone",
+   "label": "Origin Zone",
+   "fieldtype": "Link",
+   "options": "Logistics Location Group"
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "destination",
+   "label": "Destination",
+   "fieldtype": "Link",
+   "options": "Logistics Location",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "destination_zone",
+   "label": "Destination Zone",
+   "fieldtype": "Link",
+   "options": "Logistics Location Group"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Planning"
+  },
+  {
+   "fieldname": "distance",
+   "label": "Distance",
+   "fieldtype": "Float",
+   "in_preview": 1
+  },
+  {
+   "fieldname": "transit_hours",
+   "label": "Transit Hours",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "transport_mode",
+   "label": "Transport Mode",
+   "fieldtype": "Link",
+   "options": "Logistics Transport Mode"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "distance_uom",
+   "label": "Distance UOM",
+   "fieldtype": "Link",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "default_service_profile",
+   "label": "Default Service Profile",
+   "fieldtype": "Link",
+   "options": "Transport Service Profile"
+  },
+  {
+   "fieldname": "default_segment",
+   "label": "Default Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "fieldname": "cross_border",
+   "label": "Cross Border",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "customs_clearance_required",
+   "label": "Customs Clearance Required",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "toll_route",
+   "label": "Toll Route",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hazardous_allowed",
+   "label": "Hazardous Allowed",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "temperature_controlled_allowed",
+   "label": "Temperature Controlled Allowed",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Management",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.route_manager || doc.legacy_route_code"
+  },
+  {
+   "fieldname": "route_manager",
+   "label": "Route Manager",
+   "fieldtype": "Link",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "layout_column_5_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "legacy_route_code",
+   "label": "Legacy Route Code",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_tab_2",
+   "label": "Stops",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Stops"
+  },
+  {
+   "fieldname": "stops",
+   "label": "Stops",
+   "fieldtype": "Table",
+   "options": "Transport Route Stop"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "field:route_code",
+ "naming_rule": "By fieldname",
+ "title_field": "route_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "route_name,origin,destination",
+ "sort_field": "name",
+ "sort_order": "ASC",
+ "quick_entry": 1,
+ "permissions": [
+  {
+   "role": "Transport Planner",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "TMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Request User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Dispatcher",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Finance Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

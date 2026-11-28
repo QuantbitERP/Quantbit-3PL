@@ -1,0 +1,380 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "dock_code",
+  "dock_name",
+  "facility",
+  "dock_type",
+  "column_break_1",
+  "door_type",
+  "door_width",
+  "door_height",
+  "dimension_uom",
+  "column_break_2",
+  "dock_bin",
+  "cross_dock_bin",
+  "inbound_allowed",
+  "column_break_3",
+  "outbound_allowed",
+  "appointment_required",
+  "active",
+  "section_break_2",
+  "notes",
+  "column_break_4",
+  "legacy_door_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Dock Details"
+  },
+  {
+   "fieldname": "dock_code",
+   "fieldtype": "Data",
+   "label": "Dock Code",
+   "reqd": 1,
+   "description": "Unique dock code",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "dock_name",
+   "fieldtype": "Data",
+   "label": "Dock Name",
+   "reqd": 1,
+   "description": "Dock name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "facility",
+   "fieldtype": "Link",
+   "label": "Facility",
+   "options": "Logistics Facility",
+   "reqd": 1,
+   "description": "Facility",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "dock_type",
+   "fieldtype": "Select",
+   "label": "Dock Type",
+   "options": "Inbound\nOutbound\nShared\nCross-Dock\nContainer\nVehicle",
+   "reqd": 1,
+   "description": "Use",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "door_type",
+   "fieldtype": "Select",
+   "label": "Door Type",
+   "options": "Roller Door\nSectional Door\nSwing Door\nSliding Door\nOpen Bay",
+   "description": "Door"
+  },
+  {
+   "fieldname": "door_width",
+   "fieldtype": "Float",
+   "label": "Door Width",
+   "description": "Door width"
+  },
+  {
+   "fieldname": "door_height",
+   "fieldtype": "Float",
+   "label": "Door Height",
+   "description": "Door height"
+  },
+  {
+   "fieldname": "dimension_uom",
+   "fieldtype": "Link",
+   "label": "Dimension UOM",
+   "options": "UOM",
+   "description": "Dimension UOM"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dock_bin",
+   "fieldtype": "Link",
+   "label": "Dock Bin",
+   "options": "Warehouse",
+   "description": "Staging bin at the door"
+  },
+  {
+   "fieldname": "cross_dock_bin",
+   "fieldtype": "Link",
+   "label": "Cross Dock Bin",
+   "options": "Warehouse",
+   "description": "Cross-dock bin"
+  },
+  {
+   "fieldname": "inbound_allowed",
+   "fieldtype": "Check",
+   "label": "Inbound Allowed",
+   "description": "Inbound allowed",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "outbound_allowed",
+   "fieldtype": "Check",
+   "label": "Outbound Allowed",
+   "description": "Outbound allowed",
+   "default": "0"
+  },
+  {
+   "fieldname": "appointment_required",
+   "fieldtype": "Check",
+   "label": "Appointment Required",
+   "description": "Dock Appointment mandatory",
+   "default": "0"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "reqd": 1,
+   "description": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Notes & Legacy",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "description": "Notes"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "legacy_door_id",
+   "fieldtype": "Data",
+   "label": "Legacy Door ID",
+   "description": "Legacy door ID"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Dock",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Inbound Operator (RF)",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QC Inspector",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Picker / Packer (RF)",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Dispatch Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Inventory Controller",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "field:dock_code",
+ "naming_rule": "By fieldname",
+ "title_field": "dock_name",
+ "show_title_field_in_link": 1
+}

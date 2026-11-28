@@ -1,0 +1,140 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "slab_line_id",
+  "charge_item",
+  "storage_type",
+  "column_break_1",
+  "from_day",
+  "to_day",
+  "rate_basis",
+  "column_break_2",
+  "rate",
+  "minimum_amount",
+  "column_break_3",
+  "calendar_basis",
+  "active"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Storage Slab"
+  },
+  {
+   "fieldname": "slab_line_id",
+   "fieldtype": "Data",
+   "label": "Slab Line ID",
+   "reqd": 1,
+   "description": "Immutable slab line ID"
+  },
+  {
+   "fieldname": "charge_item",
+   "fieldtype": "Link",
+   "label": "Charge Item",
+   "options": "Item",
+   "reqd": 1,
+   "description": "Charge item",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "storage_type",
+   "fieldtype": "Link",
+   "label": "Storage Type",
+   "options": "Warehouse Type",
+   "description": "Storage type"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "from_day",
+   "fieldtype": "Int",
+   "label": "From Day",
+   "reqd": 1,
+   "description": "From day",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "to_day",
+   "fieldtype": "Int",
+   "label": "To Day",
+   "reqd": 1,
+   "description": "To day",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "rate_basis",
+   "fieldtype": "Link",
+   "label": "Rate Basis",
+   "options": "Logistics Rate Basis",
+   "reqd": 1,
+   "description": "Rate basis",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Rate",
+   "reqd": 1,
+   "description": "0 = free days",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "minimum_amount",
+   "fieldtype": "Currency",
+   "label": "Minimum Amount",
+   "description": "Min amount"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "calendar_basis",
+   "fieldtype": "Select",
+   "label": "Calendar Basis",
+   "options": "Calendar Days\nWorking Days\nStorage Days",
+   "description": "Days basis"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "reqd": 1,
+   "description": "Active",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Storage Rate Slab",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "allow_bulk_edit": 1,
+ "autoname": "hash"
+}

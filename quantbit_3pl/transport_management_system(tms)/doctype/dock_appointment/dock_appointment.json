@@ -1,0 +1,485 @@
+{
+ "doctype": "DocType",
+ "name": "Dock Appointment",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_tab_1",
+  "layout_section_1",
+  "naming_series",
+  "appointment_type",
+  "facility",
+  "dock_door",
+  "layout_column_1_2",
+  "company",
+  "appointment_status",
+  "gate_pass_reference",
+  "layout_section_2",
+  "scheduled_arrival",
+  "layout_column_2_2",
+  "scheduled_departure",
+  "layout_section_3",
+  "transport_job",
+  "trip",
+  "trip_stop_id",
+  "layout_column_3_2",
+  "vehicle",
+  "vehicle_registration_number",
+  "driver",
+  "driver_mobile_number",
+  "layout_section_4",
+  "cargo_type",
+  "layout_column_4_2",
+  "container_number",
+  "layout_section_5",
+  "dock_reference_doctype",
+  "layout_column_5_2",
+  "dock_reference",
+  "layout_section_6",
+  "notes",
+  "layout_tab_2",
+  "layout_section_7",
+  "actual_arrival",
+  "actual_dock_in",
+  "layout_column_7_2",
+  "actual_dock_out",
+  "actual_departure",
+  "layout_section_8",
+  "late_minutes"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_1",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "naming_series",
+   "label": "Naming Series",
+   "fieldtype": "Select",
+   "options": "DOCK-.YYYY.-.#####",
+   "reqd": 1,
+   "default": "DOCK-.YYYY.-.#####",
+   "no_copy": 1,
+   "print_hide": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "appointment_type",
+   "label": "Appointment Type",
+   "fieldtype": "Select",
+   "options": "Inbound\nOutbound\nContainer Drop\nContainer Pickup",
+   "reqd": 1,
+   "default": "Inbound",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "facility",
+   "label": "Facility",
+   "fieldtype": "Link",
+   "options": "Logistics Facility",
+   "reqd": 1,
+   "bold": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "dock_door",
+   "label": "Dock Door",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "search_index": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "appointment_status",
+   "label": "Appointment Status",
+   "fieldtype": "Select",
+   "options": "Requested\nConfirmed\nArrived\nDocked\nCompleted\nLate\nNo Show\nRescheduled\nCancelled",
+   "reqd": 1,
+   "default": "Requested",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "gate_pass_reference",
+   "label": "Gate Pass Reference",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Schedule"
+  },
+  {
+   "fieldname": "scheduled_arrival",
+   "label": "Scheduled Arrival",
+   "fieldtype": "Datetime",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "scheduled_departure",
+   "label": "Scheduled Departure",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Transport"
+  },
+  {
+   "fieldname": "transport_job",
+   "label": "Transport Job",
+   "fieldtype": "Link",
+   "options": "Transport Job"
+  },
+  {
+   "fieldname": "trip",
+   "label": "Trip",
+   "fieldtype": "Link",
+   "options": "Transport Trip"
+  },
+  {
+   "fieldname": "trip_stop_id",
+   "label": "Trip Stop ID",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vehicle",
+   "label": "Vehicle",
+   "fieldtype": "Link",
+   "options": "Vehicle",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "vehicle_registration_number",
+   "label": "Vehicle Registration Number",
+   "fieldtype": "Data",
+   "depends_on": "eval:!doc.vehicle",
+   "description": "Market vehicles not in master"
+  },
+  {
+   "fieldname": "driver",
+   "label": "Driver",
+   "fieldtype": "Link",
+   "options": "Driver"
+  },
+  {
+   "fieldname": "driver_mobile_number",
+   "label": "Driver Mobile Number",
+   "fieldtype": "Data",
+   "fetch_from": "driver.cell_number",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Cargo"
+  },
+  {
+   "fieldname": "cargo_type",
+   "label": "Cargo Type",
+   "fieldtype": "Select",
+   "options": "Palletised\nLoose\nContainer\nBulk"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "container_number",
+   "label": "Container Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Source",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.dock_reference_doctype"
+  },
+  {
+   "fieldname": "dock_reference_doctype",
+   "label": "Dock Reference Doctype",
+   "fieldtype": "Link",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "layout_column_5_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dock_reference",
+   "label": "Dock Reference",
+   "fieldtype": "Dynamic Link",
+   "options": "dock_reference_doctype"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "layout_tab_2",
+   "label": "Actuals",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "fieldtype": "Section Break",
+   "label": "Arrival"
+  },
+  {
+   "fieldname": "actual_arrival",
+   "label": "Actual Arrival",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "actual_dock_in",
+   "label": "Actual Dock In",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "layout_column_7_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "actual_dock_out",
+   "label": "Actual Dock Out",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "actual_departure",
+   "label": "Actual Departure",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "layout_section_8",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "late_minutes",
+   "label": "Late Minutes",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "title_field": "facility",
+ "show_title_field_in_link": 0,
+ "search_fields": "facility,vehicle,container_number,gate_pass_reference",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "permissions": [
+  {
+   "role": "Transport Planner",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Dispatcher",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Operations User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "TMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Request User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Finance Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

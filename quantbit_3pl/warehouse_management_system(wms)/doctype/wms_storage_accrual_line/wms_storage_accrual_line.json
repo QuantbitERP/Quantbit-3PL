@@ -1,0 +1,242 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "accrual_line_id",
+  "logistics_job",
+  "warehouse_order",
+  "item",
+  "batch_no",
+  "handling_unit",
+  "column_break_1",
+  "storage_type",
+  "zone",
+  "inventory_status",
+  "receipt_date",
+  "storage_from_date",
+  "storage_to_date",
+  "column_break_2",
+  "total_storage_days",
+  "free_days",
+  "billable_days",
+  "quantity",
+  "rate_basis",
+  "billing_quantity",
+  "column_break_3",
+  "rate",
+  "amount",
+  "charge_item",
+  "slab_reference",
+  "charge_line_ref"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Storage & Billing Details"
+  },
+  {
+   "fieldname": "accrual_line_id",
+   "fieldtype": "Data",
+   "label": "Accrual Line ID",
+   "reqd": 1,
+   "description": "Immutable line ID"
+  },
+  {
+   "fieldname": "logistics_job",
+   "fieldtype": "Link",
+   "label": "Logistics Job",
+   "options": "Logistics Job",
+   "description": "Inbound job of the stock"
+  },
+  {
+   "fieldname": "warehouse_order",
+   "fieldtype": "Link",
+   "label": "Warehouse Order",
+   "options": "WMS Warehouse Order",
+   "description": "Warehouse Order"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "description": "Item",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch No",
+   "options": "Batch",
+   "description": "Batch"
+  },
+  {
+   "fieldname": "handling_unit",
+   "fieldtype": "Link",
+   "label": "Handling Unit",
+   "options": "WMS Handling Unit",
+   "description": "Handling Unit"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "storage_type",
+   "fieldtype": "Link",
+   "label": "Storage Type",
+   "options": "Warehouse Type",
+   "description": "Storage type"
+  },
+  {
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "label": "Zone",
+   "options": "Warehouse",
+   "description": "Zone"
+  },
+  {
+   "fieldname": "inventory_status",
+   "fieldtype": "Link",
+   "label": "Inventory Status",
+   "options": "WMS Inventory Status",
+   "description": "Only billable statuses"
+  },
+  {
+   "fieldname": "receipt_date",
+   "fieldtype": "Date",
+   "label": "Receipt Date",
+   "description": "Receipt date"
+  },
+  {
+   "fieldname": "storage_from_date",
+   "fieldtype": "Date",
+   "label": "Storage From Date",
+   "reqd": 1,
+   "description": "From date",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "storage_to_date",
+   "fieldtype": "Date",
+   "label": "Storage To Date",
+   "reqd": 1,
+   "description": "To date",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_storage_days",
+   "fieldtype": "Int",
+   "label": "Total Storage Days",
+   "description": "Total storage days"
+  },
+  {
+   "fieldname": "free_days",
+   "fieldtype": "Int",
+   "label": "Free Days",
+   "description": "Free days"
+  },
+  {
+   "fieldname": "billable_days",
+   "fieldtype": "Int",
+   "label": "Billable Days",
+   "description": "Billable days",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "label": "Quantity",
+   "reqd": 1,
+   "description": "Quantity",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "rate_basis",
+   "fieldtype": "Link",
+   "label": "Rate Basis",
+   "options": "Logistics Rate Basis",
+   "description": "Rate basis"
+  },
+  {
+   "fieldname": "billing_quantity",
+   "fieldtype": "Float",
+   "label": "Billing Quantity",
+   "description": "Billing quantity"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Rate",
+   "reqd": 1,
+   "description": "Rate",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "reqd": 1,
+   "description": "Amount",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "charge_item",
+   "fieldtype": "Link",
+   "label": "Charge Item",
+   "options": "Item",
+   "reqd": 1,
+   "description": "Charge item",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "slab_reference",
+   "fieldtype": "Data",
+   "label": "Slab Reference",
+   "description": "Tariff slab used"
+  },
+  {
+   "fieldname": "charge_line_ref",
+   "fieldtype": "Data",
+   "label": "Charge Line Ref",
+   "description": "Charge line ref",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Storage Accrual Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "allow_bulk_edit": 1,
+ "autoname": "hash"
+}

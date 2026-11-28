@@ -1,0 +1,132 @@
+{
+ "doctype": "DocType",
+ "name": "Logistics Party Role",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_section_1",
+  "role_code",
+  "role_name",
+  "layout_column_1_2",
+  "active",
+  "layout_section_2",
+  "role_category",
+  "layout_column_2_2",
+  "mandatory_on_job",
+  "allow_multiple"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "role_code",
+   "label": "Role Code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1,
+   "bold": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "role_name",
+   "label": "Role Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Classification"
+  },
+  {
+   "fieldname": "role_category",
+   "label": "Role Category",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Shipper/Exporter\nConsignee/Importer\nAgent/Forwarder\nCarrier\nCustoms\nPort/Terminal\nTransporter\nWarehouse\nFinancial\nOther",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mandatory_on_job",
+   "label": "Mandatory On Job",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "allow_multiple",
+   "label": "Allow Multiple",
+   "fieldtype": "Check",
+   "default": "0"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Logistics Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  },
+  {
+   "role": "Logistics User",
+   "read": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  }
+ ],
+ "custom": 0,
+ "allow_import": 1,
+ "title_field": "role_name",
+ "show_title_field_in_link": 1,
+ "show_preview_popup": 1,
+ "sort_field": "role_code",
+ "sort_order": "ASC",
+ "track_changes": 1,
+ "autoname": "field:role_code",
+ "naming_rule": "By fieldname",
+ "quick_entry": 1,
+ "search_fields": "role_code, role_name"
+}

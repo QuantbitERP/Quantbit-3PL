@@ -1,0 +1,161 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "destuffing_number",
+  "destuffing_date",
+  "column_break_1",
+  "logistics_job",
+  "gate_in_ref",
+  "column_break_2",
+  "container_number",
+  "qc_required",
+  "column_break_3",
+  "status",
+  "section_break_2",
+  "destuffing_lines"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Destuffing Order Header"
+  },
+  {
+   "fieldname": "destuffing_number",
+   "fieldtype": "Data",
+   "label": "Destuffing Number",
+   "reqd": 1,
+   "description": "Auto-generated",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "destuffing_date",
+   "fieldtype": "Date",
+   "label": "Destuffing Date",
+   "reqd": 1,
+   "description": "Planned date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "logistics_job",
+   "fieldtype": "Link",
+   "label": "Logistics Job",
+   "options": "Logistics Job",
+   "reqd": 1,
+   "description": "Linked job",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gate_in_ref",
+   "fieldtype": "Link",
+   "label": "Gate In Ref",
+   "options": "CFS Gate In",
+   "reqd": 1,
+   "description": "Container gate-in record"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "container_number",
+   "fieldtype": "Data",
+   "label": "Container Number",
+   "description": "Container being destuffed",
+   "in_list_view": 1,
+   "fetch_from": "gate_in_ref.container_number"
+  },
+  {
+   "fieldname": "qc_required",
+   "fieldtype": "Check",
+   "label": "QC Required",
+   "description": "QC inspection required after destuffing",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nScheduled\nIn Progress\nCompleted\nCancelled",
+   "description": "Status",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Destuffing Lines"
+  },
+  {
+   "fieldname": "destuffing_lines",
+   "fieldtype": "Table",
+   "label": "Destuffing Lines",
+   "options": "CFS Destuffing Item Line",
+   "reqd": 1,
+   "description": "Cargo items and target bins"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Container Freight Station(CFS)",
+ "name": "CFS Destuffing Order",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "field:destuffing_number",
+ "naming_rule": "By fieldname"
+}

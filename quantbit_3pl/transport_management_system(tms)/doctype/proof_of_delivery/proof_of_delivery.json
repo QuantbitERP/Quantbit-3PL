@@ -1,0 +1,523 @@
+{
+ "doctype": "DocType",
+ "name": "Proof of Delivery",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_tab_1",
+  "layout_section_1",
+  "naming_series",
+  "transport_job",
+  "trip",
+  "delivery_location",
+  "layout_column_1_2",
+  "delivery_datetime",
+  "delivery_status",
+  "captured_by",
+  "trip_stop_id",
+  "layout_section_2",
+  "received_by_name",
+  "received_by_designation",
+  "layout_column_2_2",
+  "received_by_contact",
+  "recipient_id_reference",
+  "layout_section_3",
+  "signature",
+  "signed_document",
+  "layout_column_3_2",
+  "seal_number_at_delivery",
+  "seal_intact",
+  "temperature_at_delivery",
+  "layout_section_4",
+  "latitude",
+  "longitude",
+  "layout_column_4_2",
+  "device_captured_at",
+  "layout_tab_2",
+  "layout_section_5",
+  "items",
+  "layout_section_6",
+  "remarks",
+  "layout_tab_3",
+  "layout_section_7",
+  "pod_status",
+  "verified_by",
+  "verified_at",
+  "layout_column_7_2",
+  "geofence_match",
+  "logistics_job",
+  "layout_section_8",
+  "dispute_reason",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_1",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "naming_series",
+   "label": "Naming Series",
+   "fieldtype": "Select",
+   "options": "POD-.YYYY.-.#####",
+   "reqd": 1,
+   "default": "POD-.YYYY.-.#####",
+   "no_copy": 1,
+   "print_hide": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "transport_job",
+   "label": "Transport Job",
+   "fieldtype": "Link",
+   "options": "Transport Job",
+   "reqd": 1,
+   "bold": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "trip",
+   "label": "Trip",
+   "fieldtype": "Link",
+   "options": "Transport Trip"
+  },
+  {
+   "fieldname": "delivery_location",
+   "label": "Delivery Location",
+   "fieldtype": "Link",
+   "options": "Logistics Location"
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "delivery_datetime",
+   "label": "Delivery Datetime",
+   "fieldtype": "Datetime",
+   "reqd": 1,
+   "default": "Now",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "delivery_status",
+   "label": "Delivery Status",
+   "fieldtype": "Select",
+   "options": "Delivered in Full\nDelivered with Exceptions\nPartially Delivered\nRefused\nFailed",
+   "reqd": 1,
+   "default": "Delivered in Full",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "captured_by",
+   "label": "Captured By",
+   "fieldtype": "Select",
+   "options": "Driver App\nOffice\nCustomer Portal",
+   "default": "Driver App",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "trip_stop_id",
+   "label": "Trip Stop ID",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Recipient"
+  },
+  {
+   "fieldname": "received_by_name",
+   "label": "Received By Name",
+   "fieldtype": "Data",
+   "mandatory_depends_on": "eval:!['Refused','Failed'].includes(doc.delivery_status)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "received_by_designation",
+   "label": "Received By Designation",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "received_by_contact",
+   "label": "Received By Contact",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "recipient_id_reference",
+   "label": "Recipient ID Reference",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Evidence"
+  },
+  {
+   "fieldname": "signature",
+   "label": "Signature",
+   "fieldtype": "Signature"
+  },
+  {
+   "fieldname": "signed_document",
+   "label": "Signed Document",
+   "fieldtype": "Attach"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "seal_number_at_delivery",
+   "label": "Seal Number At Delivery",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "seal_intact",
+   "label": "Seal Intact",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "temperature_at_delivery",
+   "label": "Temperature At Delivery",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Location",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.latitude || doc.longitude"
+  },
+  {
+   "fieldname": "latitude",
+   "label": "Latitude",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "longitude",
+   "label": "Longitude",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "device_captured_at",
+   "label": "Device Captured At",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "layout_tab_2",
+   "label": "Items",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Items"
+  },
+  {
+   "fieldname": "items",
+   "label": "Items",
+   "fieldtype": "Table",
+   "options": "POD Item"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "remarks",
+   "label": "Remarks",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "layout_tab_3",
+   "label": "Status",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "pod_status",
+   "label": "POD Status",
+   "fieldtype": "Select",
+   "options": "Pending Verification\nVerified\nRejected\nDisputed",
+   "read_only": 1,
+   "default": "Pending Verification",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "verified_by",
+   "label": "Verified By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verified_at",
+   "label": "Verified At",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_column_7_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "geofence_match",
+   "label": "Geofence Match",
+   "fieldtype": "Check",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "logistics_job",
+   "label": "Logistics Job",
+   "fieldtype": "Link",
+   "options": "Logistics Job",
+   "fetch_from": "transport_job.logistics_job",
+   "fetch_if_empty": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "layout_section_8",
+   "fieldtype": "Section Break",
+   "label": "Dispute",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.dispute_reason"
+  },
+  {
+   "fieldname": "dispute_reason",
+   "label": "Dispute Reason",
+   "fieldtype": "Small Text",
+   "read_only_depends_on": "eval:doc.docstatus==1 && doc.pod_status!='Disputed'",
+   "depends_on": "eval:doc.pod_status=='Disputed' || doc.dispute_reason",
+   "mandatory_depends_on": "eval:doc.pod_status=='Disputed'",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "Amended From",
+   "fieldtype": "Link",
+   "options": "Proof of Delivery",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "hidden": 1
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "title_field": "transport_job",
+ "show_title_field_in_link": 0,
+ "search_fields": "transport_job,logistics_job,received_by_name",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "is_submittable": 1,
+ "permissions": [
+  {
+   "role": "Transport Operations User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Driver Portal User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "TMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Transport Request User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Planner",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Dispatcher",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Finance Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "rule_name",
+  "transport_mode",
+  "origin_port",
+  "column_break_1",
+  "destination_port",
+  "trade_lane",
+  "preferred_carrier",
+  "column_break_2",
+  "alternate_carrier",
+  "co_loader",
+  "priority",
+  "column_break_3",
+  "valid_from",
+  "valid_to",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Routing Rule Details"
+  },
+  {
+   "fieldname": "rule_name",
+   "fieldtype": "Data",
+   "label": "Rule Name",
+   "reqd": 1,
+   "description": "Unique rule identifier",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "transport_mode",
+   "fieldtype": "Link",
+   "label": "Transport Mode",
+   "options": "Logistics Transport Mode",
+   "reqd": 1,
+   "description": "Transport mode scope",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "origin_port",
+   "fieldtype": "Link",
+   "label": "Origin Port",
+   "options": "Logistics Location",
+   "description": "Origin port filter"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "destination_port",
+   "fieldtype": "Link",
+   "label": "Destination Port",
+   "options": "Logistics Location",
+   "description": "Destination port filter"
+  },
+  {
+   "fieldname": "trade_lane",
+   "fieldtype": "Link",
+   "label": "Trade Lane",
+   "options": "Trade Lane",
+   "description": "Trade lane scope"
+  },
+  {
+   "fieldname": "preferred_carrier",
+   "fieldtype": "Link",
+   "label": "Preferred Carrier",
+   "options": "Supplier",
+   "description": "First-choice carrier",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "alternate_carrier",
+   "fieldtype": "Link",
+   "label": "Alternate Carrier",
+   "options": "Supplier",
+   "description": "Fallback carrier"
+  },
+  {
+   "fieldname": "co_loader",
+   "fieldtype": "Link",
+   "label": "Co Loader",
+   "options": "Supplier",
+   "description": "Co-loader for LCL consolidation"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "label": "Priority",
+   "description": "Rule priority (lower = higher priority)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "Valid From",
+   "description": "Rule validity start"
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Date",
+   "label": "Valid To",
+   "description": "Rule validity end"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active",
+   "description": "Active flag",
+   "default": "1"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Freight Forwarding System(FFMS)",
+ "name": "Freight Agent Routing Rule",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "field:rule_name",
+ "naming_rule": "By fieldname"
+}

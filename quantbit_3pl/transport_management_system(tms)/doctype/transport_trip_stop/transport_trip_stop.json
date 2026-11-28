@@ -1,0 +1,357 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Trip Stop",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_section_1",
+  "sequence",
+  "stop_type",
+  "location",
+  "transport_job",
+  "layout_column_1_2",
+  "stop_status",
+  "exception_type",
+  "failure_reason",
+  "layout_section_2",
+  "planned_arrival",
+  "actual_arrival",
+  "service_start",
+  "layout_column_2_2",
+  "planned_departure",
+  "actual_departure",
+  "service_end",
+  "layout_section_3",
+  "appointment",
+  "appointment_time",
+  "layout_column_3_2",
+  "arrival_source",
+  "layout_section_4",
+  "free_minutes",
+  "waiting_minutes",
+  "layout_column_4_2",
+  "billable_waiting_minutes",
+  "carrier_payable_minutes",
+  "layout_section_5",
+  "latitude",
+  "longitude",
+  "deviation_distance",
+  "layout_column_5_2",
+  "route_deviation",
+  "issue",
+  "layout_section_6",
+  "arrival_evidence",
+  "layout_column_6_2",
+  "departure_evidence",
+  "layout_section_7",
+  "address",
+  "contact_person",
+  "trip_stop_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "sequence",
+   "label": "Sequence",
+   "fieldtype": "Int",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "stop_type",
+   "label": "Stop Type",
+   "fieldtype": "Select",
+   "options": "Pickup\nDelivery\nVia\nBorder\nCustoms\nRest\nFuel\nContainer Pickup\nContainer Drop\nEmpty Return",
+   "reqd": 1,
+   "default": "Pickup",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "location",
+   "label": "Location",
+   "fieldtype": "Link",
+   "options": "Logistics Location",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "transport_job",
+   "label": "Transport Job",
+   "fieldtype": "Link",
+   "options": "Transport Job",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stop_status",
+   "label": "Stop Status",
+   "fieldtype": "Select",
+   "options": "Planned\nArrived\nIn Service\nCompleted\nSkipped\nFailed\nOn Hold",
+   "default": "Planned",
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "exception_type",
+   "label": "Exception Type",
+   "fieldtype": "Link",
+   "options": "Logistics Exception Type",
+   "depends_on": "eval:['Failed','Skipped','On Hold'].includes(doc.stop_status) || doc.exception_type",
+   "mandatory_depends_on": "eval:['Failed','Skipped','On Hold'].includes(doc.stop_status)",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "failure_reason",
+   "label": "Failure Reason",
+   "fieldtype": "Small Text",
+   "depends_on": "eval:['Failed','Skipped','On Hold'].includes(doc.stop_status) || doc.failure_reason",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Timing"
+  },
+  {
+   "fieldname": "planned_arrival",
+   "label": "Planned Arrival",
+   "fieldtype": "Datetime",
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "actual_arrival",
+   "label": "Actual Arrival",
+   "fieldtype": "Datetime",
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "service_start",
+   "label": "Service Start",
+   "fieldtype": "Datetime",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "planned_departure",
+   "label": "Planned Departure",
+   "fieldtype": "Datetime",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "actual_departure",
+   "label": "Actual Departure",
+   "fieldtype": "Datetime",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "service_end",
+   "label": "Service End",
+   "fieldtype": "Datetime",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Appointment",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.appointment"
+  },
+  {
+   "fieldname": "appointment",
+   "label": "Appointment",
+   "fieldtype": "Link",
+   "options": "Dock Appointment",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "appointment_time",
+   "label": "Appointment Time",
+   "fieldtype": "Datetime",
+   "fetch_from": "appointment.scheduled_arrival",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "arrival_source",
+   "label": "Arrival Source",
+   "fieldtype": "Select",
+   "options": "Driver App\nTelematics Geofence\nManual\nIntegration",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Waiting",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.waiting_minutes"
+  },
+  {
+   "fieldname": "free_minutes",
+   "label": "Free Minutes",
+   "fieldtype": "Int",
+   "fetch_from": "location.tms_customer_free_minutes",
+   "fetch_if_empty": 1,
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "waiting_minutes",
+   "label": "Waiting Minutes",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billable_waiting_minutes",
+   "label": "Billable Waiting Minutes",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "carrier_payable_minutes",
+   "label": "Carrier Payable Minutes",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Position",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.latitude || doc.route_deviation"
+  },
+  {
+   "fieldname": "latitude",
+   "label": "Latitude",
+   "fieldtype": "Float",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "longitude",
+   "label": "Longitude",
+   "fieldtype": "Float",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "deviation_distance",
+   "label": "Deviation Distance",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_column_5_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "route_deviation",
+   "label": "Route Deviation",
+   "fieldtype": "Check",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "issue",
+   "label": "Issue",
+   "fieldtype": "Link",
+   "options": "Issue",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Evidence",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.arrival_evidence || doc.departure_evidence"
+  },
+  {
+   "fieldname": "arrival_evidence",
+   "label": "Arrival Evidence",
+   "fieldtype": "Attach",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_column_6_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "departure_evidence",
+   "label": "Departure Evidence",
+   "fieldtype": "Attach",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_section_7",
+   "fieldtype": "Section Break",
+   "label": "Contact",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.address"
+  },
+  {
+   "fieldname": "address",
+   "label": "Address",
+   "fieldtype": "Link",
+   "options": "Address",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "contact_person",
+   "label": "Contact Person",
+   "fieldtype": "Link",
+   "options": "Contact",
+   "fetch_from": "location.tms_contact",
+   "fetch_if_empty": 1,
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "trip_stop_id",
+   "label": "Trip Stop ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1
+}

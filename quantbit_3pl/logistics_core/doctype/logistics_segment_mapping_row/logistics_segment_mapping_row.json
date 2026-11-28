@@ -1,0 +1,90 @@
+{
+ "doctype": "DocType",
+ "name": "Logistics Segment Mapping Row",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_section_1",
+  "target_segment",
+  "source_module",
+  "layout_column_1_2",
+  "target_module",
+  "active",
+  "layout_section_2",
+  "notes",
+  "line_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "target_segment",
+   "label": "Target Segment",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Logistics Segment",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "source_module",
+   "label": "Source Module",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "FFMS\nCFS\nTMS\nWMS\nShared",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "target_module",
+   "label": "Target Module",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "FFMS\nCFS\nTMS\nWMS\nShared",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "line_id",
+   "label": "Line ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "default": "__auto__"
+  }
+ ],
+ "permissions": [],
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

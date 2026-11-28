@@ -1,0 +1,171 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Trip Allocation",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_section_1",
+  "transport_job",
+  "logistics_job",
+  "customer",
+  "container_number",
+  "layout_column_1_2",
+  "allocation_status",
+  "number_of_packages",
+  "allocated_weight",
+  "allocated_volume",
+  "layout_section_2",
+  "pickup_stop_id",
+  "layout_column_2_2",
+  "delivery_stop_id",
+  "layout_section_3",
+  "allocation_percentage",
+  "transferred_to_trip",
+  "allocation_id",
+  "layout_column_3_2",
+  "proof_of_delivery"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "transport_job",
+   "label": "Transport Job",
+   "fieldtype": "Link",
+   "options": "Transport Job",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "logistics_job",
+   "label": "Logistics Job",
+   "fieldtype": "Link",
+   "options": "Logistics Job",
+   "fetch_from": "transport_job.logistics_job",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "fetch_from": "transport_job.customer",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "container_number",
+   "label": "Container Number",
+   "fieldtype": "Data",
+   "fetch_from": "transport_job.container_number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allocation_status",
+   "label": "Allocation Status",
+   "fieldtype": "Select",
+   "options": "Planned\nLoaded\nDelivered\nPartially Delivered\nFailed\nTransferred",
+   "default": "Planned",
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "number_of_packages",
+   "label": "Number Of Packages",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "allocated_weight",
+   "label": "Allocated Weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "allocated_volume",
+   "label": "Allocated Volume",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Stops",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.pickup_stop_id || doc.delivery_stop_id"
+  },
+  {
+   "fieldname": "pickup_stop_id",
+   "label": "Pickup Stop ID",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "delivery_stop_id",
+   "label": "Delivery Stop ID",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "allocation_percentage",
+   "label": "Allocation Percentage",
+   "fieldtype": "Percent",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "transferred_to_trip",
+   "label": "Transferred To Trip",
+   "fieldtype": "Link",
+   "options": "Transport Trip",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "allocation_id",
+   "label": "Allocation ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "proof_of_delivery",
+   "label": "Proof Of Delivery",
+   "fieldtype": "Link",
+   "options": "Proof of Delivery",
+   "read_only": 1,
+   "allow_on_submit": 1
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1
+}

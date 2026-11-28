@@ -1,0 +1,88 @@
+{
+ "doctype": "DocType",
+ "name": "Vehicle Compartment",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_section_1",
+  "compartment_number",
+  "compartment_type",
+  "capacity_volume",
+  "compartment_id",
+  "layout_column_1_2",
+  "temperature_class",
+  "minimum_temperature",
+  "maximum_temperature"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "compartment_number",
+   "label": "Compartment Number",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "compartment_type",
+   "label": "Compartment Type",
+   "fieldtype": "Select",
+   "options": "Dry\nChilled\nFrozen\nTank\nOther",
+   "default": "Dry",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "capacity_volume",
+   "label": "Capacity Volume",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "compartment_id",
+   "label": "Compartment ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "temperature_class",
+   "label": "Temperature Class",
+   "fieldtype": "Link",
+   "options": "Temperature Class",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "minimum_temperature",
+   "label": "Minimum Temperature",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "maximum_temperature",
+   "label": "Maximum Temperature",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1
+}

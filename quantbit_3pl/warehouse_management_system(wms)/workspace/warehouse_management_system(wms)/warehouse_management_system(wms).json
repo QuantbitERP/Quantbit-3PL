@@ -1,0 +1,552 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"a5fd1d7503\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eQuick Shortcuts\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"9c586812fd\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"WMS Warehouse Order\", \"col\": 3}}, {\"id\": \"c134d9f817\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Advanced Shipment Notice\", \"col\": 3}}, {\"id\": \"2b2d8042e9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"WMS Inbound Receipt\", \"col\": 3}}, {\"id\": \"42c5a56e31\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"WMS Warehouse Task\", \"col\": 3}}, {\"id\": \"437ff7dd89\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"WMS Wave\", \"col\": 3}}, {\"id\": \"4865bc1eb5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"WMS Outbound Shipment\", \"col\": 3}}, {\"id\": \"4b843318af\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"WMS Cycle Count\", \"col\": 3}}, {\"id\": \"82ac919aa7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"WMS Storage Accrual\", \"col\": 3}}, {\"id\": \"542ddbc0ab\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"2c71be0709\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eWMS Operations &amp; Masters\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"f2568ff52c\", \"type\": \"card\", \"data\": {\"card_name\": \"Inbound & Receiving\", \"col\": 4}}, {\"id\": \"ace022985e\", \"type\": \"card\", \"data\": {\"card_name\": \"Outbound & Fulfillment\", \"col\": 4}}, {\"id\": \"62d4a63d1f\", \"type\": \"card\", \"data\": {\"card_name\": \"Inventory, VAS & Control\", \"col\": 4}}, {\"id\": \"4c0f39d1a0\", \"type\": \"card\", \"data\": {\"card_name\": \"Warehouse Structure & Rules\", \"col\": 4}}, {\"id\": \"f4c6f3cc01\", \"type\": \"card\", \"data\": {\"card_name\": \"Profiles, Billing & Settings\", \"col\": 4}}, {\"id\": \"6ddf255ffc\", \"type\": \"card\", \"data\": {\"card_name\": \"Shared Foundation & ERPNext\", \"col\": 4}}]",
+ "creation": "2026-11-23 12:55:34.469679",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "stock",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Warehouse Management System(WMS)",
+ "link_type": "DocType",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Inbound & Receiving",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Warehouse Order",
+   "link_count": 0,
+   "link_to": "WMS Warehouse Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Advanced Shipment Notice",
+   "link_count": 0,
+   "link_to": "Advanced Shipment Notice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Inbound Receipt",
+   "link_count": 0,
+   "link_to": "WMS Inbound Receipt",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS QC Action",
+   "link_count": 0,
+   "link_to": "WMS QC Action",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Warehouse Task",
+   "link_count": 0,
+   "link_to": "WMS Warehouse Task",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Purchase Receipt",
+   "link_count": 0,
+   "link_to": "Purchase Receipt",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Quality Inspection",
+   "link_count": 0,
+   "link_to": "Quality Inspection",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Outbound & Fulfillment",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Wave",
+   "link_count": 0,
+   "link_to": "WMS Wave",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Inventory Reservation",
+   "link_count": 0,
+   "link_to": "WMS Inventory Reservation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Packing List",
+   "link_count": 0,
+   "link_to": "WMS Packing List",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Outbound Shipment",
+   "link_count": 0,
+   "link_to": "WMS Outbound Shipment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pick List",
+   "link_count": 0,
+   "link_to": "Pick List",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Inventory, VAS & Control",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Cycle Count",
+   "link_count": 0,
+   "link_to": "WMS Cycle Count",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Stock Disposition",
+   "link_count": 0,
+   "link_to": "WMS Stock Disposition",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS VAS Order",
+   "link_count": 0,
+   "link_to": "WMS VAS Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Handling Unit",
+   "link_count": 0,
+   "link_to": "WMS Handling Unit",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Inventory Status",
+   "link_count": 0,
+   "link_to": "WMS Inventory Status",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Stock Entry",
+   "link_count": 0,
+   "link_to": "Stock Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Stock Reconciliation",
+   "link_count": 0,
+   "link_to": "Stock Reconciliation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Warehouse Structure & Rules",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Aisle",
+   "link_count": 0,
+   "link_to": "WMS Aisle",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Bay",
+   "link_count": 0,
+   "link_to": "WMS Bay",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Rack",
+   "link_count": 0,
+   "link_to": "WMS Rack",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Level",
+   "link_count": 0,
+   "link_to": "WMS Level",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Bin",
+   "link_count": 0,
+   "link_to": "WMS Bin",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Dock",
+   "link_count": 0,
+   "link_to": "WMS Dock",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Putaway Rule",
+   "link_count": 0,
+   "link_to": "WMS Putaway Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Picking Rule",
+   "link_count": 0,
+   "link_to": "WMS Picking Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Replenishment Rule",
+   "link_count": 0,
+   "link_to": "WMS Replenishment Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Profiles, Billing & Settings",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Tariff",
+   "link_count": 0,
+   "link_to": "WMS Tariff",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Storage Accrual",
+   "link_count": 0,
+   "link_to": "WMS Storage Accrual",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Inventory Owner Profile",
+   "link_count": 0,
+   "link_to": "WMS Inventory Owner Profile",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Lot Attribute Template",
+   "link_count": 0,
+   "link_to": "WMS Lot Attribute Template",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Customs Profile",
+   "link_count": 0,
+   "link_to": "WMS Customs Profile",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Resource Profile",
+   "link_count": 0,
+   "link_to": "WMS Resource Profile",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Settings",
+   "link_count": 0,
+   "link_to": "WMS Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Shared Foundation & ERPNext",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Logistics Facility",
+   "link_count": 0,
+   "link_to": "Logistics Facility",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Logistics Job",
+   "link_count": 0,
+   "link_to": "Logistics Job",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Logistics Charge Entry",
+   "link_count": 0,
+   "link_to": "Logistics Charge Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Logistics Billing Batch",
+   "link_count": 0,
+   "link_to": "Logistics Billing Batch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Contract",
+   "link_count": 0,
+   "link_to": "Contract",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Warehouse",
+   "link_count": 0,
+   "link_to": "Warehouse",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-28 10:00:01.678045",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "Warehouse Management System(WMS)",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 0.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "WMS Warehouse Order",
+   "link_to": "WMS Warehouse Order",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Advanced Shipment Notice",
+   "link_to": "Advanced Shipment Notice",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "WMS Inbound Receipt",
+   "link_to": "WMS Inbound Receipt",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "WMS Warehouse Task",
+   "link_to": "WMS Warehouse Task",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "WMS Wave",
+   "link_to": "WMS Wave",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "WMS Outbound Shipment",
+   "link_to": "WMS Outbound Shipment",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "WMS Cycle Count",
+   "link_to": "WMS Cycle Count",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "WMS Storage Accrual",
+   "link_to": "WMS Storage Accrual",
+   "type": "DocType"
+  }
+ ],
+ "standard": 0,
+ "title": "Warehouse Management System(WMS)",
+ "type": "Workspace"
+}

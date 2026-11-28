@@ -1,0 +1,297 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "order_line_id",
+  "item",
+  "column_break_1",
+  "item_description",
+  "customer_item_code",
+  "column_break_2",
+  "uom",
+  "qty",
+  "column_break_3",
+  "conversion_factor",
+  "stock_qty",
+  "section_break_2",
+  "batch_no",
+  "handling_unit",
+  "requested_inventory_status",
+  "minimum_shelf_life_days",
+  "gross_weight",
+  "column_break_4",
+  "net_weight",
+  "volume",
+  "unit_value",
+  "currency",
+  "country_of_origin",
+  "column_break_5",
+  "qc_required",
+  "customer_line_reference",
+  "source_order_line_id",
+  "expected_condition",
+  "serial_nos_expected",
+  "column_break_6",
+  "received_qty",
+  "allocated_qty",
+  "picked_qty",
+  "dispatched_qty",
+  "line_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Item & Quantities"
+  },
+  {
+   "fieldname": "order_line_id",
+   "fieldtype": "Data",
+   "label": "Order Line ID",
+   "reqd": 1,
+   "description": "Immutable line ID"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "description": "Item",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item_description",
+   "fieldtype": "Data",
+   "label": "Item Description",
+   "description": "Item description",
+   "fetch_from": "item.description"
+  },
+  {
+   "fieldname": "customer_item_code",
+   "fieldtype": "Data",
+   "label": "Customer Item Code",
+   "description": "From Item Customer Detail"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1,
+   "description": "Pack UOM",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "label": "Qty",
+   "reqd": 1,
+   "description": "Quantity",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "conversion_factor",
+   "fieldtype": "Float",
+   "label": "Conversion Factor",
+   "description": "Conversion factor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stock_qty",
+   "fieldtype": "Float",
+   "label": "Stock Qty",
+   "description": "Stock qty",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Tracking, Physicals & Status"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch No",
+   "options": "Batch",
+   "description": "Requested lot"
+  },
+  {
+   "fieldname": "handling_unit",
+   "fieldtype": "Link",
+   "label": "Handling Unit",
+   "options": "WMS Handling Unit",
+   "description": "Requested HU"
+  },
+  {
+   "fieldname": "requested_inventory_status",
+   "fieldtype": "Link",
+   "label": "Requested Inventory Status",
+   "options": "WMS Inventory Status",
+   "description": "Requested status"
+  },
+  {
+   "fieldname": "minimum_shelf_life_days",
+   "fieldtype": "Int",
+   "label": "Minimum Shelf Life Days",
+   "description": "From Item",
+   "fetch_from": "item.custom_wms_min_outbound_shelf_life_days"
+  },
+  {
+   "fieldname": "gross_weight",
+   "fieldtype": "Float",
+   "label": "Gross Weight",
+   "description": "Gross weight"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "net_weight",
+   "fieldtype": "Float",
+   "label": "Net Weight",
+   "description": "Net weight"
+  },
+  {
+   "fieldname": "volume",
+   "fieldtype": "Float",
+   "label": "Volume",
+   "description": "Volume"
+  },
+  {
+   "fieldname": "unit_value",
+   "fieldtype": "Currency",
+   "label": "Unit Value",
+   "description": "Unit value"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "description": "Currency"
+  },
+  {
+   "fieldname": "country_of_origin",
+   "fieldtype": "Link",
+   "label": "Country Of Origin",
+   "options": "Country",
+   "description": "Country of origin"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "qc_required",
+   "fieldtype": "Check",
+   "label": "QC Required",
+   "description": "QC required",
+   "fetch_from": "item.inspection_required_before_delivery",
+   "default": "0"
+  },
+  {
+   "fieldname": "customer_line_reference",
+   "fieldtype": "Data",
+   "label": "Customer Line Reference",
+   "description": "Customer line reference"
+  },
+  {
+   "fieldname": "source_order_line_id",
+   "fieldtype": "Data",
+   "label": "Source Order Line ID",
+   "description": "Return: original line; cross-dock: inbound line"
+  },
+  {
+   "fieldname": "expected_condition",
+   "fieldtype": "Select",
+   "label": "Expected Condition",
+   "options": "Good\nDamaged\nExpired\nDefective\nWrong Item",
+   "description": "Returns"
+  },
+  {
+   "fieldname": "serial_nos_expected",
+   "fieldtype": "Small Text",
+   "label": "Serial Nos Expected",
+   "description": "Returns: serials authorised"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "received_qty",
+   "fieldtype": "Float",
+   "label": "Received Qty",
+   "description": "Received qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allocated_qty",
+   "fieldtype": "Float",
+   "label": "Allocated Qty",
+   "description": "Allocated qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "picked_qty",
+   "fieldtype": "Float",
+   "label": "Picked Qty",
+   "description": "Picked qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dispatched_qty",
+   "fieldtype": "Float",
+   "label": "Dispatched Qty",
+   "description": "Dispatched qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "line_status",
+   "fieldtype": "Select",
+   "label": "Line Status",
+   "options": "Open\nPartially Fulfilled\nFulfilled\nCancelled\nOn Hold",
+   "description": "Line status",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Warehouse Order Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "allow_bulk_edit": 1,
+ "autoname": "hash"
+}

@@ -1,0 +1,115 @@
+{
+ "doctype": "DocType",
+ "name": "Logistics Billing Batch Line",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_section_1",
+  "logistics_job",
+  "charge_entry",
+  "charge_line_id",
+  "layout_column_1_2",
+  "status",
+  "customer",
+  "layout_section_2",
+  "amount",
+  "layout_column_2_2",
+  "currency",
+  "line_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "logistics_job",
+   "label": "Logistics Job",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Logistics Job",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "charge_entry",
+   "label": "Charge Entry",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Logistics Charge Entry",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "charge_line_id",
+   "label": "Charge Line ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "description": "Specific charge line from the charge entry",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Pending\nInvoiced\nError\nSkipped",
+   "default": "Pending",
+   "in_list_view": 1,
+   "columns": 2,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Customer",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Amount"
+  },
+  {
+   "fieldname": "amount",
+   "label": "Amount",
+   "fieldtype": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Currency"
+  },
+  {
+   "fieldname": "line_id",
+   "label": "Line ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "default": "__auto__"
+  }
+ ],
+ "permissions": [],
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

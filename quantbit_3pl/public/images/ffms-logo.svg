@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="q3pl_bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#q3pl_bg)"/>
+  <!-- Isometric 3PL logistics cube -->
+  <path d="M32 13L49 22.5V41.5L32 51L15 41.5V22.5L32 13Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 13V32M32 32L49 22.5M32 32L15 22.5M32 32V51" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Accent nodes -->
+  <circle cx="32" cy="32" r="3.2" fill="#38BDF8"/>
+  <circle cx="32" cy="13" r="2.2" fill="#FFFFFF"/>
+  <circle cx="49" cy="22.5" r="2.2" fill="#FFFFFF"/>
+  <circle cx="15" cy="22.5" r="2.2" fill="#FFFFFF"/>
+</svg>

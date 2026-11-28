@@ -1,0 +1,155 @@
+{
+ "doctype": "DocType",
+ "name": "Logistics Container Type",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_section_1",
+  "container_type_code",
+  "container_type_name",
+  "layout_column_1_2",
+  "active",
+  "layout_section_2",
+  "container_category",
+  "layout_column_2_2",
+  "size_ft",
+  "layout_section_3",
+  "tare_weight_kg",
+  "internal_volume_cbm",
+  "layout_column_3_2",
+  "max_gross_weight_kg"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "container_type_code",
+   "label": "Container Type Code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1,
+   "bold": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "container_type_name",
+   "label": "Container Type Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Classification"
+  },
+  {
+   "fieldname": "container_category",
+   "label": "Container Category",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Dry General Purpose\nHigh Cube\nReefer\nOpen Top\nFlat Rack\nTank\nBulk\nPlatform\nOther",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "size_ft",
+   "label": "Size Ft",
+   "fieldtype": "Int",
+   "reqd": 1,
+   "description": "Length of the container in feet (20, 40, 45, etc.)"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Capacity"
+  },
+  {
+   "fieldname": "tare_weight_kg",
+   "label": "Tare Weight Kg",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "internal_volume_cbm",
+   "label": "Internal Volume CBM",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_gross_weight_kg",
+   "label": "Max Gross Weight Kg",
+   "fieldtype": "Float"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Logistics Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  },
+  {
+   "role": "Logistics User",
+   "read": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  }
+ ],
+ "custom": 0,
+ "allow_import": 1,
+ "title_field": "container_type_name",
+ "show_title_field_in_link": 1,
+ "show_preview_popup": 1,
+ "sort_field": "container_type_code",
+ "sort_order": "ASC",
+ "track_changes": 1,
+ "autoname": "field:container_type_code",
+ "naming_rule": "By fieldname",
+ "quick_entry": 1,
+ "search_fields": "container_type_code, container_type_name"
+}

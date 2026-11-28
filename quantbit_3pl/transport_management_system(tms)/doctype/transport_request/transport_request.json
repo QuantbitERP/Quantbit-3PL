@@ -1,0 +1,821 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Request",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_tab_1",
+  "layout_section_1",
+  "naming_series",
+  "request_date",
+  "customer",
+  "service_profile",
+  "layout_column_1_2",
+  "request_stage",
+  "company",
+  "logistics_job",
+  "route",
+  "layout_section_2",
+  "customer_reference",
+  "customer_purchase_order",
+  "external_reference",
+  "layout_column_2_2",
+  "requesting_module",
+  "source_doctype",
+  "source_document",
+  "source_line_key",
+  "layout_section_3",
+  "requested_pickup_from",
+  "requested_delivery_from",
+  "priority",
+  "layout_column_3_2",
+  "requested_pickup_to",
+  "requested_delivery_to",
+  "layout_section_4",
+  "required_vehicle_type",
+  "number_of_vehicles",
+  "layout_column_4_2",
+  "transporter_preference",
+  "layout_section_5",
+  "segment",
+  "branch",
+  "layout_column_5_2",
+  "billing_party",
+  "transport_mode",
+  "layout_tab_2",
+  "layout_section_6",
+  "cargo_class",
+  "commodity_group",
+  "temperature_class",
+  "layout_column_6_2",
+  "dangerous_goods_classification",
+  "un_number",
+  "high_value_cargo",
+  "declared_value",
+  "layout_section_7",
+  "container_type",
+  "number_of_containers",
+  "layout_column_7_2",
+  "container_number",
+  "layout_section_8",
+  "items",
+  "layout_section_9",
+  "total_packages",
+  "total_gross_weight",
+  "total_volume",
+  "layout_column_9_2",
+  "total_pallets",
+  "chargeable_weight",
+  "layout_tab_3",
+  "layout_section_10",
+  "stops",
+  "layout_section_11",
+  "appointment_required",
+  "pod_required",
+  "layout_column_11_2",
+  "transit_permit_number",
+  "transit_permit_valid_to",
+  "layout_section_12",
+  "special_instructions",
+  "layout_tab_4",
+  "layout_section_13",
+  "operational_status",
+  "billing_status",
+  "amended_from",
+  "workflow_state",
+  "layout_column_13_2",
+  "transport_jobs_created",
+  "cancellation_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_1",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "naming_series",
+   "label": "Naming Series",
+   "fieldtype": "Select",
+   "options": "TREQ-.YYYY.-.#####",
+   "reqd": 1,
+   "default": "TREQ-.YYYY.-.#####",
+   "no_copy": 1,
+   "print_hide": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "request_date",
+   "label": "Request Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "reqd": 1,
+   "fetch_from": "logistics_job.customer",
+   "fetch_if_empty": 1,
+   "read_only_depends_on": "eval:doc.logistics_job",
+   "bold": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "service_profile",
+   "label": "Service Profile",
+   "fieldtype": "Link",
+   "options": "Transport Service Profile",
+   "reqd": 1,
+   "fetch_from": "customer.tms_default_service_profile",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "request_stage",
+   "label": "Request Stage",
+   "fieldtype": "Select",
+   "options": "Order\nEnquiry",
+   "reqd": 1,
+   "default": "Order",
+   "search_index": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "fetch_from": "logistics_job.company",
+   "fetch_if_empty": 1,
+   "read_only_depends_on": "eval:doc.logistics_job",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "logistics_job",
+   "label": "Logistics Job",
+   "fieldtype": "Link",
+   "options": "Logistics Job",
+   "mandatory_depends_on": "eval:doc.request_stage=='Order' && doc.docstatus==1",
+   "description": "Auto-created on submit when blank",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "route",
+   "label": "Route",
+   "fieldtype": "Link",
+   "options": "Transport Route",
+   "fetch_from": "customer.tms_default_route",
+   "fetch_if_empty": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "References"
+  },
+  {
+   "fieldname": "customer_reference",
+   "label": "Customer Reference",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "customer_purchase_order",
+   "label": "Customer Purchase Order",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "external_reference",
+   "label": "External Reference",
+   "fieldtype": "Data",
+   "description": "Customer's order number; unique per customer",
+   "search_index": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "requesting_module",
+   "label": "Requesting Module",
+   "fieldtype": "Select",
+   "options": "Manual\nCustomer Portal\nAPI\nFFMS\nCFS\nWMS",
+   "reqd": 1,
+   "default": "Manual"
+  },
+  {
+   "fieldname": "source_doctype",
+   "label": "Source Doctype",
+   "fieldtype": "Link",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "source_document",
+   "label": "Source Document",
+   "fieldtype": "Dynamic Link",
+   "options": "source_doctype",
+   "depends_on": "eval:doc.source_doctype"
+  },
+  {
+   "fieldname": "source_line_key",
+   "label": "Source Line Key",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Schedule"
+  },
+  {
+   "fieldname": "requested_pickup_from",
+   "label": "Requested Pickup From",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "requested_delivery_from",
+   "label": "Requested Delivery From",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "priority",
+   "label": "Priority",
+   "fieldtype": "Select",
+   "options": "Normal\nUrgent\nCritical",
+   "default": "Normal",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "requested_pickup_to",
+   "label": "Requested Pickup To",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "requested_delivery_to",
+   "label": "Requested Delivery To",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Vehicle"
+  },
+  {
+   "fieldname": "required_vehicle_type",
+   "label": "Required Vehicle Type",
+   "fieldtype": "Link",
+   "options": "Transport Vehicle Type"
+  },
+  {
+   "fieldname": "number_of_vehicles",
+   "label": "Number Of Vehicles",
+   "fieldtype": "Int",
+   "default": "1"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transporter_preference",
+   "label": "Transporter Preference",
+   "fieldtype": "Link",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Accounting",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.segment || doc.billing_party"
+  },
+  {
+   "fieldname": "segment",
+   "label": "Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment",
+   "fetch_from": "logistics_job.segment",
+   "fetch_if_empty": 1,
+   "read_only_depends_on": "eval:doc.logistics_job"
+  },
+  {
+   "fieldname": "branch",
+   "label": "Branch",
+   "fieldtype": "Link",
+   "options": "Branch",
+   "fetch_from": "logistics_job.branch",
+   "fetch_if_empty": 1,
+   "read_only_depends_on": "eval:doc.logistics_job"
+  },
+  {
+   "fieldname": "layout_column_5_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billing_party",
+   "label": "Billing Party",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "fetch_from": "customer.tms_billing_party",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "transport_mode",
+   "label": "Transport Mode",
+   "fieldtype": "Link",
+   "options": "Logistics Transport Mode",
+   "fetch_from": "service_profile.transport_mode",
+   "fetch_if_empty": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "layout_tab_2",
+   "label": "Cargo",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Classification"
+  },
+  {
+   "fieldname": "cargo_class",
+   "label": "Cargo Class",
+   "fieldtype": "Link",
+   "options": "Logistics Cargo Class"
+  },
+  {
+   "fieldname": "commodity_group",
+   "label": "Commodity Group",
+   "fieldtype": "Link",
+   "options": "Logistics Commodity Group"
+  },
+  {
+   "fieldname": "temperature_class",
+   "label": "Temperature Class",
+   "fieldtype": "Link",
+   "options": "Temperature Class"
+  },
+  {
+   "fieldname": "layout_column_6_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dangerous_goods_classification",
+   "label": "Dangerous Goods Classification",
+   "fieldtype": "Link",
+   "options": "Dangerous Goods Classification"
+  },
+  {
+   "fieldname": "un_number",
+   "label": "UN Number",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.dangerous_goods_classification",
+   "mandatory_depends_on": "eval:doc.dangerous_goods_classification"
+  },
+  {
+   "fieldname": "high_value_cargo",
+   "label": "High Value Cargo",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "declared_value",
+   "label": "Declared Value",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "fieldtype": "Section Break",
+   "label": "Container",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.container_type || doc.container_number"
+  },
+  {
+   "fieldname": "container_type",
+   "label": "Container Type",
+   "fieldtype": "Link",
+   "options": "Logistics Container Type"
+  },
+  {
+   "fieldname": "number_of_containers",
+   "label": "Number Of Containers",
+   "fieldtype": "Int"
+  },
+  {
+   "fieldname": "layout_column_7_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "container_number",
+   "label": "Container Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_8",
+   "fieldtype": "Section Break",
+   "label": "Items"
+  },
+  {
+   "fieldname": "items",
+   "label": "Items",
+   "fieldtype": "Table",
+   "options": "Transport Request Item"
+  },
+  {
+   "fieldname": "layout_section_9",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "total_packages",
+   "label": "Total Packages",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_gross_weight",
+   "label": "Total Gross Weight",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_volume",
+   "label": "Total Volume",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_column_9_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_pallets",
+   "label": "Total Pallets",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "chargeable_weight",
+   "label": "Chargeable Weight",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_tab_3",
+   "label": "Stops",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_10",
+   "fieldtype": "Section Break",
+   "label": "Stops"
+  },
+  {
+   "fieldname": "stops",
+   "label": "Stops",
+   "fieldtype": "Table",
+   "options": "Transport Request Stop",
+   "reqd": 1
+  },
+  {
+   "fieldname": "layout_section_11",
+   "fieldtype": "Section Break",
+   "label": "Delivery Terms"
+  },
+  {
+   "fieldname": "appointment_required",
+   "label": "Appointment Required",
+   "fieldtype": "Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pod_required",
+   "label": "POD Required",
+   "fieldtype": "Check",
+   "fetch_from": "customer.tms_pod_required",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "layout_column_11_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transit_permit_number",
+   "label": "Transit Permit Number",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.__permit_required || doc.transit_permit_number"
+  },
+  {
+   "fieldname": "transit_permit_valid_to",
+   "label": "Transit Permit Valid To",
+   "fieldtype": "Datetime",
+   "depends_on": "eval:doc.transit_permit_number",
+   "mandatory_depends_on": "eval:doc.transit_permit_number"
+  },
+  {
+   "fieldname": "layout_section_12",
+   "fieldtype": "Section Break",
+   "label": "Instructions"
+  },
+  {
+   "fieldname": "special_instructions",
+   "label": "Special Instructions",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "layout_tab_4",
+   "label": "Status",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_13",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "operational_status",
+   "label": "Operational Status",
+   "fieldtype": "Select",
+   "options": "Draft\nEnquiry\nCredit Hold\nRate Pending\nConfirmed\nPlanned\nIn Progress\nCompleted\nCancelled",
+   "read_only": 1,
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "billing_status",
+   "label": "Billing Status",
+   "fieldtype": "Select",
+   "options": "Not Billed\nPartly Billed\nBilled",
+   "read_only": 1,
+   "default": "Not Billed",
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "Amended From",
+   "fieldtype": "Link",
+   "options": "Transport Request",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "workflow_state",
+   "label": "Workflow State",
+   "fieldtype": "Link",
+   "options": "Workflow State",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1,
+   "in_list_view": 0,
+   "in_standard_filter": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "layout_column_13_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transport_jobs_created",
+   "label": "Transport Jobs Created",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cancellation_reason",
+   "label": "Cancellation Reason",
+   "fieldtype": "Small Text",
+   "read_only_depends_on": "eval:doc.docstatus==1 && doc.operational_status!='Cancelled'",
+   "depends_on": "eval:doc.operational_status=='Cancelled' || doc.cancellation_reason",
+   "mandatory_depends_on": "eval:doc.operational_status=='Cancelled'",
+   "allow_on_submit": 1
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "title_field": "customer",
+ "show_title_field_in_link": 0,
+ "search_fields": "customer,external_reference,customer_reference,route",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "is_submittable": 1,
+ "permissions": [
+  {
+   "role": "Transport Request User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Transport Planner",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "TMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Transport Dispatcher",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Finance Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "doctype": "DocType",
+ "name": "Logistics Settings",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_section_1",
+  "company",
+  "default_location",
+  "layout_column_1_2",
+  "active",
+  "layout_section_2",
+  "default_segment",
+  "default_billing_profile",
+  "layout_section_3",
+  "enable_milestone_tracking",
+  "enable_document_gate",
+  "enable_integration_logging",
+  "layout_column_3_2",
+  "charge_immutability_enabled",
+  "accrual_enabled",
+  "require_job_for_transactions"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Company",
+   "unique": 1,
+   "set_only_once": 1,
+   "bold": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "default_location",
+   "label": "Default Location",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Logistics Location",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Defaults"
+  },
+  {
+   "fieldname": "default_segment",
+   "label": "Default Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "default_billing_profile",
+   "label": "Default Billing Profile",
+   "fieldtype": "Link",
+   "options": "Logistics Billing Profile"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "fieldname": "enable_milestone_tracking",
+   "label": "Enable Milestone Tracking",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "enable_document_gate",
+   "label": "Enable Document Gate",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "enable_integration_logging",
+   "label": "Enable Integration Logging",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "charge_immutability_enabled",
+   "label": "Charge Immutability Enabled",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "accrual_enabled",
+   "label": "Accrual Enabled",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "require_job_for_transactions",
+   "label": "Require Job For Transactions",
+   "fieldtype": "Check",
+   "default": "0"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Logistics Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  },
+  {
+   "role": "Logistics User",
+   "read": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  }
+ ],
+ "custom": 0,
+ "allow_import": 1,
+ "title_field": "company",
+ "show_title_field_in_link": 1,
+ "show_preview_popup": 1,
+ "sort_field": "creation",
+ "sort_order": "ASC",
+ "track_changes": 1,
+ "autoname": "field:company",
+ "naming_rule": "By fieldname",
+ "quick_entry": 1,
+ "search_fields": "company"
+}

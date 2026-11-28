@@ -1,0 +1,160 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Request Item",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_section_1",
+  "item",
+  "item_description",
+  "package_uom",
+  "number_of_packages",
+  "layout_column_1_2",
+  "quantity",
+  "uom",
+  "pallet_quantity",
+  "layout_section_2",
+  "gross_weight",
+  "net_weight",
+  "layout_column_2_2",
+  "volume",
+  "layout_section_3",
+  "dangerous_goods_classification",
+  "customer_line_reference",
+  "request_line_id",
+  "layout_column_3_2",
+  "pickup_stop_id",
+  "delivery_stop_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "item",
+   "label": "Item",
+   "fieldtype": "Link",
+   "options": "Item"
+  },
+  {
+   "fieldname": "item_description",
+   "label": "Item Description",
+   "fieldtype": "Data",
+   "fetch_from": "item.item_name",
+   "fetch_if_empty": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "package_uom",
+   "label": "Package UOM",
+   "fieldtype": "Link",
+   "options": "UOM",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "number_of_packages",
+   "label": "Number Of Packages",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quantity",
+   "label": "Quantity",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "uom",
+   "label": "UOM",
+   "fieldtype": "Link",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "pallet_quantity",
+   "label": "Pallet Quantity",
+   "fieldtype": "Int"
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Weight and Volume"
+  },
+  {
+   "fieldname": "gross_weight",
+   "label": "Gross Weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "net_weight",
+   "label": "Net Weight",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "volume",
+   "label": "Volume",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Handling",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.dangerous_goods_classification || doc.pickup_stop_id || doc.delivery_stop_id"
+  },
+  {
+   "fieldname": "dangerous_goods_classification",
+   "label": "Dangerous Goods Classification",
+   "fieldtype": "Link",
+   "options": "Dangerous Goods Classification"
+  },
+  {
+   "fieldname": "customer_line_reference",
+   "label": "Customer Line Reference",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "request_line_id",
+   "label": "Request Line ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pickup_stop_id",
+   "label": "Pickup Stop ID",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "delivery_stop_id",
+   "label": "Delivery Stop ID",
+   "fieldtype": "Data"
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1
+}

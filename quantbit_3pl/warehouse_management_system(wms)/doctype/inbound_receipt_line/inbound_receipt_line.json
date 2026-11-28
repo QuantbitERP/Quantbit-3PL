@@ -1,0 +1,341 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "receipt_line_id",
+  "asn_item_id",
+  "warehouse_order_line_id",
+  "item",
+  "column_break_1",
+  "barcode_scanned",
+  "uom",
+  "expected_qty",
+  "column_break_2",
+  "received_qty",
+  "damaged_qty",
+  "rejected_qty",
+  "column_break_3",
+  "stock_qty",
+  "variance_status",
+  "variance_reason",
+  "section_break_2",
+  "batch_no",
+  "manufacturing_date",
+  "expiry_date",
+  "remaining_shelf_life_days",
+  "serial_and_batch_bundle",
+  "column_break_4",
+  "handling_unit",
+  "gross_weight",
+  "net_weight",
+  "volume",
+  "unit_value",
+  "column_break_5",
+  "currency",
+  "country_of_origin",
+  "target_bin",
+  "inventory_status",
+  "condition",
+  "column_break_6",
+  "damage_status",
+  "qc_required",
+  "quality_inspection",
+  "warehouse_task",
+  "line_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Item & Quantities"
+  },
+  {
+   "fieldname": "receipt_line_id",
+   "fieldtype": "Data",
+   "label": "Receipt Line ID",
+   "reqd": 1,
+   "description": "Immutable receipt line ID"
+  },
+  {
+   "fieldname": "asn_item_id",
+   "fieldtype": "Data",
+   "label": "ASN Item ID",
+   "description": "ASN item ID"
+  },
+  {
+   "fieldname": "warehouse_order_line_id",
+   "fieldtype": "Data",
+   "label": "Warehouse Order Line ID",
+   "description": "Warehouse order line ID"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "description": "Item",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "barcode_scanned",
+   "fieldtype": "Data",
+   "label": "Barcode Scanned",
+   "description": "Barcode scanned"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1,
+   "description": "UOM",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "expected_qty",
+   "fieldtype": "Float",
+   "label": "Expected Qty",
+   "description": "Expected qty",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "received_qty",
+   "fieldtype": "Float",
+   "label": "Received Qty",
+   "reqd": 1,
+   "description": "Received qty",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "damaged_qty",
+   "fieldtype": "Float",
+   "label": "Damaged Qty",
+   "description": "Damaged qty"
+  },
+  {
+   "fieldname": "rejected_qty",
+   "fieldtype": "Float",
+   "label": "Rejected Qty",
+   "description": "Returns"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stock_qty",
+   "fieldtype": "Float",
+   "label": "Stock Qty",
+   "description": "Stock qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "variance_status",
+   "fieldtype": "Select",
+   "label": "Variance Status",
+   "options": "On Target\nExcess\nShort",
+   "description": "Variance status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "variance_reason",
+   "fieldtype": "Link",
+   "label": "Variance Reason",
+   "options": "Logistics Exception Type",
+   "description": "When not on target"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Batch, HU, Staging & QC"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch No",
+   "options": "Batch",
+   "description": "Mandatory for batch items"
+  },
+  {
+   "fieldname": "manufacturing_date",
+   "fieldtype": "Date",
+   "label": "Manufacturing Date",
+   "description": "Written to Batch"
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date",
+   "description": "Written to Batch"
+  },
+  {
+   "fieldname": "remaining_shelf_life_days",
+   "fieldtype": "Int",
+   "label": "Remaining Shelf Life Days",
+   "description": "Remaining shelf life",
+   "read_only": 1
+  },
+  {
+   "fieldname": "serial_and_batch_bundle",
+   "fieldtype": "Link",
+   "label": "Serial And Batch Bundle",
+   "options": "Serial and Batch Bundle",
+   "description": "Serial items"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "handling_unit",
+   "fieldtype": "Link",
+   "label": "Handling Unit",
+   "options": "WMS Handling Unit",
+   "description": "When item wms_hu_required"
+  },
+  {
+   "fieldname": "gross_weight",
+   "fieldtype": "Float",
+   "label": "Gross Weight",
+   "description": "Gross weight"
+  },
+  {
+   "fieldname": "net_weight",
+   "fieldtype": "Float",
+   "label": "Net Weight",
+   "description": "Net weight"
+  },
+  {
+   "fieldname": "volume",
+   "fieldtype": "Float",
+   "label": "Volume",
+   "description": "Volume"
+  },
+  {
+   "fieldname": "unit_value",
+   "fieldtype": "Currency",
+   "label": "Unit Value",
+   "description": "Unit value"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "description": "Currency"
+  },
+  {
+   "fieldname": "country_of_origin",
+   "fieldtype": "Link",
+   "label": "Country Of Origin",
+   "options": "Country",
+   "description": "Country of origin"
+  },
+  {
+   "fieldname": "target_bin",
+   "fieldtype": "Link",
+   "label": "Target Bin",
+   "options": "Warehouse",
+   "reqd": 1,
+   "description": "Stage bin, or putaway bin in Direct mode",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "inventory_status",
+   "fieldtype": "Link",
+   "label": "Inventory Status",
+   "options": "WMS Inventory Status",
+   "reqd": 1,
+   "description": "Default from Settings/Item"
+  },
+  {
+   "fieldname": "condition",
+   "fieldtype": "Select",
+   "label": "Condition",
+   "options": "Good\nDamaged\nDefective\nExpired\nWrong Item\nSealed\nOpened",
+   "description": "Return condition"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "damage_status",
+   "fieldtype": "Select",
+   "label": "Damage Status",
+   "options": "No Damage\nMinor Damage\nMajor Damage\nTotal Loss",
+   "description": "Damage"
+  },
+  {
+   "fieldname": "qc_required",
+   "fieldtype": "Check",
+   "label": "QC Required",
+   "description": "QC required",
+   "fetch_from": "item.inspection_required_before_delivery",
+   "default": "0"
+  },
+  {
+   "fieldname": "quality_inspection",
+   "fieldtype": "Link",
+   "label": "Quality Inspection",
+   "options": "Quality Inspection",
+   "description": "Quality Inspection",
+   "read_only": 1
+  },
+  {
+   "fieldname": "warehouse_task",
+   "fieldtype": "Link",
+   "label": "Warehouse Task",
+   "options": "WMS Warehouse Task",
+   "description": "Putaway",
+   "read_only": 1
+  },
+  {
+   "fieldname": "line_status",
+   "fieldtype": "Select",
+   "label": "Line Status",
+   "options": "Open\nReceived\nQC Pending\nPutaway Pending\nCompleted\nCancelled",
+   "description": "Line status",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "Inbound Receipt Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "allow_bulk_edit": 1,
+ "autoname": "hash"
+}

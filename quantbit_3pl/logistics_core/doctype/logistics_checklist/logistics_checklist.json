@@ -1,0 +1,225 @@
+{
+ "doctype": "DocType",
+ "name": "Logistics Checklist",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_tab_details",
+  "layout_section_1",
+  "checklist_number",
+  "checklist_template",
+  "logistics_job",
+  "layout_column_1_2",
+  "status",
+  "completed",
+  "layout_section_2",
+  "items",
+  "layout_tab_context",
+  "layout_section_3",
+  "reference_doctype",
+  "reference_document",
+  "layout_column_3_2",
+  "segment",
+  "stage",
+  "layout_section_4",
+  "completed_by",
+  "layout_column_4_2",
+  "completed_at",
+  "layout_section_5",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_details",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "checklist_number",
+   "label": "Checklist Number",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "mandatory_depends_on": "eval:!!doc.checklist_number",
+   "bold": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "checklist_template",
+   "label": "Checklist Template",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Logistics Checklist Template",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "logistics_job",
+   "label": "Logistics Job",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Logistics Job",
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Pending\nIn Progress\nCompleted\nOverridden",
+   "default": "Pending",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "completed",
+   "label": "Completed",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Checklist"
+  },
+  {
+   "fieldname": "items",
+   "label": "Items",
+   "fieldtype": "Table",
+   "reqd": 1,
+   "options": "Logistics Checklist Item"
+  },
+  {
+   "fieldname": "layout_tab_context",
+   "label": "Context",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Reference"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "label": "Reference Doctype",
+   "fieldtype": "Link",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_document",
+   "label": "Reference Document",
+   "fieldtype": "Dynamic Link",
+   "options": "reference_doctype",
+   "depends_on": "reference_doctype"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "segment",
+   "label": "Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment",
+   "fetch_from": "logistics_job.segment",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "stage",
+   "label": "Stage",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Completion"
+  },
+  {
+   "fieldname": "completed_by",
+   "label": "Completed By",
+   "fieldtype": "Link",
+   "options": "User",
+   "depends_on": "completed",
+   "read_only_depends_on": "completed"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "completed_at",
+   "label": "Completed At",
+   "fieldtype": "Datetime",
+   "depends_on": "completed",
+   "read_only_depends_on": "completed"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Logistics Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  },
+  {
+   "role": "Logistics User",
+   "read": 1,
+   "create": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  }
+ ],
+ "custom": 0,
+ "allow_import": 1,
+ "title_field": "checklist_number",
+ "show_title_field_in_link": 1,
+ "show_preview_popup": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "autoname": "LCL-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "search_fields": "checklist_number"
+}

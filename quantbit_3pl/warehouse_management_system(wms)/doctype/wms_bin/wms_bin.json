@@ -1,0 +1,698 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "bin_code",
+  "bin_name",
+  "facility",
+  "warehouse",
+  "column_break_1",
+  "zone",
+  "aisle",
+  "bay",
+  "column_break_2",
+  "rack",
+  "level",
+  "side",
+  "column_break_3",
+  "depth_position",
+  "sequence",
+  "check_digit",
+  "section_break_2",
+  "storage_type",
+  "bin_type",
+  "bin_subtype",
+  "column_break_4",
+  "inventory_status",
+  "customer",
+  "abc_class",
+  "column_break_5",
+  "bin_status",
+  "blocked",
+  "column_break_6",
+  "block_reason",
+  "active",
+  "section_break_3",
+  "putaway_allowed",
+  "picking_allowed",
+  "replenishment_allowed",
+  "column_break_7",
+  "mixed_sku_allowed",
+  "mixed_lot_allowed",
+  "transfer_location",
+  "column_break_8",
+  "cross_dock_location",
+  "stage_in_location",
+  "stage_out_location",
+  "column_break_9",
+  "quarantine_location",
+  "damaged_location",
+  "section_break_4",
+  "length",
+  "width",
+  "height",
+  "dimension_uom",
+  "column_break_10",
+  "maximum_weight",
+  "weight_uom",
+  "maximum_volume",
+  "column_break_11",
+  "volume_uom",
+  "maximum_pallets",
+  "occupied_weight",
+  "column_break_12",
+  "occupied_volume",
+  "occupied_pallets",
+  "capacity_utilization_percentage",
+  "section_break_5",
+  "legacy_location_id",
+  "column_break_13",
+  "legacy_warehouse_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Bin Address & Hierarchy"
+  },
+  {
+   "fieldname": "bin_code",
+   "fieldtype": "Data",
+   "label": "Bin Code",
+   "reqd": 1,
+   "description": "Unique bin code within this facility and warehouse",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bin_name",
+   "fieldtype": "Data",
+   "label": "Bin Name",
+   "description": "Human-readable display name for this bin",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "facility",
+   "fieldtype": "Link",
+   "label": "Facility",
+   "options": "Logistics Facility",
+   "reqd": 1,
+   "description": "Facility this bin belongs to"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1,
+   "description": "ERPNext warehouse this bin is part of"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "label": "Zone",
+   "options": "WMS Zone",
+   "description": "Zone this bin is in",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "aisle",
+   "fieldtype": "Link",
+   "label": "Aisle",
+   "options": "WMS Aisle",
+   "description": "Aisle this bin is in"
+  },
+  {
+   "fieldname": "bay",
+   "fieldtype": "Link",
+   "label": "Bay",
+   "options": "WMS Bay",
+   "description": "Bay this bin is in"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rack",
+   "fieldtype": "Link",
+   "label": "Rack",
+   "options": "WMS Rack",
+   "description": "Rack this bin is on"
+  },
+  {
+   "fieldname": "level",
+   "fieldtype": "Link",
+   "label": "Level",
+   "options": "WMS Level",
+   "description": "Level this bin is on"
+  },
+  {
+   "fieldname": "side",
+   "fieldtype": "Data",
+   "label": "Side",
+   "description": "Side of the rack this bin is on"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "depth_position",
+   "fieldtype": "Data",
+   "label": "Depth Position",
+   "description": "Depth position for deep lane or drive-in rack bins"
+  },
+  {
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "label": "Sequence",
+   "description": "Picking sequence for this bin"
+  },
+  {
+   "fieldname": "check_digit",
+   "fieldtype": "Data",
+   "label": "Check Digit",
+   "description": "Barcode check digit for scan verification of this bin"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Classification & Status"
+  },
+  {
+   "fieldname": "storage_type",
+   "fieldtype": "Link",
+   "label": "Storage Type",
+   "options": "WMS Storage Type",
+   "description": "Storage type classification of this bin"
+  },
+  {
+   "fieldname": "bin_type",
+   "fieldtype": "Select",
+   "label": "Bin Type",
+   "options": "Storage\nReceiving\nQC\nPutaway Staging\nPicking\nPacking\nDispatch\nCross-Dock\nTransfer\nQuarantine\nDamaged\nReturn\nVirtual",
+   "description": "Operational type of this bin",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bin_subtype",
+   "fieldtype": "Select",
+   "label": "Bin Subtype",
+   "options": "Standard\nForward Pick\nReserve\nBulk\nPallet\nCarton\nPiece\nOther",
+   "description": "Operational sub-type"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "inventory_status",
+   "fieldtype": "Link",
+   "label": "Inventory Status",
+   "options": "WMS Inventory Status",
+   "description": "Default inventory status for goods in this bin"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "description": "Customer who exclusively owns this bin"
+  },
+  {
+   "fieldname": "abc_class",
+   "fieldtype": "Select",
+   "label": "ABC Class",
+   "options": "A\nB\nC",
+   "description": "ABC velocity class for slotting optimization"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bin_status",
+   "fieldtype": "Select",
+   "label": "Bin Status",
+   "options": "Available\nOccupied\nFull\nBlocked\nDamaged\nInactive",
+   "description": "Current operational status of this bin",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "blocked",
+   "fieldtype": "Check",
+   "label": "Blocked",
+   "description": "Whether this bin is blocked from all operations",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "block_reason",
+   "fieldtype": "Small Text",
+   "label": "Block Reason",
+   "description": "Reason this bin is blocked"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "reqd": 1,
+   "description": "Whether this bin is active for WMS operations",
+   "default": "1"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Operational Permissions"
+  },
+  {
+   "fieldname": "putaway_allowed",
+   "fieldtype": "Check",
+   "label": "Putaway Allowed",
+   "description": "Whether putaway operations are permitted in this bin",
+   "default": "0"
+  },
+  {
+   "fieldname": "picking_allowed",
+   "fieldtype": "Check",
+   "label": "Picking Allowed",
+   "description": "Whether picking operations are permitted from this bin",
+   "default": "0"
+  },
+  {
+   "fieldname": "replenishment_allowed",
+   "fieldtype": "Check",
+   "label": "Replenishment Allowed",
+   "description": "Whether replenishment into this bin is permitted",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mixed_sku_allowed",
+   "fieldtype": "Check",
+   "label": "Mixed SKU Allowed",
+   "description": "Whether multiple SKUs can be stored in this bin",
+   "default": "0"
+  },
+  {
+   "fieldname": "mixed_lot_allowed",
+   "fieldtype": "Check",
+   "label": "Mixed Lot Allowed",
+   "description": "Whether multiple lots can be stored in this bin",
+   "default": "0"
+  },
+  {
+   "fieldname": "transfer_location",
+   "fieldtype": "Check",
+   "label": "Transfer Location",
+   "description": "Whether this is a transfer staging location",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cross_dock_location",
+   "fieldtype": "Check",
+   "label": "Cross Dock Location",
+   "description": "Whether this bin is used for cross-docking",
+   "default": "0"
+  },
+  {
+   "fieldname": "stage_in_location",
+   "fieldtype": "Check",
+   "label": "Stage In Location",
+   "description": "Whether this is an inbound staging location",
+   "default": "0"
+  },
+  {
+   "fieldname": "stage_out_location",
+   "fieldtype": "Check",
+   "label": "Stage Out Location",
+   "description": "Whether this is an outbound staging location",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quarantine_location",
+   "fieldtype": "Check",
+   "label": "Quarantine Location",
+   "description": "Whether this is a quarantine holding location",
+   "default": "0"
+  },
+  {
+   "fieldname": "damaged_location",
+   "fieldtype": "Check",
+   "label": "Damaged Location",
+   "description": "Whether this is a damaged goods location",
+   "default": "0"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Dimensions, Capacity & Utilization"
+  },
+  {
+   "fieldname": "length",
+   "fieldtype": "Float",
+   "label": "Length",
+   "description": "Internal length of this bin"
+  },
+  {
+   "fieldname": "width",
+   "fieldtype": "Float",
+   "label": "Width",
+   "description": "Internal width of this bin"
+  },
+  {
+   "fieldname": "height",
+   "fieldtype": "Float",
+   "label": "Height",
+   "description": "Internal height of this bin"
+  },
+  {
+   "fieldname": "dimension_uom",
+   "fieldtype": "Link",
+   "label": "Dimension UOM",
+   "options": "UOM",
+   "description": "UOM for bin dimensions"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "maximum_weight",
+   "fieldtype": "Float",
+   "label": "Maximum Weight",
+   "description": "Maximum load weight for this bin in KG"
+  },
+  {
+   "fieldname": "weight_uom",
+   "fieldtype": "Link",
+   "label": "Weight UOM",
+   "options": "UOM",
+   "description": "UOM for maximum weight"
+  },
+  {
+   "fieldname": "maximum_volume",
+   "fieldtype": "Float",
+   "label": "Maximum Volume",
+   "description": "Maximum storage volume for this bin"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "volume_uom",
+   "fieldtype": "Link",
+   "label": "Volume UOM",
+   "options": "UOM",
+   "description": "UOM for maximum volume"
+  },
+  {
+   "fieldname": "maximum_pallets",
+   "fieldtype": "Int",
+   "label": "Maximum Pallets",
+   "description": "Maximum number of pallets this bin can hold"
+  },
+  {
+   "fieldname": "occupied_weight",
+   "fieldtype": "Float",
+   "label": "Occupied Weight",
+   "description": "Read-only current occupied weight in this bin",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "occupied_volume",
+   "fieldtype": "Float",
+   "label": "Occupied Volume",
+   "description": "Read-only current occupied volume in this bin",
+   "read_only": 1
+  },
+  {
+   "fieldname": "occupied_pallets",
+   "fieldtype": "Int",
+   "label": "Occupied Pallets",
+   "description": "Read-only current number of pallets in this bin",
+   "read_only": 1
+  },
+  {
+   "fieldname": "capacity_utilization_percentage",
+   "fieldtype": "Percent",
+   "label": "Capacity Utilization Percentage",
+   "description": "Read-only percentage of bin capacity currently utilized",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Legacy Reference",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "legacy_location_id",
+   "fieldtype": "Data",
+   "label": "Legacy Location ID",
+   "description": "Oracle location ID for migration reference"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "legacy_warehouse_id",
+   "fieldtype": "Data",
+   "label": "Legacy Warehouse ID",
+   "description": "Oracle warehouse ID for migration reference"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Bin",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Inbound Operator (RF)",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QC Inspector",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Picker / Packer (RF)",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Dispatch Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Inventory Controller",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Supervisor",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Warehouse Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 0,
+   "import": 0,
+   "share": 0,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "WMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0,
+   "report": 1,
+   "export": 1,
+   "import": 0,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "allow_import": 1,
+ "track_changes": 1,
+ "autoname": "field:bin_code",
+ "naming_rule": "By fieldname",
+ "title_field": "bin_name",
+ "show_title_field_in_link": 1
+}

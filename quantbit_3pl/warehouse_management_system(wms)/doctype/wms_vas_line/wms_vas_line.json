@@ -1,0 +1,202 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "vas_line_id",
+  "service_type",
+  "charge_code",
+  "operation_type",
+  "item",
+  "column_break_1",
+  "inventory_owner",
+  "lot_number",
+  "lpn",
+  "pallet_id",
+  "source_bin",
+  "column_break_2",
+  "target_bin",
+  "requested_quantity",
+  "completed_quantity",
+  "uom",
+  "column_break_3",
+  "start_datetime",
+  "completion_datetime",
+  "charge_event",
+  "line_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "VAS Operation Details"
+  },
+  {
+   "fieldname": "vas_line_id",
+   "fieldtype": "Data",
+   "label": "VAS Line ID",
+   "reqd": 1,
+   "description": "Immutable identifier for this VAS line"
+  },
+  {
+   "fieldname": "service_type",
+   "fieldtype": "Link",
+   "label": "Service Type",
+   "options": "Logistics Service Type",
+   "reqd": 1,
+   "description": "Type of value-added service for this line",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "charge_code",
+   "fieldtype": "Link",
+   "label": "Charge Code",
+   "options": "Item",
+   "description": "Charge code for billing this VAS line"
+  },
+  {
+   "fieldname": "operation_type",
+   "fieldtype": "Select",
+   "label": "Operation Type",
+   "options": "Kitting\nDe-kitting\nLabelling\nRelabelling\nRepacking\nPalletizing\nDe-palletizing\nShrink Wrapping\nQuality Sorting\nAssembly\nCustomization\nOther",
+   "reqd": 1,
+   "description": "Type of VAS operation",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "description": "Item on which the VAS is being performed",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "inventory_owner",
+   "fieldtype": "Link",
+   "label": "Inventory Owner",
+   "options": "WMS Inventory Owner Profile",
+   "description": "Inventory owner for this line"
+  },
+  {
+   "fieldname": "lot_number",
+   "fieldtype": "Data",
+   "label": "Lot Number",
+   "description": "Lot number of the item"
+  },
+  {
+   "fieldname": "lpn",
+   "fieldtype": "Data",
+   "label": "LPN",
+   "description": "LPN of the item"
+  },
+  {
+   "fieldname": "pallet_id",
+   "fieldtype": "Data",
+   "label": "Pallet ID",
+   "description": "Pallet ID of the item"
+  },
+  {
+   "fieldname": "source_bin",
+   "fieldtype": "Link",
+   "label": "Source Bin",
+   "options": "WMS Bin",
+   "description": "Bin from which items are taken"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "target_bin",
+   "fieldtype": "Link",
+   "label": "Target Bin",
+   "options": "WMS Bin",
+   "description": "Bin to which items are returned"
+  },
+  {
+   "fieldname": "requested_quantity",
+   "fieldtype": "Float",
+   "label": "Requested Quantity",
+   "reqd": 1,
+   "description": "Quantity of items to process",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "completed_quantity",
+   "fieldtype": "Float",
+   "label": "Completed Quantity",
+   "description": "Quantity completed",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1,
+   "description": "Unit of measure",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_datetime",
+   "fieldtype": "Datetime",
+   "label": "Start Datetime",
+   "description": "Actual start time"
+  },
+  {
+   "fieldname": "completion_datetime",
+   "fieldtype": "Datetime",
+   "label": "Completion Datetime",
+   "description": "Actual completion time"
+  },
+  {
+   "fieldname": "charge_event",
+   "fieldtype": "Link",
+   "label": "Charge Event",
+   "options": "WMS Charge Event",
+   "description": "Charge event generated for billing"
+  },
+  {
+   "fieldname": "line_status",
+   "fieldtype": "Select",
+   "label": "Line Status",
+   "options": "Pending\nIn Progress\nCompleted\nException\nCancelled",
+   "description": "Status of this VAS line",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS VAS Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "allow_bulk_edit": 1,
+ "autoname": "hash"
+}

@@ -1,0 +1,787 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Trip",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_tab_1",
+  "layout_section_1",
+  "naming_series",
+  "trip_date",
+  "trip_type",
+  "transporter",
+  "layout_column_1_2",
+  "company",
+  "branch",
+  "facility",
+  "segment",
+  "layout_section_2",
+  "vehicle",
+  "vehicle_type",
+  "trailer",
+  "layout_column_2_2",
+  "driver",
+  "assistant_driver",
+  "layout_section_3",
+  "route",
+  "origin",
+  "planned_start",
+  "planned_distance",
+  "layout_column_3_2",
+  "destination",
+  "distance_uom",
+  "planned_end",
+  "layout_section_4",
+  "telematics_tracking_enabled",
+  "layout_column_4_2",
+  "original_trip",
+  "interrupted_reason",
+  "layout_section_5",
+  "allocations",
+  "layout_tab_2",
+  "layout_section_6",
+  "stops",
+  "layout_tab_3",
+  "layout_section_7",
+  "odometer_start",
+  "odometer_end",
+  "fuel_start_quantity",
+  "fuel_end_quantity",
+  "layout_column_7_2",
+  "fuel_uom",
+  "actual_start",
+  "actual_end",
+  "layout_section_8",
+  "expenses",
+  "layout_tab_4",
+  "layout_section_9",
+  "trip_status",
+  "document_gate_status",
+  "vehicle_document_status",
+  "driver_document_status",
+  "layout_column_9_2",
+  "pod_completeness_status",
+  "cost_allocation_status",
+  "settlement_status",
+  "capacity_utilisation_percent",
+  "layout_section_10",
+  "allocated_weight",
+  "allocated_volume",
+  "actual_distance",
+  "layout_column_10_2",
+  "fuel_purchased",
+  "fuel_consumed",
+  "last_position_at",
+  "layout_section_11",
+  "pre_trip_checklist",
+  "post_trip_checklist",
+  "transporter_trip_order",
+  "amended_from",
+  "layout_column_11_2",
+  "trip_settlement",
+  "recovery_trip"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_1",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "naming_series",
+   "label": "Naming Series",
+   "fieldtype": "Select",
+   "options": "TTRP-.YYYY.-.#####",
+   "reqd": 1,
+   "default": "TTRP-.YYYY.-.#####",
+   "no_copy": 1,
+   "print_hide": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "trip_date",
+   "label": "Trip Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "trip_type",
+   "label": "Trip Type",
+   "fieldtype": "Select",
+   "options": "Own Fleet\nSubcontracted\nMarket Hire",
+   "reqd": 1,
+   "default": "Own Fleet",
+   "search_index": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "transporter",
+   "label": "Transporter",
+   "fieldtype": "Link",
+   "options": "Supplier",
+   "depends_on": "eval:doc.trip_type!='Own Fleet'",
+   "mandatory_depends_on": "eval:doc.trip_type!='Own Fleet'"
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "search_index": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "branch",
+   "label": "Branch",
+   "fieldtype": "Link",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "facility",
+   "label": "Facility",
+   "fieldtype": "Link",
+   "options": "Logistics Facility"
+  },
+  {
+   "fieldname": "segment",
+   "label": "Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment"
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Vehicle"
+  },
+  {
+   "fieldname": "vehicle",
+   "label": "Vehicle",
+   "fieldtype": "Link",
+   "options": "Vehicle",
+   "reqd": 1,
+   "bold": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "vehicle_type",
+   "label": "Vehicle Type",
+   "fieldtype": "Link",
+   "options": "Transport Vehicle Type",
+   "reqd": 1,
+   "fetch_from": "vehicle.tms_vehicle_type",
+   "fetch_if_empty": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "trailer",
+   "label": "Trailer",
+   "fieldtype": "Link",
+   "options": "Vehicle"
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "driver",
+   "label": "Driver",
+   "fieldtype": "Link",
+   "options": "Driver",
+   "reqd": 1,
+   "fetch_from": "vehicle.tms_default_driver",
+   "fetch_if_empty": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "assistant_driver",
+   "label": "Assistant Driver",
+   "fieldtype": "Link",
+   "options": "Driver"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Plan"
+  },
+  {
+   "fieldname": "route",
+   "label": "Route",
+   "fieldtype": "Link",
+   "options": "Transport Route",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "origin",
+   "label": "Origin",
+   "fieldtype": "Link",
+   "options": "Logistics Location"
+  },
+  {
+   "fieldname": "planned_start",
+   "label": "Planned Start",
+   "fieldtype": "Datetime",
+   "reqd": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "planned_distance",
+   "label": "Planned Distance",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "destination",
+   "label": "Destination",
+   "fieldtype": "Link",
+   "options": "Logistics Location"
+  },
+  {
+   "fieldname": "distance_uom",
+   "label": "Distance UOM",
+   "fieldtype": "Link",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "planned_end",
+   "label": "Planned End",
+   "fieldtype": "Datetime",
+   "reqd": 1
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Tracking",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.telematics_tracking_enabled || doc.original_trip"
+  },
+  {
+   "fieldname": "telematics_tracking_enabled",
+   "label": "Telematics Tracking Enabled",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "original_trip",
+   "label": "Original Trip",
+   "fieldtype": "Link",
+   "options": "Transport Trip"
+  },
+  {
+   "fieldname": "interrupted_reason",
+   "label": "Interrupted Reason",
+   "fieldtype": "Small Text",
+   "depends_on": "eval:doc.trip_status=='Interrupted' || doc.interrupted_reason",
+   "mandatory_depends_on": "eval:doc.trip_status=='Interrupted'",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Jobs"
+  },
+  {
+   "fieldname": "allocations",
+   "label": "Allocations",
+   "fieldtype": "Table",
+   "options": "Transport Trip Allocation",
+   "reqd": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_tab_2",
+   "label": "Stops",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Stops"
+  },
+  {
+   "fieldname": "stops",
+   "label": "Stops",
+   "fieldtype": "Table",
+   "options": "Transport Trip Stop",
+   "reqd": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_tab_3",
+   "label": "Costs",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "fieldtype": "Section Break",
+   "label": "Odometer and Fuel"
+  },
+  {
+   "fieldname": "odometer_start",
+   "label": "Odometer Start",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "odometer_end",
+   "label": "Odometer End",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "fuel_start_quantity",
+   "label": "Fuel Start Quantity",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "fuel_end_quantity",
+   "label": "Fuel End Quantity",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "layout_column_7_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fuel_uom",
+   "label": "Fuel UOM",
+   "fieldtype": "Link",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "actual_start",
+   "label": "Actual Start",
+   "fieldtype": "Datetime",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "actual_end",
+   "label": "Actual End",
+   "fieldtype": "Datetime",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_section_8",
+   "fieldtype": "Section Break",
+   "label": "Expenses"
+  },
+  {
+   "fieldname": "expenses",
+   "label": "Expenses",
+   "fieldtype": "Table",
+   "options": "Transport Trip Expense",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "layout_tab_4",
+   "label": "Status",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_9",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "trip_status",
+   "label": "Trip Status",
+   "fieldtype": "Select",
+   "options": "Draft\nPlanned\nDispatched\nIn Transit\nInterrupted\nCompleted\nClosed\nCancelled",
+   "read_only": 1,
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "document_gate_status",
+   "label": "Document Gate Status",
+   "fieldtype": "Select",
+   "options": "Not Checked\nPassed\nFailed\nOverridden",
+   "read_only": 1,
+   "default": "Not Checked",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "vehicle_document_status",
+   "label": "Vehicle Document Status",
+   "fieldtype": "Select",
+   "options": "Valid\nExpiring\nExpired\nOverridden",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "driver_document_status",
+   "label": "Driver Document Status",
+   "fieldtype": "Select",
+   "options": "Valid\nExpiring\nExpired\nOverridden",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_column_9_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pod_completeness_status",
+   "label": "POD Completeness Status",
+   "fieldtype": "Select",
+   "options": "Pending\nPartial\nComplete",
+   "read_only": 1,
+   "default": "Pending",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cost_allocation_status",
+   "label": "Cost Allocation Status",
+   "fieldtype": "Select",
+   "options": "Pending\nAllocated\nPosted",
+   "read_only": 1,
+   "default": "Pending",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "settlement_status",
+   "label": "Settlement Status",
+   "fieldtype": "Select",
+   "options": "Not Required\nPending\nSettled",
+   "read_only": 1,
+   "default": "Not Required",
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "capacity_utilisation_percent",
+   "label": "Capacity Utilisation Percent",
+   "fieldtype": "Percent",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_section_10",
+   "fieldtype": "Section Break",
+   "label": "Load"
+  },
+  {
+   "fieldname": "allocated_weight",
+   "label": "Allocated Weight",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "allocated_volume",
+   "label": "Allocated Volume",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "actual_distance",
+   "label": "Actual Distance",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_column_10_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fuel_purchased",
+   "label": "Fuel Purchased",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "fuel_consumed",
+   "label": "Fuel Consumed",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "last_position_at",
+   "label": "Last Position At",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_section_11",
+   "fieldtype": "Section Break",
+   "label": "References"
+  },
+  {
+   "fieldname": "pre_trip_checklist",
+   "label": "Pre Trip Checklist",
+   "fieldtype": "Link",
+   "options": "Logistics Checklist",
+   "read_only": 1
+  },
+  {
+   "fieldname": "post_trip_checklist",
+   "label": "Post Trip Checklist",
+   "fieldtype": "Link",
+   "options": "Logistics Checklist",
+   "read_only": 1
+  },
+  {
+   "fieldname": "transporter_trip_order",
+   "label": "Transporter Trip Order",
+   "fieldtype": "Link",
+   "options": "Purchase Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "Amended From",
+   "fieldtype": "Link",
+   "options": "Transport Trip",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "layout_column_11_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "trip_settlement",
+   "label": "Trip Settlement",
+   "fieldtype": "Link",
+   "options": "Trip Settlement",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recovery_trip",
+   "label": "Recovery Trip",
+   "fieldtype": "Link",
+   "options": "Transport Trip",
+   "read_only": 1
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "title_field": "vehicle",
+ "show_title_field_in_link": 0,
+ "search_fields": "vehicle,driver,route,transporter",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "is_submittable": 1,
+ "permissions": [
+  {
+   "role": "Transport Dispatcher",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Transport Planner",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Operations User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Driver Portal User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "TMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Transport Request User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Finance Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

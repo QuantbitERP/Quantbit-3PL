@@ -1,0 +1,236 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "task_line_id",
+  "source_line_key",
+  "item",
+  "column_break_1",
+  "uom",
+  "qty",
+  "column_break_2",
+  "stock_qty",
+  "batch_no",
+  "column_break_3",
+  "serial_and_batch_bundle",
+  "handling_unit",
+  "section_break_2",
+  "from_bin",
+  "suggested_bin",
+  "actual_bin",
+  "column_break_4",
+  "rule_applied",
+  "from_status",
+  "to_status",
+  "column_break_5",
+  "scan_verified",
+  "completed_qty",
+  "column_break_6",
+  "exception_type",
+  "line_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Task Line Details"
+  },
+  {
+   "fieldname": "task_line_id",
+   "fieldtype": "Data",
+   "label": "Task Line ID",
+   "reqd": 1,
+   "description": "Immutable task line ID"
+  },
+  {
+   "fieldname": "source_line_key",
+   "fieldtype": "Data",
+   "label": "Source Line Key",
+   "description": "e.g. receipt_line_id"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "description": "Item",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1,
+   "description": "UOM",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "label": "Qty",
+   "reqd": 1,
+   "description": "Qty",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stock_qty",
+   "fieldtype": "Float",
+   "label": "Stock Qty",
+   "description": "Stock qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch No",
+   "options": "Batch",
+   "description": "Batch"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "serial_and_batch_bundle",
+   "fieldtype": "Link",
+   "label": "Serial And Batch Bundle",
+   "options": "Serial and Batch Bundle",
+   "description": "Serial and Batch Bundle"
+  },
+  {
+   "fieldname": "handling_unit",
+   "fieldtype": "Link",
+   "label": "Handling Unit",
+   "options": "WMS Handling Unit",
+   "description": "Handling Unit"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Bins, Status & Confirmation"
+  },
+  {
+   "fieldname": "from_bin",
+   "fieldtype": "Link",
+   "label": "From Bin",
+   "options": "Warehouse",
+   "reqd": 1,
+   "description": "From bin",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "suggested_bin",
+   "fieldtype": "Link",
+   "label": "Suggested Bin",
+   "options": "Warehouse",
+   "description": "Suggested bin",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "actual_bin",
+   "fieldtype": "Link",
+   "label": "Actual Bin",
+   "options": "Warehouse",
+   "description": "On confirm; re-checked if different",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rule_applied",
+   "fieldtype": "Data",
+   "label": "Rule Applied",
+   "description": "Rule and search step used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "from_status",
+   "fieldtype": "Link",
+   "label": "From Status",
+   "options": "WMS Inventory Status",
+   "description": "From status"
+  },
+  {
+   "fieldname": "to_status",
+   "fieldtype": "Link",
+   "label": "To Status",
+   "options": "WMS Inventory Status",
+   "description": "To status"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "scan_verified",
+   "fieldtype": "Check",
+   "label": "Scan Verified",
+   "description": "Bin check digit scanned",
+   "default": "0"
+  },
+  {
+   "fieldname": "completed_qty",
+   "fieldtype": "Float",
+   "label": "Completed Qty",
+   "description": "Completed qty"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exception_type",
+   "fieldtype": "Link",
+   "label": "Exception Type",
+   "options": "Logistics Exception Type",
+   "description": "Exception type"
+  },
+  {
+   "fieldname": "line_status",
+   "fieldtype": "Select",
+   "label": "Line Status",
+   "options": "Pending\nIn Progress\nCompleted\nException\nCancelled",
+   "description": "Line status",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Warehouse Task Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "allow_bulk_edit": 1,
+ "autoname": "hash"
+}

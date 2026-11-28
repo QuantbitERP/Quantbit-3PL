@@ -1,0 +1,130 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Cost Allocation Detail",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_section_1",
+  "transport_job",
+  "logistics_job",
+  "customer",
+  "layout_column_1_2",
+  "basis_quantity",
+  "allocation_percentage",
+  "allocated_amount",
+  "layout_section_2",
+  "segment",
+  "cost_center",
+  "allocation_line_id",
+  "layout_column_2_2",
+  "charge_entry"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "transport_job",
+   "label": "Transport Job",
+   "fieldtype": "Link",
+   "options": "Transport Job",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "logistics_job",
+   "label": "Logistics Job",
+   "fieldtype": "Link",
+   "options": "Logistics Job",
+   "fetch_from": "transport_job.logistics_job",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "fetch_from": "transport_job.customer",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "basis_quantity",
+   "label": "Basis Quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "allocation_percentage",
+   "label": "Allocation Percentage",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "allocated_amount",
+   "label": "Allocated Amount",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Accounting",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.charge_entry"
+  },
+  {
+   "fieldname": "segment",
+   "label": "Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment",
+   "fetch_from": "transport_job.segment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_center",
+   "label": "Cost Center",
+   "fieldtype": "Link",
+   "options": "Cost Center",
+   "fetch_from": "segment.cost_center",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allocation_line_id",
+   "label": "Allocation Line ID",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "charge_entry",
+   "label": "Charge Entry",
+   "fieldtype": "Link",
+   "options": "Logistics Charge Entry",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1
+}

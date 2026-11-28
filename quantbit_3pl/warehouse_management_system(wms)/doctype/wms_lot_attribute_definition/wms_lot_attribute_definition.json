@@ -1,0 +1,191 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "attribute_id",
+  "attribute_key",
+  "field_label",
+  "data_type",
+  "sequence",
+  "column_break_1",
+  "mandatory",
+  "unique_per_lot",
+  "options",
+  "default_value",
+  "column_break_2",
+  "validation_expression",
+  "minimum_value",
+  "maximum_value",
+  "expiry_relevant",
+  "column_break_3",
+  "billing_relevant",
+  "customer_visible",
+  "legacy_lot_field",
+  "active"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Attribute Definition"
+  },
+  {
+   "fieldname": "attribute_id",
+   "fieldtype": "Data",
+   "label": "Attribute ID",
+   "reqd": 1,
+   "description": "Immutable attribute ID"
+  },
+  {
+   "fieldname": "attribute_key",
+   "fieldtype": "Data",
+   "label": "Attribute Key",
+   "reqd": 1,
+   "description": "Technical key",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "field_label",
+   "fieldtype": "Data",
+   "label": "Field Label",
+   "reqd": 1,
+   "description": "Field label",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "data_type",
+   "fieldtype": "Select",
+   "label": "Data Type",
+   "options": "Data\nInteger\nFloat\nDate\nDatetime\nCheck\nSelect\nLink",
+   "reqd": 1,
+   "description": "Type",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "label": "Sequence",
+   "reqd": 1,
+   "description": "Sequence",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mandatory",
+   "fieldtype": "Check",
+   "label": "Mandatory",
+   "description": "Mandatory",
+   "in_list_view": 1,
+   "columns": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "unique_per_lot",
+   "fieldtype": "Check",
+   "label": "Unique Per Lot",
+   "description": "Unique per lot",
+   "default": "0"
+  },
+  {
+   "fieldname": "options",
+   "fieldtype": "Small Text",
+   "label": "Options",
+   "description": "Options for Select"
+  },
+  {
+   "fieldname": "default_value",
+   "fieldtype": "Data",
+   "label": "Default Value",
+   "description": "Default value"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "validation_expression",
+   "fieldtype": "Code",
+   "label": "Validation Expression",
+   "description": "Regex"
+  },
+  {
+   "fieldname": "minimum_value",
+   "fieldtype": "Float",
+   "label": "Minimum Value",
+   "description": "Min value"
+  },
+  {
+   "fieldname": "maximum_value",
+   "fieldtype": "Float",
+   "label": "Maximum Value",
+   "description": "Max value"
+  },
+  {
+   "fieldname": "expiry_relevant",
+   "fieldtype": "Check",
+   "label": "Expiry Relevant",
+   "description": "Expiry relevant",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billing_relevant",
+   "fieldtype": "Check",
+   "label": "Billing Relevant",
+   "description": "Billing relevant",
+   "default": "0"
+  },
+  {
+   "fieldname": "customer_visible",
+   "fieldtype": "Check",
+   "label": "Customer Visible",
+   "description": "Customer visible",
+   "default": "0"
+  },
+  {
+   "fieldname": "legacy_lot_field",
+   "fieldtype": "Select",
+   "label": "Legacy Lot Field",
+   "options": "LOT_01\nLOT_02\nLOT_03\nLOT_04\nLOT_05\nLOT_06\nLOT_07\nLOT_08\nLOT_09\nLOT_10",
+   "description": "Oracle field"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "reqd": 1,
+   "description": "Active",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "WMS Lot Attribute Definition",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "allow_bulk_edit": 1,
+ "autoname": "hash"
+}

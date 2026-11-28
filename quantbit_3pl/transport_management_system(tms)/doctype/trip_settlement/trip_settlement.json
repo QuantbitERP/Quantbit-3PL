@@ -1,0 +1,643 @@
+{
+ "doctype": "DocType",
+ "name": "Trip Settlement",
+ "module": "Transport Management System(TMS)",
+ "engine": "InnoDB",
+ "creation": "2026-11-27 00:00:00.000000",
+ "modified": "2026-11-27 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_tab_1",
+  "layout_section_1",
+  "naming_series",
+  "trip",
+  "settlement_date",
+  "layout_column_1_2",
+  "currency",
+  "driver_advance",
+  "employee_advance",
+  "layout_section_2",
+  "notes",
+  "layout_tab_2",
+  "layout_section_3",
+  "driver_expenses",
+  "driver_allowance",
+  "fuel_cost",
+  "toll_cost",
+  "layout_column_3_2",
+  "detention_cost",
+  "transporter_payable",
+  "total_trip_cost",
+  "unapproved_expenses",
+  "layout_section_4",
+  "detention_revenue",
+  "layout_column_4_2",
+  "customer_revenue",
+  "driver_balance",
+  "layout_tab_3",
+  "layout_section_5",
+  "pod_completeness_status",
+  "document_gate_status",
+  "checklist_status",
+  "layout_column_5_2",
+  "expense_approval_status",
+  "detention_status",
+  "cost_allocation_status",
+  "transporter_bill_status",
+  "layout_section_6",
+  "open_exceptions",
+  "layout_tab_4",
+  "layout_section_7",
+  "settlement_status",
+  "company",
+  "trip_type",
+  "transporter",
+  "layout_column_7_2",
+  "vehicle",
+  "driver",
+  "actual_distance",
+  "fuel_consumed",
+  "layout_section_8",
+  "expense_claim",
+  "journal_entry",
+  "amended_from",
+  "layout_column_8_2",
+  "cost_allocation",
+  "purchase_order"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_1",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "naming_series",
+   "label": "Naming Series",
+   "fieldtype": "Select",
+   "options": "TSET-.YYYY.-.#####",
+   "reqd": 1,
+   "default": "TSET-.YYYY.-.#####",
+   "no_copy": 1,
+   "print_hide": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "trip",
+   "label": "Trip",
+   "fieldtype": "Link",
+   "options": "Transport Trip",
+   "reqd": 1,
+   "bold": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "settlement_date",
+   "label": "Settlement Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "reqd": 1,
+   "fetch_from": "company.default_currency",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "driver_advance",
+   "label": "Driver Advance",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "employee_advance",
+   "label": "Employee Advance",
+   "fieldtype": "Data",
+   "description": "Employee Advance name (HRMS is not installed, so this is a plain reference)",
+   "depends_on": "eval:doc.employee_advance || doc.driver_advance"
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "layout_tab_2",
+   "label": "Costs",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Expenses"
+  },
+  {
+   "fieldname": "driver_expenses",
+   "label": "Driver Expenses",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "driver_allowance",
+   "label": "Driver Allowance",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "fuel_cost",
+   "label": "Fuel Cost",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "toll_cost",
+   "label": "Toll Cost",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "detention_cost",
+   "label": "Detention Cost",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "transporter_payable",
+   "label": "Transporter Payable",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_trip_cost",
+   "label": "Total Trip Cost",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_preview": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "unapproved_expenses",
+   "label": "Unapproved Expenses",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Revenue"
+  },
+  {
+   "fieldname": "detention_revenue",
+   "label": "Detention Revenue",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_column_4_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer_revenue",
+   "label": "Customer Revenue",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "driver_balance",
+   "label": "Driver Balance",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_tab_3",
+   "label": "Checks",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Checks"
+  },
+  {
+   "fieldname": "pod_completeness_status",
+   "label": "POD Completeness Status",
+   "fieldtype": "Select",
+   "options": "Pending\nPartial\nComplete",
+   "read_only": 1,
+   "default": "Pending",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "document_gate_status",
+   "label": "Document Gate Status",
+   "fieldtype": "Select",
+   "options": "Passed\nFailed\nOverridden",
+   "read_only": 1,
+   "default": "Passed",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "checklist_status",
+   "label": "Checklist Status",
+   "fieldtype": "Select",
+   "options": "Pending\nPassed\nFailed",
+   "read_only": 1,
+   "default": "Pending",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_column_5_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expense_approval_status",
+   "label": "Expense Approval Status",
+   "fieldtype": "Select",
+   "options": "Pending\nApproved",
+   "read_only": 1,
+   "default": "Pending",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "detention_status",
+   "label": "Detention Status",
+   "fieldtype": "Select",
+   "options": "None\nPending Approval\nApproved",
+   "read_only": 1,
+   "default": "None",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cost_allocation_status",
+   "label": "Cost Allocation Status",
+   "fieldtype": "Select",
+   "options": "Pending\nAllocated\nPosted",
+   "read_only": 1,
+   "default": "Pending",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "transporter_bill_status",
+   "label": "Transporter Bill Status",
+   "fieldtype": "Select",
+   "options": "Not Applicable\nAwaited\nAccrued\nBilled",
+   "read_only": 1,
+   "default": "Not Applicable",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Exceptions"
+  },
+  {
+   "fieldname": "open_exceptions",
+   "label": "Open Exceptions",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_tab_4",
+   "label": "Status",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "settlement_status",
+   "label": "Settlement Status",
+   "fieldtype": "Select",
+   "options": "Draft\nPending Checks\nReady\nSettled\nReopened",
+   "read_only": 1,
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_preview": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "fetch_from": "trip.company",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "trip_type",
+   "label": "Trip Type",
+   "fieldtype": "Select",
+   "options": "Own Fleet\nSubcontracted\nMarket Hire",
+   "fetch_from": "trip.trip_type",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "transporter",
+   "label": "Transporter",
+   "fieldtype": "Link",
+   "options": "Supplier",
+   "fetch_from": "trip.transporter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "layout_column_7_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vehicle",
+   "label": "Vehicle",
+   "fieldtype": "Link",
+   "options": "Vehicle",
+   "reqd": 1,
+   "fetch_from": "trip.vehicle",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "driver",
+   "label": "Driver",
+   "fieldtype": "Link",
+   "options": "Driver",
+   "reqd": 1,
+   "fetch_from": "trip.driver",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "actual_distance",
+   "label": "Actual Distance",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "fuel_consumed",
+   "label": "Fuel Consumed",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_section_8",
+   "fieldtype": "Section Break",
+   "label": "References"
+  },
+  {
+   "fieldname": "expense_claim",
+   "label": "Expense Claim",
+   "fieldtype": "Data",
+   "description": "Expense Claim name (HRMS is not installed, so this is a plain reference)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "journal_entry",
+   "label": "Journal Entry",
+   "fieldtype": "Link",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "Amended From",
+   "fieldtype": "Link",
+   "options": "Trip Settlement",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "layout_column_8_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_allocation",
+   "label": "Cost Allocation",
+   "fieldtype": "Link",
+   "options": "Transport Cost Allocation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_order",
+   "label": "Purchase Order",
+   "fieldtype": "Link",
+   "options": "Purchase Order",
+   "read_only": 1
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "title_field": "trip",
+ "show_title_field_in_link": 0,
+ "search_fields": "trip,vehicle,driver",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "is_submittable": 1,
+ "permissions": [
+  {
+   "role": "Transport Finance Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Transport Payables User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "TMS Administrator",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Transport Request User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Planner",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Dispatcher",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Operations Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Fleet Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Pricing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Transport Billing Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Credit Controller",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "TMS Integration User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

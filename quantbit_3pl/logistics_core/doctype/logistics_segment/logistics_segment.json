@@ -1,0 +1,325 @@
+{
+ "doctype": "DocType",
+ "name": "Logistics Segment",
+ "module": "Logistics Core",
+ "engine": "InnoDB",
+ "field_order": [
+  "layout_tab_details",
+  "layout_section_1",
+  "segment_code",
+  "segment_name",
+  "layout_column_1_2",
+  "active",
+  "is_group",
+  "layout_section_2",
+  "company",
+  "parent_logistics_segment",
+  "layout_column_2_2",
+  "branch",
+  "default_location",
+  "layout_section_3",
+  "service_category",
+  "layout_column_3_2",
+  "transport_mode",
+  "layout_tab_rules",
+  "layout_section_4",
+  "segment_config",
+  "layout_section_5",
+  "segment_mappings",
+  "layout_section_6",
+  "charge_rules",
+  "layout_section_7",
+  "location_rules",
+  "layout_tab_accounting",
+  "layout_section_8",
+  "cost_center",
+  "layout_column_8_2",
+  "profit_center",
+  "layout_section_9",
+  "legacy_segment_code",
+  "layout_section_10",
+  "notes",
+  "lft",
+  "rgt",
+  "old_parent"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_tab_details",
+   "label": "Details",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "segment_code",
+   "label": "Segment Code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1,
+   "bold": 1,
+   "in_list_view": 1,
+   "in_preview": 1
+  },
+  {
+   "fieldname": "segment_name",
+   "label": "Segment Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "layout_column_1_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "reqd": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "is_group",
+   "label": "Is Group",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "layout_section_2",
+   "fieldtype": "Section Break",
+   "label": "Organisation"
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Company",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "parent_logistics_segment",
+   "label": "Parent Logistics Segment",
+   "fieldtype": "Link",
+   "options": "Logistics Segment"
+  },
+  {
+   "fieldname": "layout_column_2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "branch",
+   "label": "Branch",
+   "fieldtype": "Link",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "default_location",
+   "label": "Default Location",
+   "fieldtype": "Link",
+   "options": "Logistics Location"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "fieldtype": "Section Break",
+   "label": "Classification"
+  },
+  {
+   "fieldname": "service_category",
+   "label": "Service Category",
+   "fieldtype": "Select",
+   "options": "\nOcean Export\nOcean Import\nAir Export\nAir Import\nRoad Transport\nWarehousing\nCFS\nMultimodal\nOther"
+  },
+  {
+   "fieldname": "layout_column_3_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transport_mode",
+   "label": "Transport Mode",
+   "fieldtype": "Link",
+   "options": "Logistics Transport Mode"
+  },
+  {
+   "fieldname": "layout_tab_rules",
+   "label": "Rules",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "fieldtype": "Section Break",
+   "label": "Configuration"
+  },
+  {
+   "fieldname": "segment_config",
+   "label": "Segment Config",
+   "fieldtype": "Table",
+   "options": "Logistics Segment Config Row"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "fieldtype": "Section Break",
+   "label": "Mappings"
+  },
+  {
+   "fieldname": "segment_mappings",
+   "label": "Segment Mappings",
+   "fieldtype": "Table",
+   "options": "Logistics Segment Mapping Row"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "fieldtype": "Section Break",
+   "label": "Charge Rules"
+  },
+  {
+   "fieldname": "charge_rules",
+   "label": "Charge Rules",
+   "fieldtype": "Table",
+   "options": "Logistics Segment Charge Rule Row"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "fieldtype": "Section Break",
+   "label": "Location Rules"
+  },
+  {
+   "fieldname": "location_rules",
+   "label": "Location Rules",
+   "fieldtype": "Table",
+   "options": "Logistics Segment Location Rule Row"
+  },
+  {
+   "fieldname": "layout_tab_accounting",
+   "label": "Accounting",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_8",
+   "fieldtype": "Section Break",
+   "label": "Accounts"
+  },
+  {
+   "fieldname": "cost_center",
+   "label": "Cost Center",
+   "fieldtype": "Link",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "layout_column_8_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "profit_center",
+   "label": "Profit Center",
+   "fieldtype": "Link",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "layout_section_9",
+   "fieldtype": "Section Break",
+   "label": "Legacy Reference",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:(doc.legacy_segment_code != null && doc.legacy_segment_code !== \"\" && doc.legacy_segment_code !== 0)"
+  },
+  {
+   "fieldname": "legacy_segment_code",
+   "label": "Legacy Segment Code",
+   "fieldtype": "Data",
+   "search_index": 1
+  },
+  {
+   "fieldname": "layout_section_10",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "lft",
+   "label": "Lft",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "rgt",
+   "label": "Rgt",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "old_parent",
+   "label": "Old Parent",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Logistics Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  },
+  {
+   "role": "Logistics User",
+   "read": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "email": 1,
+   "print": 1,
+   "import": 1
+  }
+ ],
+ "custom": 0,
+ "allow_import": 1,
+ "title_field": "segment_name",
+ "show_title_field_in_link": 1,
+ "show_preview_popup": 1,
+ "sort_field": "segment_code",
+ "sort_order": "ASC",
+ "track_changes": 1,
+ "autoname": "field:segment_code",
+ "naming_rule": "By fieldname",
+ "is_tree": 1,
+ "default_view": "Tree",
+ "nsm_parent_field": "parent_logistics_segment",
+ "search_fields": "segment_code, segment_name, legacy_segment_code"
+}

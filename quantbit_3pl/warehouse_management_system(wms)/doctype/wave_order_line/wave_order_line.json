@@ -1,0 +1,158 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 11:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "wave_line_id",
+  "warehouse_order",
+  "warehouse_order_line_id",
+  "column_break_1",
+  "reservation",
+  "item",
+  "uom",
+  "column_break_2",
+  "required_qty",
+  "allocated_qty",
+  "short_qty",
+  "column_break_3",
+  "priority",
+  "allocation_status",
+  "pick_list"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Wave Order Line"
+  },
+  {
+   "fieldname": "wave_line_id",
+   "fieldtype": "Data",
+   "label": "Wave Line ID",
+   "reqd": 1,
+   "description": "Immutable wave line ID"
+  },
+  {
+   "fieldname": "warehouse_order",
+   "fieldtype": "Link",
+   "label": "Warehouse Order",
+   "options": "WMS Warehouse Order",
+   "reqd": 1,
+   "description": "Warehouse Order",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "warehouse_order_line_id",
+   "fieldtype": "Data",
+   "label": "Warehouse Order Line ID",
+   "reqd": 1,
+   "description": "Warehouse order line ID"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reservation",
+   "fieldtype": "Link",
+   "label": "Reservation",
+   "options": "WMS Inventory Reservation",
+   "description": "Reservation"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "description": "Item",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1,
+   "description": "UOM",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "required_qty",
+   "fieldtype": "Float",
+   "label": "Required Qty",
+   "reqd": 1,
+   "description": "Required qty",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "allocated_qty",
+   "fieldtype": "Float",
+   "label": "Allocated Qty",
+   "description": "Allocated qty",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "short_qty",
+   "fieldtype": "Float",
+   "label": "Short Qty",
+   "description": "Short qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "label": "Priority",
+   "description": "Priority"
+  },
+  {
+   "fieldname": "allocation_status",
+   "fieldtype": "Select",
+   "label": "Allocation Status",
+   "options": "Pending\nPartially Allocated\nAllocated\nShort\nCancelled",
+   "description": "Allocation status",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "pick_list",
+   "fieldtype": "Link",
+   "label": "Pick List",
+   "options": "Pick List",
+   "description": "Pick List",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-27 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Warehouse Management System(WMS)",
+ "name": "Wave Order Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "allow_bulk_edit": 1,
+ "autoname": "hash"
+}
